@@ -1,11 +1,13 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import FundoGradiente from "../components/FundoGradiente";
 import CardAutenticacao from "../components/CardAutenticacao";
 import Logo from "../components/Logo";
+import Titulo from "../components/Titulo";
 import InputTexto from "../components/InputTexto";
 import Botao from "../components/Botao";
-import { cores, fontes } from "../styles/theme";
+import MensagemErro from "../components/MensagemErro";
+import RodapeAutenticacao from "../components/RodapeAutenticacao";
+import { validarEmail } from "../utils/validacoes";
 
 export default function LoginScreen({ navigation }) {
   const [identificador, setIdentificador] = useState("");
@@ -21,6 +23,11 @@ export default function LoginScreen({ navigation }) {
       return;
     }
 
+    if (!validarEmail(idLimpo)) {
+      setMensagemErro("Formato de e-mail inválido.");
+      return;
+    }
+
     if (navigation) {
       navigation.navigate("Home");
     }
@@ -33,19 +40,19 @@ export default function LoginScreen({ navigation }) {
         <Logo />
 
         {/* Título */}
-        <Text style={styles.titulo} accessibilityRole="header">
-          Entrar
-        </Text>
+        <Titulo>Entrar</Titulo>
 
-        {/* E-mail */}
+        {/* Campo E-mail*/}
         <InputTexto
-          rotulo="E-mail ou Nome de usuário:"
+          rotulo="E-mail:"
           value={identificador}
           onChangeText={(texto) => {
             setIdentificador(texto);
             if (mensagemErro) setMensagemErro("");
           }}
-          accessibilityHint="Digite seu e-mail cadastrado ou nome de usuário"
+          keyboardType="email-address"
+          autoCapitalize="none"
+          accessibilityHint="Digite seu e-mail cadastrado"
         />
 
         {/* Senha */}
@@ -67,71 +74,17 @@ export default function LoginScreen({ navigation }) {
           accessibilityHint="Toque para entrar na sua conta"
         />
 
-        {/* Mensagem de Erro*/}
-        <View
-          style={styles.containerErro}
-          accessibilityLiveRegion="polite"
-        >
-          <Text
-            style={styles.textoErro}
-            accessibilityRole={mensagemErro ? "alert" : undefined}
-          >
-            {mensagemErro || " "}
-          </Text>
-        </View>
+        {/* Mensagem de Erro */}
+        <MensagemErro mensagem={mensagemErro} />
 
-        {/* Rodapé com link para cadastro */}
-        <View style={styles.rodape}>
-          <Text style={styles.rodapeTexto}>Não tem conta? </Text>
-          <TouchableOpacity
-            onPress={() => navigation && navigation.navigate("Register")}
-            activeOpacity={0.7}
-            accessible={true}
-            accessibilityRole="link"
-            accessibilityLabel="Criar conta"
-            accessibilityHint="Navega para a tela de cadastro"
-          >
-            <Text style={styles.rodapeLink}>Criar conta.</Text>
-          </TouchableOpacity>
-        </View>
+        {/* Rodapé*/}
+        <RodapeAutenticacao
+          texto="Não tem conta?"
+          textoLink="Criar conta."
+          onPress={() => navigation && navigation.navigate("Register")}
+          accessibilityHint="Navega para a tela de cadastro"
+        />
       </CardAutenticacao>
     </FundoGradiente>
   );
 }
-
-const styles = StyleSheet.create({
-  titulo: {
-    fontFamily: fontes.negrito,
-    fontSize: 28,
-    color: cores.titulo,
-    marginBottom: 32,
-  },
-  containerErro: {
-    width: "100%",
-    minHeight: 22,
-    marginTop: 10,
-    marginBottom: 28,
-    alignItems: "flex-end",
-  },
-  textoErro: {
-    fontFamily: fontes.regular,
-    fontSize: 13,
-    color: cores.erro,
-    textAlign: "right",
-  },
-  rodape: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  rodapeTexto: {
-    fontFamily: fontes.regular,
-    fontSize: 13,
-    color: cores.textoEscuro,
-  },
-  rodapeLink: {
-    fontFamily: fontes.negrito,
-    fontSize: 13,
-    color: cores.textoEscuro,
-  },
-});
