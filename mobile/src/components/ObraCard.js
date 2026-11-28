@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 
@@ -14,21 +14,9 @@ import {
   moderateScale,
 } from "../styles/theme";
 
-const IMAGEM_FALLBACK = require("../utils/img/obra1.jpg");
-
 export default function ObraCard({ obra, onPress }) {
-  const [erroImagem, setErroImagem] = useState(false);
-
-  useEffect(() => {
-    setErroImagem(false);
-  }, [obra?.imagem]);
-
   const imagemSource =
-    erroImagem || !obra?.imagem
-      ? IMAGEM_FALLBACK
-      : typeof obra.imagem === "string"
-        ? { uri: obra.imagem }
-        : obra.imagem;
+    typeof obra.imagem === "string" ? { uri: obra.imagem } : obra.imagem;
 
   return (
     <TouchableOpacity
@@ -37,12 +25,7 @@ export default function ObraCard({ obra, onPress }) {
       onPress={onPress}
       disabled={!onPress}
     >
-      <Image
-        source={imagemSource}
-        style={styles.imagem}
-        resizeMode="cover"
-        onError={() => setErroImagem(true)}
-      />
+      <Image source={imagemSource} style={styles.imagem} />
 
       <View style={styles.badge}>
         <Text style={styles.badgeTexto}>Ciclo {obra.ciclo}</Text>

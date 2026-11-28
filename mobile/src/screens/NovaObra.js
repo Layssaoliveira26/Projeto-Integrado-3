@@ -45,7 +45,6 @@ export default function NovaObra({ navigation }) {
     moderateScale(120),
   );
   const [imagemCapa, setImagemCapa] = useState(null);
-  const [erroImagemCapa, setErroImagemCapa] = useState(false);
   const [nome, setNome] = useState("");
   const [endereco, setEndereco] = useState("");
   const [dataInicio, setDataInicio] = useState("");
@@ -100,8 +99,7 @@ export default function NovaObra({ navigation }) {
 
   // Alterna para imagem padrão ou limpa caso já esteja selecionada
   const handleSelecionarImagemPadrao = () => {
-    setErroImagemCapa(false);
-    if (typeof imagemCapa === "number") {
+    if (imagemCapa) {
       setImagemCapa(null);
     } else {
       setImagemCapa(require("../utils/img/obra1.jpg"));
@@ -112,7 +110,6 @@ export default function NovaObra({ navigation }) {
     try {
       const resultado = await selecionarEPersistirImagemCapa();
       if (!resultado.cancelado && resultado.uri) {
-        setErroImagemCapa(false);
         setImagemCapa(resultado.uri);
       }
     } catch (error) {
@@ -257,7 +254,7 @@ export default function NovaObra({ navigation }) {
               activeOpacity={0.8}
               accessibilityLabel="Selecionar imagem da capa"
             >
-              {imagemCapa && !erroImagemCapa ? (
+              {imagemCapa ? (
                 <View style={styles.areaImagemPreview}>
                   <Image
                     source={
@@ -267,7 +264,6 @@ export default function NovaObra({ navigation }) {
                     }
                     style={styles.imagemCapa}
                     resizeMode="cover"
-                    onError={() => setErroImagemCapa(true)}
                   />
                   <View style={styles.overlayIconeUpload}>
                     <Feather
@@ -516,15 +512,13 @@ const styles = StyleSheet.create({
     borderColor: cores.verdeAgua,
   },
   areaImagemPreview: {
-    flex: 1,
     width: "100%",
     height: "100%",
-    borderRadius: 14,
-    overflow: "hidden",
     position: "relative",
   },
   imagemCapa: {
-    ...StyleSheet.absoluteFillObject,
+    width: "100%",
+    height: "100%",
   },
   overlayIconeUpload: {
     ...StyleSheet.absoluteFillObject,

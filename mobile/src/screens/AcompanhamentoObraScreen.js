@@ -83,11 +83,6 @@ export default function AcompanhamentoObraScreen({ navigation, route }) {
   const ultimoPullRef = useRef(lastPullAt);
   const [dadosObra, setDadosObra] = useState(null);
   const [imagemCapaObra, setImagemCapaObra] = useState(undefined);
-  const [erroImagemCapa, setErroImagemCapa] = useState(false);
-
-  useEffect(() => {
-    setErroImagemCapa(false);
-  }, [imagemCapaObra]);
   const [statusObra, setStatusObra] = useState(null);
   const [enderecoObra, setEnderecoObra] = useState("");
   const [listaCiclos, setListaCiclos] = useState([]);
@@ -374,14 +369,12 @@ export default function AcompanhamentoObraScreen({ navigation, route }) {
     100,
     Math.max(0, Math.round(dadosObra?.progresso_geral_percentual || 0)),
   );
-  const imagemParam =
-    imagemCapaObra !== undefined ? imagemCapaObra : route?.params?.imagem;
-  const imagemSource =
-    !erroImagemCapa && imagemParam
-      ? typeof imagemParam === "string"
-        ? { uri: imagemParam }
-        : imagemParam
-      : require("../utils/img/obra1.jpg");
+  const imagemParam = imagemCapaObra || route?.params?.imagem;
+  const imagemSource = imagemParam
+    ? typeof imagemParam === "string"
+      ? { uri: imagemParam }
+      : imagemParam
+    : require("../utils/img/obra1.jpg");
 
   const statusObraEfetivo =
     statusObra || dadosObra?.status || route?.params?.status || "ativa";
@@ -400,13 +393,11 @@ export default function AcompanhamentoObraScreen({ navigation, route }) {
           mapearAction && styles.scrollContentComMapear,
         ]}
       >
-        <View style={styles.headerBackground}>
-          <Image
-            source={imagemSource}
-            style={styles.headerImage}
-            resizeMode="cover"
-            onError={() => setErroImagemCapa(true)}
-          />
+        <ImageBackground
+          source={imagemSource}
+          style={styles.headerBackground}
+          imageStyle={styles.headerImage}
+        >
           <LinearGradient
             colors={FADE_GRADIENTS.topFade}
             locations={[0, 0.5, 1]}
@@ -515,7 +506,7 @@ export default function AcompanhamentoObraScreen({ navigation, route }) {
               </Text>
             </View>
           </View>
-        </View>
+        </ImageBackground>
 
         <SyncStatusBanner compact />
 
@@ -1003,9 +994,10 @@ const styles = StyleSheet.create({
     backgroundColor: theme.cores.fundoCard,
   },
   headerImage: {
-    ...StyleSheet.absoluteFillObject,
+    width: "100%",
+    height: "100%",
+    resizeMode: "cover",
     opacity: 0.88,
-    zIndex: 0,
   },
   topFade: {
     position: "absolute",
