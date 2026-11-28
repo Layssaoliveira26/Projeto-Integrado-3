@@ -629,38 +629,41 @@ export default function PerfilScreen({ navigation }) {
           }
         }}
       >
-        <View style={styles.cameraModalContainer}>
+        <View
+          style={[
+            styles.cameraModalContainer,
+            {
+              paddingTop: Math.max(insets.top, moderateScale(20)) + moderateScale(8),
+              paddingBottom: Math.max(insets.bottom, moderateScale(20)) + moderateScale(12),
+            },
+          ]}
+        >
           {fotoCapturadaUri ? (
             <>
-              <View
-                style={[
-                  styles.previewTopBar,
-                  { paddingTop: Math.max(insets.top, moderateScale(20)) + moderateScale(10) },
-                ]}
-              >
+              <View style={styles.cameraHeaderBar}>
                 <TouchableOpacity
-                  style={styles.cameraIconBtn}
+                  style={styles.cameraHeaderBtn}
                   onPress={() => {
                     setFotoCapturadaUri(null);
                     setModalCameraVisivel(false);
                   }}
                   accessibilityLabel="Cancelar foto"
                 >
-                  <X color="#FFFFFF" size={moderateScale(24)} />
+                  <X color={cores.azulEscuro} size={moderateScale(24)} />
                 </TouchableOpacity>
 
-                <Text style={styles.previewTitulo}>Confirmar foto</Text>
+                <Text style={styles.cameraHeaderTitulo}>Confirmar foto</Text>
 
                 <TouchableOpacity
-                  style={styles.cameraIconBtn}
+                  style={styles.cameraHeaderBtn}
                   onPress={espelharFotoCapturada}
                   disabled={espelhandoPreview}
                   accessibilityLabel="Inverter orientação horizontal"
                 >
                   {espelhandoPreview ? (
-                    <ActivityIndicator color="#FFFFFF" size="small" />
+                    <ActivityIndicator color={cores.azulPetroleo} size="small" />
                   ) : (
-                    <FlipHorizontal2 color="#FFFFFF" size={moderateScale(22)} />
+                    <FlipHorizontal2 color={cores.azulEscuro} size={moderateScale(22)} />
                   )}
                 </TouchableOpacity>
               </View>
@@ -678,19 +681,14 @@ export default function PerfilScreen({ navigation }) {
                 </Text>
               </View>
 
-              <View
-                style={[
-                  styles.previewBottomBar,
-                  { paddingBottom: Math.max(insets.bottom, moderateScale(24)) + moderateScale(12) },
-                ]}
-              >
+              <View style={styles.previewBottomBar}>
                 <TouchableOpacity
                   style={styles.previewBtnSecundario}
                   onPress={() => setFotoCapturadaUri(null)}
                   activeOpacity={0.8}
                   accessibilityLabel="Tirar outra foto"
                 >
-                  <RotateCcw color="#FFFFFF" size={moderateScale(18)} />
+                  <RotateCcw color={cores.azulEscuro} size={moderateScale(18)} />
                   <Text style={styles.previewBtnSecundarioTexto}>Tirar outra</Text>
                 </TouchableOpacity>
 
@@ -707,27 +705,9 @@ export default function PerfilScreen({ navigation }) {
             </>
           ) : (
             <>
-              <CameraView
-                ref={cameraRef}
-                style={styles.cameraView}
-                facing={cameraFacing}
-              />
-
-              <View style={styles.cameraGuideOverlay} pointerEvents="none">
-                <View style={styles.cameraGuideCircle} />
-                <Text style={styles.cameraGuideText}>
-                  Centralize seu rosto no círculo
-                </Text>
-              </View>
-
-              <View
-                style={[
-                  styles.cameraTopBar,
-                  { paddingTop: Math.max(insets.top, moderateScale(20)) + moderateScale(10) },
-                ]}
-              >
+              <View style={styles.cameraHeaderBar}>
                 <TouchableOpacity
-                  style={styles.cameraIconBtn}
+                  style={styles.cameraHeaderBtn}
                   onPress={() => {
                     if (!capturandoFoto) {
                       setFotoCapturadaUri(null);
@@ -736,38 +716,52 @@ export default function PerfilScreen({ navigation }) {
                   }}
                   accessibilityLabel="Fechar câmera"
                 >
-                  <X color="#FFFFFF" size={moderateScale(24)} />
+                  <X color={cores.azulEscuro} size={moderateScale(24)} />
                 </TouchableOpacity>
 
+                <Text style={styles.cameraHeaderTitulo}>Foto de perfil</Text>
+
                 <TouchableOpacity
-                  style={styles.cameraIconBtn}
+                  style={styles.cameraHeaderBtn}
                   onPress={() =>
                     setCameraFacing((prev) => (prev === "front" ? "back" : "front"))
                   }
                   accessibilityLabel="Alternar câmera"
                 >
-                  <SwitchCamera color="#FFFFFF" size={moderateScale(24)} />
+                  <SwitchCamera color={cores.azulEscuro} size={moderateScale(22)} />
                 </TouchableOpacity>
               </View>
 
-              <View
-                style={[
-                  styles.cameraBottomBar,
-                  { paddingBottom: Math.max(insets.bottom, moderateScale(24)) + moderateScale(12) },
-                ]}
-              >
+              <View style={styles.cameraCardWrapper}>
+                <View style={styles.cameraCard}>
+                  <CameraView
+                    ref={cameraRef}
+                    style={StyleSheet.absoluteFillObject}
+                    facing={cameraFacing}
+                  />
+
+                  <View style={styles.cameraGuideOverlay} pointerEvents="none">
+                    <View style={styles.cameraGuideCircle} />
+                    <Text style={styles.cameraGuideText}>
+                      Centralize seu rosto
+                    </Text>
+                  </View>
+                </View>
+              </View>
+
+              <View style={styles.cameraControlsBar}>
                 <TouchableOpacity
-                  style={styles.cameraShutterOuter}
+                  style={styles.cameraCaptureBtn}
                   onPress={capturarFotoPerfil}
                   disabled={capturandoFoto}
-                  activeOpacity={0.8}
+                  activeOpacity={0.85}
                   accessibilityLabel="Tirar foto"
                 >
-                  <View style={styles.cameraShutterInner}>
-                    {capturandoFoto && (
-                      <ActivityIndicator color={cores.azulPetroleo} size="small" />
-                    )}
-                  </View>
+                  {capturandoFoto ? (
+                    <ActivityIndicator color="#FFFFFF" size="small" />
+                  ) : (
+                    <Camera color="#FFFFFF" size={moderateScale(28)} />
+                  )}
                 </TouchableOpacity>
               </View>
             </>
@@ -995,54 +989,39 @@ const styles = StyleSheet.create({
   },
   cameraModalContainer: {
     flex: 1,
-    backgroundColor: "#000000",
+    backgroundColor: cores.fundoTela,
   },
-  cameraView: {
-    flex: 1,
-  },
-  cameraTopBar: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
+  cameraHeaderBar: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     paddingHorizontal: moderateScale(20),
+    paddingBottom: moderateScale(12),
   },
-  cameraIconBtn: {
-    width: moderateScale(44),
-    height: moderateScale(44),
-    borderRadius: moderateScale(22),
-    backgroundColor: "rgba(0, 0, 0, 0.55)",
+  cameraHeaderBtn: {
+    width: moderateScale(42),
+    height: moderateScale(42),
+    borderRadius: moderateScale(21),
+    backgroundColor: cores.fundoBanner,
     justifyContent: "center",
     alignItems: "center",
   },
-  cameraBottomBar: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    alignItems: "center",
-    justifyContent: "center",
+  cameraHeaderTitulo: {
+    fontFamily: fontes.negrito,
+    fontSize: rem(1.1),
+    color: cores.azulEscuro,
   },
-  cameraShutterOuter: {
-    width: moderateScale(74),
-    height: moderateScale(74),
-    borderRadius: moderateScale(37),
-    borderWidth: 4,
-    borderColor: "#FFFFFF",
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "rgba(255, 255, 255, 0.2)",
+  cameraCardWrapper: {
+    flex: 1,
+    paddingHorizontal: moderateScale(20),
+    paddingVertical: moderateScale(8),
   },
-  cameraShutterInner: {
-    width: moderateScale(58),
-    height: moderateScale(58),
-    borderRadius: moderateScale(29),
-    backgroundColor: "#FFFFFF",
-    justifyContent: "center",
-    alignItems: "center",
+  cameraCard: {
+    flex: 1,
+    borderRadius: moderateScale(24),
+    overflow: "hidden",
+    backgroundColor: "#111827",
+    ...shadows.padrao,
   },
   cameraGuideOverlay: {
     ...StyleSheet.absoluteFillObject,
@@ -1050,17 +1029,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   cameraGuideCircle: {
-    width: moderateScale(260),
-    height: moderateScale(260),
-    borderRadius: moderateScale(130),
+    width: moderateScale(240),
+    height: moderateScale(240),
+    borderRadius: moderateScale(120),
     borderWidth: 2,
-    borderColor: "rgba(255, 255, 255, 0.75)",
+    borderColor: "rgba(255, 255, 255, 0.8)",
     backgroundColor: "transparent",
   },
   cameraGuideText: {
-    marginTop: moderateScale(16),
+    marginTop: moderateScale(14),
     fontFamily: fontes.media,
-    fontSize: rem(0.85),
+    fontSize: rem(0.84),
     color: "#FFFFFF",
     backgroundColor: "rgba(0, 0, 0, 0.45)",
     paddingHorizontal: moderateScale(14),
@@ -1068,16 +1047,22 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(16),
     overflow: "hidden",
   },
-  previewTopBar: {
-    flexDirection: "row",
-    justifyContent: "space-between",
+  cameraControlsBar: {
     alignItems: "center",
-    paddingHorizontal: moderateScale(20),
+    justifyContent: "center",
+    paddingTop: moderateScale(16),
+    paddingBottom: moderateScale(8),
   },
-  previewTitulo: {
-    fontFamily: fontes.semiNegrito,
-    fontSize: rem(1.05),
-    color: "#FFFFFF",
+  cameraCaptureBtn: {
+    width: moderateScale(68),
+    height: moderateScale(68),
+    borderRadius: moderateScale(34),
+    backgroundColor: cores.azulPetroleo,
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: 3,
+    borderColor: cores.verdeAgua,
+    ...shadows.padrao,
   },
   previewCenter: {
     flex: 1,
@@ -1086,13 +1071,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: moderateScale(24),
   },
   previewAvatarFrame: {
-    width: moderateScale(260),
-    height: moderateScale(260),
-    borderRadius: moderateScale(130),
+    width: moderateScale(250),
+    height: moderateScale(250),
+    borderRadius: moderateScale(125),
     overflow: "hidden",
     borderWidth: 3,
     borderColor: cores.verdeAgua,
-    backgroundColor: "#111827",
+    backgroundColor: "#E2E8F0",
+    ...shadows.padrao,
   },
   previewAvatarImagem: {
     width: "100%",
@@ -1100,9 +1086,9 @@ const styles = StyleSheet.create({
   },
   previewSubtitulo: {
     marginTop: moderateScale(18),
-    fontFamily: fontes.regular,
-    fontSize: rem(0.88),
-    color: "rgba(255, 255, 255, 0.8)",
+    fontFamily: fontes.media,
+    fontSize: rem(0.9),
+    color: cores.azulEscuro,
     textAlign: "center",
   },
   previewBottomBar: {
@@ -1110,6 +1096,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: moderateScale(20),
+    paddingTop: moderateScale(12),
     gap: moderateScale(12),
   },
   previewBtnSecundario: {
@@ -1117,8 +1104,8 @@ const styles = StyleSheet.create({
     height: moderateScale(50),
     borderRadius: moderateScale(14),
     borderWidth: 1.5,
-    borderColor: "rgba(255, 255, 255, 0.45)",
-    backgroundColor: "rgba(255, 255, 255, 0.12)",
+    borderColor: cores.borda,
+    backgroundColor: "#FFFFFF",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -1127,7 +1114,7 @@ const styles = StyleSheet.create({
   previewBtnSecundarioTexto: {
     fontFamily: fontes.semiNegrito,
     fontSize: rem(0.92),
-    color: "#FFFFFF",
+    color: cores.azulEscuro,
   },
   previewBtnPrimario: {
     flex: 1,
