@@ -16,6 +16,7 @@ import {
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AlertTriangleGradient from "../components/AlertTriangleGradient";
 import ModalFeedback from "../components/ModalFeedback";
 import useFeedbackAcao from "../hooks/useFeedbackAcao";
@@ -30,6 +31,7 @@ import {
   moderateScale,
   isSmallPhone,
   useKeyboardPadding,
+  useKeyboardScroll,
 } from "../styles/theme";
 import api, { obterObra, atualizarObra } from "../services/api";
 import { selecionarEPersistirImagemCapa } from "../utils/imagemCapaUtils";
@@ -47,12 +49,14 @@ import {
 } from "../utils/prazoObraUtils";
 
 export default function EditarObra({ navigation, route }) {
+  const insets = useSafeAreaInsets();
   const scrollViewRef = useRef(null);
+  const { scrollToInput, onScroll } = useKeyboardScroll(scrollViewRef);
   const inputDiasRef = useRef(null);
   const { feedback, executar } = useFeedbackAcao();
   const keyboardPadding = useKeyboardPadding(
     moderateScale(36),
-    moderateScale(24),
+    moderateScale(120),
   );
   const telaPequena = isSmallPhone();
   const obraId = route?.params?.obraId || route?.params?.id;
@@ -61,6 +65,7 @@ export default function EditarObra({ navigation, route }) {
   const [erroCarregamento, setErroCarregamento] = useState(null);
 
   const [imagemCapa, setImagemCapa] = useState(null);
+  const [erroImagemCapa, setErroImagemCapa] = useState(false);
   const [nome, setNome] = useState("");
   const [endereco, setEndereco] = useState("");
   const [dataInicio, setDataInicio] = useState("");
@@ -178,7 +183,8 @@ export default function EditarObra({ navigation, route }) {
 
   // Alterna para imagem padrão ou limpa caso já esteja selecionada
   const handleSelecionarImagemPadrao = () => {
-    if (imagemCapa) {
+    setErroImagemCapa(false);
+    if (typeof imagemCapa === "number") {
       setImagemCapa(null);
     } else {
       setImagemCapa(require("../utils/img/obra1.jpg"));
@@ -189,6 +195,7 @@ export default function EditarObra({ navigation, route }) {
     try {
       const resultado = await selecionarEPersistirImagemCapa();
       if (!resultado.cancelado && resultado.uri) {
+        setErroImagemCapa(false);
         setImagemCapa(resultado.uri);
       }
     } catch (error) {
@@ -324,8 +331,12 @@ export default function EditarObra({ navigation, route }) {
 
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-        keyboardVerticalOffset={Platform.OS === "ios" ? 10 : 0}
+        behavior="padding"
+        keyboardVerticalOffset={
+          Platform.OS === "ios"
+            ? 10
+            : Math.max(insets.top, StatusBar.currentHeight || 0)
+        }
       >
         {/* Cabeçalho */}
         <View style={styles.header}>
@@ -349,6 +360,8 @@ export default function EditarObra({ navigation, route }) {
 
         <ScrollView
           ref={scrollViewRef}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
           contentContainerStyle={[
             styles.scrollConteudo,
             { paddingBottom: keyboardPadding },
@@ -376,7 +389,7 @@ export default function EditarObra({ navigation, route }) {
               activeOpacity={0.8}
               accessibilityLabel="Selecionar imagem da capa"
             >
-              {imagemCapa ? (
+              {imagemCapa && !erroImagemCapa ? (
                 <View style={styles.areaImagemPreview}>
                   <Image
                     source={
@@ -386,6 +399,7 @@ export default function EditarObra({ navigation, route }) {
                     }
                     style={styles.imagemCapa}
                     resizeMode="cover"
+                    onError={() => setErroImagemCapa(true)}
                   />
                   <View style={styles.overlayIconeUpload}>
                     <Feather
@@ -421,9 +435,7 @@ export default function EditarObra({ navigation, route }) {
             placeholderTextColor="#94A3B8"
             value={nome}
             onChangeText={setNome}
-            onFocus={() =>
-              scrollViewRef.current?.scrollTo({ y: 50, animated: true })
-            }
+            onFocus={(e) => scrollToInput(e, 80)}
           />
 
           {/* Campo *Endereço */}
@@ -434,9 +446,7 @@ export default function EditarObra({ navigation, route }) {
             placeholderTextColor="#94A3B8"
             value={endereco}
             onChangeText={setEndereco}
-            onFocus={() =>
-              scrollViewRef.current?.scrollTo({ y: 120, animated: true })
-            }
+            onFocus={(e) => scrollToInput(e, 160)}
           />
 
           {/* Datas lado a lado */}
@@ -455,9 +465,7 @@ export default function EditarObra({ navigation, route }) {
                 onChangeText={handleAlterarDataInicio}
                 keyboardType="numeric"
                 maxLength={10}
-                onFocus={() =>
-                  scrollViewRef.current?.scrollTo({ y: 200, animated: true })
-                }
+                onFocus={(e) => scrollToInput(e, 240)}
               />
             </View>
 
@@ -475,9 +483,7 @@ export default function EditarObra({ navigation, route }) {
                 onChangeText={handleAlterarDataConclusaoManual}
                 keyboardType="numeric"
                 maxLength={10}
-                onFocus={() =>
-                  scrollViewRef.current?.scrollTo({ y: 200, animated: true })
-                }
+                onFocus={(e) => scrollToInput(e, 240)}
               />
             </View>
           </View>
@@ -496,9 +502,7 @@ export default function EditarObra({ navigation, route }) {
             onChangeText={setDescricao}
             multiline
             textAlignVertical="top"
-            onFocus={() =>
-              scrollViewRef.current?.scrollTo({ y: 280, animated: true })
-            }
+            onFocus={(e) => scrollToInput(e, 460, 48)}
           />
 
           {/* Adicionar dias ao prazo final (Figma RF04 -1 e -2) */}
@@ -524,9 +528,9 @@ export default function EditarObra({ navigation, route }) {
                 keyboardType="number-pad"
                 maxLength={focadoDias ? 4 : 10}
                 accessibilityLabel="Quantidade de dias para adicionar ao prazo final"
-                onFocus={() => {
+                onFocus={(e) => {
                   setFocadoDias(true);
-                  scrollViewRef.current?.scrollToEnd({ animated: true });
+                  scrollToInput(e, "end", 48);
                 }}
                 onBlur={() => setFocadoDias(false)}
               />
@@ -759,11 +763,15 @@ const styles = StyleSheet.create({
     borderColor: cores.verdeAgua,
   },
   areaImagemPreview: {
+    flex: 1,
     width: "100%",
     height: "100%",
+    borderRadius: 13,
+    overflow: "hidden",
     position: "relative",
   },
   imagemCapa: {
+    ...StyleSheet.absoluteFillObject,
     width: "100%",
     height: "100%",
   },

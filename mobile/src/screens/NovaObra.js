@@ -16,6 +16,7 @@ import {
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AlertTriangleGradient from "../components/AlertTriangleGradient";
 import ModalFeedback from "../components/ModalFeedback";
 import useFeedbackAcao from "../hooks/useFeedbackAcao";
@@ -29,18 +30,22 @@ import {
   rem,
   moderateScale,
   useKeyboardPadding,
+  useKeyboardScroll,
 } from "../styles/theme";
 import { criarObra } from "../services/api";
 import { selecionarEPersistirImagemCapa } from "../utils/imagemCapaUtils";
 
 export default function NovaObra({ navigation }) {
+  const insets = useSafeAreaInsets();
   const scrollViewRef = useRef(null);
+  const { scrollToInput, onScroll } = useKeyboardScroll(scrollViewRef);
   const { feedback, executar } = useFeedbackAcao();
   const keyboardPadding = useKeyboardPadding(
     moderateScale(36),
-    moderateScale(24),
+    moderateScale(120),
   );
   const [imagemCapa, setImagemCapa] = useState(null);
+  const [erroImagemCapa, setErroImagemCapa] = useState(false);
   const [nome, setNome] = useState("");
   const [endereco, setEndereco] = useState("");
   const [dataInicio, setDataInicio] = useState("");
@@ -95,7 +100,8 @@ export default function NovaObra({ navigation }) {
 
   // Alterna para imagem padrão ou limpa caso já esteja selecionada
   const handleSelecionarImagemPadrao = () => {
-    if (imagemCapa) {
+    setErroImagemCapa(false);
+    if (typeof imagemCapa === "number") {
       setImagemCapa(null);
     } else {
       setImagemCapa(require("../utils/img/obra1.jpg"));
@@ -106,6 +112,7 @@ export default function NovaObra({ navigation }) {
     try {
       const resultado = await selecionarEPersistirImagemCapa();
       if (!resultado.cancelado && resultado.uri) {
+        setErroImagemCapa(false);
         setImagemCapa(resultado.uri);
       }
     } catch (error) {
@@ -193,8 +200,12 @@ export default function NovaObra({ navigation }) {
 
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-        keyboardVerticalOffset={Platform.OS === "ios" ? 10 : 0}
+        behavior="padding"
+        keyboardVerticalOffset={
+          Platform.OS === "ios"
+            ? 10
+            : Math.max(insets.top, StatusBar.currentHeight || 0)
+        }
       >
         {/* Cabeçalho */}
         <View style={styles.header}>
@@ -218,6 +229,8 @@ export default function NovaObra({ navigation }) {
 
         <ScrollView
           ref={scrollViewRef}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
           contentContainerStyle={[
             styles.scrollConteudo,
             { paddingBottom: keyboardPadding },
@@ -244,7 +257,7 @@ export default function NovaObra({ navigation }) {
               activeOpacity={0.8}
               accessibilityLabel="Selecionar imagem da capa"
             >
-              {imagemCapa ? (
+              {imagemCapa && !erroImagemCapa ? (
                 <View style={styles.areaImagemPreview}>
                   <Image
                     source={
@@ -254,6 +267,7 @@ export default function NovaObra({ navigation }) {
                     }
                     style={styles.imagemCapa}
                     resizeMode="cover"
+                    onError={() => setErroImagemCapa(true)}
                   />
                   <View style={styles.overlayIconeUpload}>
                     <Feather
@@ -290,9 +304,7 @@ export default function NovaObra({ navigation }) {
             placeholderTextColor="#94A3B8"
             value={nome}
             onChangeText={setNome}
-            onFocus={() =>
-              scrollViewRef.current?.scrollTo({ y: 50, animated: true })
-            }
+            onFocus={(e) => scrollToInput(e, 80)}
           />
 
           {/* Campo *Endereço */}
@@ -303,9 +315,7 @@ export default function NovaObra({ navigation }) {
             placeholderTextColor="#94A3B8"
             value={endereco}
             onChangeText={setEndereco}
-            onFocus={() =>
-              scrollViewRef.current?.scrollTo({ y: 120, animated: true })
-            }
+            onFocus={(e) => scrollToInput(e, 160)}
           />
 
           {/* Datas lado a lado */}
@@ -323,9 +333,7 @@ export default function NovaObra({ navigation }) {
                 onChangeText={(txt) => setDataInicio(aplicarMascaraData(txt))}
                 keyboardType="numeric"
                 maxLength={10}
-                onFocus={() =>
-                  scrollViewRef.current?.scrollTo({ y: 200, animated: true })
-                }
+                onFocus={(e) => scrollToInput(e, 240)}
               />
             </View>
 
@@ -344,9 +352,7 @@ export default function NovaObra({ navigation }) {
                 }
                 keyboardType="numeric"
                 maxLength={10}
-                onFocus={() =>
-                  scrollViewRef.current?.scrollTo({ y: 200, animated: true })
-                }
+                onFocus={(e) => scrollToInput(e, 240)}
               />
             </View>
           </View>
@@ -365,9 +371,7 @@ export default function NovaObra({ navigation }) {
             onChangeText={setDescricao}
             multiline
             textAlignVertical="top"
-            onFocus={() =>
-              scrollViewRef.current?.scrollToEnd({ animated: true })
-            }
+            onFocus={(e) => scrollToInput(e, "end", 48)}
           />
 
           {/* Botão Próximo passo */}
@@ -512,11 +516,15 @@ const styles = StyleSheet.create({
     borderColor: cores.verdeAgua,
   },
   areaImagemPreview: {
+    flex: 1,
     width: "100%",
     height: "100%",
+    borderRadius: 14,
+    overflow: "hidden",
     position: "relative",
   },
   imagemCapa: {
+    ...StyleSheet.absoluteFillObject,
     width: "100%",
     height: "100%",
   },

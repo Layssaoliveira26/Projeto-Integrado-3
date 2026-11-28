@@ -23,6 +23,8 @@ export async function selecionarEPersistirImagemCapa() {
       allowsEditing: true,
       aspect: [16, 9],
       quality: 0.85,
+      legacy: false,
+      defaultTab: "photos",
     });
 
     if (resultado.canceled || !resultado.assets?.[0]?.uri) {
@@ -58,9 +60,19 @@ export async function selecionarEPersistirImagemCapa() {
     if (ImageManipulator?.manipulateAsync) {
       const manipulada = await ImageManipulator.manipulateAsync(
         uriOriginal,
-        [{ resize: { width: 1280 } }],
-        { compress: 0.8, format: ImageManipulator.SaveFormat.JPEG }
+        [{ resize: { width: 960 } }],
+        {
+          compress: 0.78,
+          format: ImageManipulator.SaveFormat.JPEG,
+          base64: true,
+        }
       );
+      if (manipulada?.base64) {
+        return {
+          cancelado: false,
+          uri: `data:image/jpeg;base64,${manipulada.base64}`,
+        };
+      }
       if (manipulada?.uri) {
         uriProcessada = manipulada.uri;
       }
