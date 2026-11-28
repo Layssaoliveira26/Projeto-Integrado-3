@@ -18,6 +18,7 @@ import * as ImageManipulator from "expo-image-manipulator";
 import { ChevronLeft, Camera } from "lucide-react-native";
 import theme, { cores, fontes, rem, moderateScale } from "../styles/theme";
 import ModalFeedback from "../components/ModalFeedback";
+import CameraCaptura from "../components/CameraCaptura";
 import useFeedbackAcao from "../hooks/useFeedbackAcao";
 import { useAuth } from "../context/AuthContext";
 import { salvarFotografia } from "../repositories/fotografiaRepository";
@@ -258,106 +259,38 @@ export default function CapturaFotoScreen({ route, navigation }) {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor={cores.fundoTela} />
 
-      <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.headerButton}
-          onPress={() => navigation.goBack()}
-          activeOpacity={0.7}
-        >
-          <ChevronLeft color={cores.azulEscuro} size={moderateScale(28)} />
-          <View style={{ flex: 1, marginRight: moderateScale(16) }}>
-            <Text style={styles.headerTitle}>Capturar foto</Text>
-            {Boolean(servicoNome) && (
-              <Text style={styles.headerSubtitle} numberOfLines={1}>
-                {servicoNome}
+      <CameraCaptura
+        titulo="Capturar foto"
+        subtitulo={servicoNome || ""}
+        onVoltar={() => navigation.goBack()}
+        cameraRef={cameraRef}
+        facing="back"
+        fotoCapturadaUri={capturedPhoto}
+        capturando={carregandoFoto}
+        confirmando={feedback.visible && feedback.estado === "loading"}
+        onCapturar={tirarFoto}
+        onTentarNovamente={handleRetake}
+        onConfirmar={handleConfirmar}
+        textoBotaoPrimario="Registrar"
+        textoBotaoSecundario="Tentar novamente"
+        mostrarGrade={true}
+        cardStyle={styles.cameraCard}
+        desabilitarAcoes={feedback.visible}
+        overlayFoto={
+          <View style={styles.overlayContainer}>
+            <View style={styles.overlayLeft}>
+              <Text style={styles.overlayLabel}>Geolocalização:</Text>
+              <Text style={styles.overlayValue} numberOfLines={3}>
+                {locationText || "Localização"}
               </Text>
-            )}
-          </View>
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.content}>
-        <View style={[styles.cameraCard, capturedPhoto && styles.cameraCardCaptured]}>
-          {capturedPhoto ? (
-            <View style={styles.photoWrapper}>
-              <Image source={{ uri: capturedPhoto }} style={styles.fullImage} />
-              <View style={styles.overlayContainer}>
-                <View style={styles.overlayLeft}>
-                  <Text style={styles.overlayLabel}>Geolocalização:</Text>
-                  <Text style={styles.overlayValue} numberOfLines={3}>
-                    {locationText || "Localização"}
-                  </Text>
-                </View>
-                <View style={styles.overlayRight}>
-                  <Text style={styles.overlayDate}>{capturedDate}</Text>
-                  <Text style={styles.overlayTime}>{capturedTime}</Text>
-                </View>
-              </View>
             </View>
-          ) : (
-            <View style={styles.fullCamera}>
-              <CameraView ref={cameraRef} style={styles.fullCamera} facing="back" />
-              <View style={styles.gridOverlay}>
-                <View style={styles.gridRow}>
-                  <View style={styles.gridCell} />
-                  <View style={[styles.gridCell, styles.gridBorderLeftRight]} />
-                  <View style={styles.gridCell} />
-                </View>
-                <View style={[styles.gridRow, styles.gridBorderTopBottom]}>
-                  <View style={styles.gridCell} />
-                  <View style={[styles.gridCell, styles.gridBorderLeftRight]} />
-                  <View style={styles.gridCell} />
-                </View>
-                <View style={styles.gridRow}>
-                  <View style={styles.gridCell} />
-                  <View style={[styles.gridCell, styles.gridBorderLeftRight]} />
-                  <View style={styles.gridCell} />
-                </View>
-              </View>
+            <View style={styles.overlayRight}>
+              <Text style={styles.overlayDate}>{capturedDate}</Text>
+              <Text style={styles.overlayTime}>{capturedTime}</Text>
             </View>
-          )}
-
-          <TouchableOpacity
-            style={styles.floatingCameraButton}
-            onPress={capturedPhoto ? undefined : tirarFoto}
-            activeOpacity={capturedPhoto ? 1 : 0.8}
-            disabled={carregandoFoto || !!capturedPhoto}
-            accessibilityLabel="Capturar foto"
-          >
-            {carregandoFoto ? (
-              <ActivityIndicator color="#FFFFFF" size="small" />
-            ) : (
-              <Camera color="#FFFFFF" size={moderateScale(28)} />
-            )}
-          </TouchableOpacity>
-        </View>
-
-        {capturedPhoto && (
-          <View style={styles.actionsContainer}>
-            <TouchableOpacity
-              style={styles.secondaryButton}
-              onPress={handleRetake}
-              activeOpacity={0.8}
-              disabled={feedback.visible}
-            >
-              <Text style={styles.secondaryButtonText}>Tentar novamente</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.primaryButton}
-              onPress={handleConfirmar}
-              activeOpacity={0.8}
-              disabled={feedback.visible}
-            >
-              {feedback.visible && feedback.estado === "loading" ? (
-                <ActivityIndicator color={cores.azulEscuro} size="small" />
-              ) : (
-                <Text style={styles.primaryButtonText}>Registrar</Text>
-              )}
-            </TouchableOpacity>
           </View>
-        )}
-      </View>
+        }
+      />
 
       <ModalFeedback {...feedback} />
     </SafeAreaView>

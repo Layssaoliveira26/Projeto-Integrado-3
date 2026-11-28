@@ -18,23 +18,20 @@ import {
   ChevronLeft,
   SquarePen,
   Camera,
-  SwitchCamera,
   Image as ImageIcon,
   Eye,
   EyeOff,
   WifiOff,
   X,
-  Check,
-  RotateCcw,
-  FlipHorizontal2,
 } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import NetInfo from "@react-native-community/netinfo";
-import { CameraView, useCameraPermissions } from "expo-camera";
+import { useCameraPermissions } from "expo-camera";
 import * as ImagePicker from "expo-image-picker";
 import * as ImageManipulator from "expo-image-manipulator";
 
 import { useAuth } from "../context/AuthContext";
+import CameraCaptura from "../components/CameraCaptura";
 import ModalConfirmarSenhaPerfil from "../components/ModalConfirmarSenhaPerfil";
 import ModalSucessoPerfil from "../components/ModalSucessoPerfil";
 import ModalAviso from "../components/ModalAviso";
@@ -628,137 +625,33 @@ export default function PerfilScreen({ navigation }) {
           }
         }}
       >
-        <View
-          style={[
-            styles.cameraModalContainer,
-            {
-              paddingTop: Math.max(insets.top, moderateScale(20)) + moderateScale(8),
-              paddingBottom: Math.max(insets.bottom, moderateScale(20)) + moderateScale(12),
-            },
-          ]}
-        >
-          {fotoCapturadaUri ? (
-            <>
-              <View style={styles.cameraHeaderBar}>
-                <TouchableOpacity
-                  style={styles.cameraHeaderBtn}
-                  onPress={() => {
-                    setFotoCapturadaUri(null);
-                    setModalCameraVisivel(false);
-                  }}
-                  accessibilityLabel="Cancelar foto"
-                >
-                  <X color={cores.azulEscuro} size={moderateScale(24)} />
-                </TouchableOpacity>
-
-                <Text style={styles.cameraHeaderTitulo}>Confirmar foto</Text>
-
-                <TouchableOpacity
-                  style={styles.cameraHeaderBtn}
-                  onPress={espelharFotoCapturada}
-                  disabled={espelhandoPreview}
-                  accessibilityLabel="Inverter orientação horizontal"
-                >
-                  {espelhandoPreview ? (
-                    <ActivityIndicator color={cores.azulPetroleo} size="small" />
-                  ) : (
-                    <FlipHorizontal2 color={cores.azulEscuro} size={moderateScale(22)} />
-                  )}
-                </TouchableOpacity>
-              </View>
-
-              <View style={styles.previewCenter}>
-                <View style={styles.previewAvatarFrame}>
-                  <Image
-                    source={{ uri: fotoCapturadaUri }}
-                    style={styles.previewAvatarImagem}
-                    resizeMode="cover"
-                  />
-                </View>
-                <Text style={styles.previewSubtitulo}>
-                  Assim ficará sua foto de perfil
-                </Text>
-              </View>
-
-              <View style={styles.previewBottomBar}>
-                <TouchableOpacity
-                  style={styles.previewBtnSecundario}
-                  onPress={() => setFotoCapturadaUri(null)}
-                  activeOpacity={0.8}
-                  accessibilityLabel="Tirar outra foto"
-                >
-                  <RotateCcw color={cores.azulEscuro} size={moderateScale(18)} />
-                  <Text style={styles.previewBtnSecundarioTexto}>Tirar outra</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.previewBtnPrimario}
-                  onPress={confirmarFotoCapturada}
-                  activeOpacity={0.85}
-                  accessibilityLabel="Usar esta foto como foto de perfil"
-                >
-                  <Check color="#FFFFFF" size={moderateScale(19)} strokeWidth={2.6} />
-                  <Text style={styles.previewBtnPrimarioTexto}>Usar foto</Text>
-                </TouchableOpacity>
-              </View>
-            </>
-          ) : (
-            <>
-              <View style={styles.cameraHeaderBar}>
-                <TouchableOpacity
-                  style={styles.cameraHeaderBtn}
-                  onPress={() => {
-                    if (!capturandoFoto) {
-                      setFotoCapturadaUri(null);
-                      setModalCameraVisivel(false);
-                    }
-                  }}
-                  accessibilityLabel="Fechar câmera"
-                >
-                  <X color={cores.azulEscuro} size={moderateScale(24)} />
-                </TouchableOpacity>
-
-                <Text style={styles.cameraHeaderTitulo}>Foto de perfil</Text>
-
-                <TouchableOpacity
-                  style={styles.cameraHeaderBtn}
-                  onPress={() =>
-                    setCameraFacing((prev) => (prev === "front" ? "back" : "front"))
-                  }
-                  accessibilityLabel="Alternar câmera"
-                >
-                  <SwitchCamera color={cores.azulEscuro} size={moderateScale(22)} />
-                </TouchableOpacity>
-              </View>
-
-              <View style={styles.cameraCardWrapper}>
-                <View style={styles.cameraCard}>
-                  <CameraView
-                    ref={cameraRef}
-                    style={styles.fullCamera}
-                    facing={cameraFacing}
-                  />
-                </View>
-              </View>
-
-              <View style={styles.cameraControlsBar}>
-                <TouchableOpacity
-                  style={styles.cameraCaptureBtn}
-                  onPress={capturarFotoPerfil}
-                  disabled={capturandoFoto}
-                  activeOpacity={0.85}
-                  accessibilityLabel="Tirar foto"
-                >
-                  {capturandoFoto ? (
-                    <ActivityIndicator color="#FFFFFF" size="small" />
-                  ) : (
-                    <Camera color="#FFFFFF" size={moderateScale(28)} />
-                  )}
-                </TouchableOpacity>
-              </View>
-            </>
-          )}
-        </View>
+        <CameraCaptura
+          titulo="Foto de perfil"
+          onVoltar={() => {
+            if (!capturandoFoto) {
+              setFotoCapturadaUri(null);
+              setModalCameraVisivel(false);
+            }
+          }}
+          cameraRef={cameraRef}
+          facing={cameraFacing}
+          onAlternarCamera={() =>
+            setCameraFacing((prev) => (prev === "front" ? "back" : "front"))
+          }
+          fotoCapturadaUri={fotoCapturadaUri}
+          capturando={capturandoFoto}
+          onCapturar={capturarFotoPerfil}
+          onTentarNovamente={() => setFotoCapturadaUri(null)}
+          onConfirmar={confirmarFotoCapturada}
+          onEspelhar={espelharFotoCapturada}
+          espelhando={espelhandoPreview}
+          textoBotaoPrimario="Usar foto"
+          textoBotaoSecundario="Tentar novamente"
+          containerStyle={{
+            paddingTop: Math.max(insets.top, moderateScale(16)),
+            paddingBottom: Math.max(insets.bottom, moderateScale(12)),
+          }}
+        />
       </Modal>
 
       <ModalConfirmarSenhaPerfil
@@ -978,131 +871,5 @@ const styles = StyleSheet.create({
     fontFamily: fontes.semiNegrito,
     fontSize: rem(0.88),
     color: cores.titulo,
-  },
-  cameraModalContainer: {
-    flex: 1,
-    backgroundColor: cores.fundoTela,
-  },
-  cameraHeaderBar: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingHorizontal: moderateScale(20),
-    paddingBottom: moderateScale(12),
-  },
-  cameraHeaderBtn: {
-    width: moderateScale(42),
-    height: moderateScale(42),
-    borderRadius: moderateScale(21),
-    backgroundColor: cores.fundoBanner,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  cameraHeaderTitulo: {
-    fontFamily: fontes.negrito,
-    fontSize: rem(1.1),
-    color: cores.azulEscuro,
-  },
-  cameraCardWrapper: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    paddingHorizontal: moderateScale(20),
-    paddingVertical: moderateScale(8),
-  },
-  cameraCard: {
-    width: "100%",
-    maxWidth: moderateScale(360),
-    aspectRatio: 1,
-    borderRadius: moderateScale(24),
-    overflow: "hidden",
-    backgroundColor: "#000000",
-  },
-  fullCamera: {
-    flex: 1,
-  },
-  cameraControlsBar: {
-    alignItems: "center",
-    justifyContent: "center",
-    paddingTop: moderateScale(16),
-    paddingBottom: moderateScale(8),
-  },
-  cameraCaptureBtn: {
-    width: moderateScale(68),
-    height: moderateScale(68),
-    borderRadius: moderateScale(34),
-    backgroundColor: cores.azulPetroleo,
-    justifyContent: "center",
-    alignItems: "center",
-    borderWidth: 3,
-    borderColor: cores.verdeAgua,
-    ...shadows.padrao,
-  },
-  previewCenter: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    paddingHorizontal: moderateScale(24),
-  },
-  previewAvatarFrame: {
-    width: moderateScale(250),
-    height: moderateScale(250),
-    borderRadius: moderateScale(125),
-    overflow: "hidden",
-    borderWidth: 3,
-    borderColor: cores.verdeAgua,
-    backgroundColor: "#E2E8F0",
-    ...shadows.padrao,
-  },
-  previewAvatarImagem: {
-    width: "100%",
-    height: "100%",
-  },
-  previewSubtitulo: {
-    marginTop: moderateScale(18),
-    fontFamily: fontes.media,
-    fontSize: rem(0.9),
-    color: cores.azulEscuro,
-    textAlign: "center",
-  },
-  previewBottomBar: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: moderateScale(20),
-    paddingTop: moderateScale(12),
-    gap: moderateScale(12),
-  },
-  previewBtnSecundario: {
-    flex: 1,
-    height: moderateScale(50),
-    borderRadius: moderateScale(14),
-    borderWidth: 1.5,
-    borderColor: cores.borda,
-    backgroundColor: "#FFFFFF",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: moderateScale(8),
-  },
-  previewBtnSecundarioTexto: {
-    fontFamily: fontes.semiNegrito,
-    fontSize: rem(0.92),
-    color: cores.azulEscuro,
-  },
-  previewBtnPrimario: {
-    flex: 1,
-    height: moderateScale(50),
-    borderRadius: moderateScale(14),
-    backgroundColor: cores.azulPetroleo,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: moderateScale(8),
-  },
-  previewBtnPrimarioTexto: {
-    fontFamily: fontes.negrito,
-    fontSize: rem(0.92),
-    color: "#FFFFFF",
   },
 });
