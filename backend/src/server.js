@@ -8,6 +8,7 @@ const syncRoutes = require("./routes/syncRoutes");
 const estruturaRoutes = require("./routes/estruturaRoutes");
 const medicaoRoutes = require("./routes/medicaoRoutes");
 const cicloRoutes = require("./routes/cicloRoutes");
+const { executarMigrations } = require("./database/migrate");
 
 const app = express();
 
@@ -54,9 +55,16 @@ app.use((err, _req, res, next) => {
 
 const PORT = process.env.PORT || 3000;
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Servidor rodando na porta ${PORT}`);
-  });
+  executarMigrations()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`Servidor rodando na porta ${PORT}`);
+      });
+    })
+    .catch((error) => {
+      console.error("Erro ao aplicar schema/migrations do banco:", error);
+      process.exit(1);
+    });
 }
 
 module.exports = app;
