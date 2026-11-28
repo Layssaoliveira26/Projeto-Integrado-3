@@ -733,17 +733,18 @@ export default function PerfilScreen({ navigation }) {
 
               <View style={styles.cameraCardWrapper}>
                 <View style={styles.cameraCard}>
-                  <CameraView
-                    ref={cameraRef}
-                    style={StyleSheet.absoluteFillObject}
-                    facing={cameraFacing}
-                  />
-
-                  <View style={styles.cameraGuideOverlay} pointerEvents="none">
-                    <View style={styles.cameraGuideCircle} />
-                    <Text style={styles.cameraGuideText}>
-                      Centralize seu rosto
-                    </Text>
+                  <View style={styles.fullCamera}>
+                    <CameraView
+                      ref={cameraRef}
+                      style={styles.fullCamera}
+                      facing={cameraFacing}
+                    />
+                    <View style={styles.cameraGuideOverlay} pointerEvents="none">
+                      <View style={styles.cameraGuideCircle} />
+                      <Text style={styles.cameraGuideText}>
+                        Centralize seu rosto
+                      </Text>
+                    </View>
                   </View>
                 </View>
               </View>
@@ -1012,15 +1013,25 @@ const styles = StyleSheet.create({
   },
   cameraCardWrapper: {
     flex: 1,
+    justifyContent: "center",
     paddingHorizontal: moderateScale(20),
     paddingVertical: moderateScale(8),
   },
   cameraCard: {
     flex: 1,
-    borderRadius: moderateScale(24),
+    width: "100%",
+    minHeight: moderateScale(300),
+    maxHeight: moderateScale(520),
+    borderRadius: moderateScale(20),
+    position: "relative",
+    backgroundColor: "#000000",
+  },
+  fullCamera: {
+    flex: 1,
+    width: "100%",
+    height: "100%",
+    borderRadius: moderateScale(20),
     overflow: "hidden",
-    backgroundColor: "#111827",
-    ...shadows.padrao,
   },
   cameraGuideOverlay: {
     ...StyleSheet.absoluteFillObject,
