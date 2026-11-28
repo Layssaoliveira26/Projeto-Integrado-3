@@ -10,14 +10,13 @@ import {
   bordas,
   fontes,
   shadows,
-  gradienteCores,
   gardianteDistribuicaoHeader,
-  gradienteDistribuicaoCompleta,
   rem,
   moderateScale,
 } from "../styles/theme";
 
 const AVATAR_PADRAO = require("../utils/img/avatar.png");
+const LOGO_METRIA = require("../../assets/metria-logo.png");
 
 export default function HomeHeader({ onLogout, onPressPerfil }) {
   const { usuario } = useAuth();
@@ -41,13 +40,14 @@ export default function HomeHeader({ onLogout, onPressPerfil }) {
       ]}
     >
       <View style={styles.marca}>
-        <LinearGradient
-          colors={gradienteCores}
-          locations={gradienteDistribuicaoCompleta}
-          start={{ x: 0.5, y: 0 }}
-          end={{ x: 0.5, y: 1 }}
-          style={styles.logoBolinha}
-        />
+        <View style={styles.logoBadge}>
+          <Image
+            source={LOGO_METRIA}
+            style={styles.logoIcone}
+            resizeMode="contain"
+            accessibilityLabel="Logo do Metria"
+          />
+        </View>
         <Text style={styles.logo}>Metria</Text>
       </View>
 
@@ -96,11 +96,19 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
   },
-  logoBolinha: {
-    width: moderateScale(26),
-    height: moderateScale(26),
-    borderRadius: moderateScale(13),
+  logoBadge: {
+    width: moderateScale(30),
+    height: moderateScale(30),
+    borderRadius: moderateScale(9),
+    backgroundColor: cores.fundoTela,
+    alignItems: "center",
+    justifyContent: "center",
     marginRight: moderateScale(10),
+    padding: moderateScale(3),
+  },
+  logoIcone: {
+    width: "100%",
+    height: "100%",
   },
   logo: {
     fontFamily: fontes.semiNegrito,
