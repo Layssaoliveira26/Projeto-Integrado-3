@@ -1004,9 +1004,8 @@ const styles = StyleSheet.create({
   },
   headerImage: {
     ...StyleSheet.absoluteFillObject,
-    width: "100%",
-    height: "100%",
     opacity: 0.88,
+    zIndex: 0,
   },
   topFade: {
     position: "absolute",

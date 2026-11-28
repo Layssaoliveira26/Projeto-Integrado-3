@@ -525,8 +525,6 @@ const styles = StyleSheet.create({
   },
   imagemCapa: {
     ...StyleSheet.absoluteFillObject,
-    width: "100%",
-    height: "100%",
   },
   overlayIconeUpload: {
     ...StyleSheet.absoluteFillObject,
