@@ -15,6 +15,7 @@ router.delete("/:id", obraController.deletar);
 
 // Rota específica para arquivar
 router.patch("/:id/arquivar", obraController.arquivar);
+router.patch("/:id/encerrar", obraController.encerrar);
 
 // Rotas da planilha-base orçamentária da obra (US08)
 router.post("/:id/planilha-base", planilhaController.importar);

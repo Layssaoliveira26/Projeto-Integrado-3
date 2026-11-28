@@ -47,8 +47,8 @@ const criarObra = async ({ nome, endereco, data_inicio, data_conclusao, descrica
   return novaObra;
 };
 
-const listarObras = async (usuarioId, incluirArquivadas = false) => {
-  const obras = await obraRepository.listarPorUsuario(usuarioId, incluirArquivadas);
+const listarObras = async (usuarioId, incluirArquivadas = false, incluirEncerradas = false) => {
+  const obras = await obraRepository.listarPorUsuario(usuarioId, incluirArquivadas, incluirEncerradas);
   return obras;
 };
 
@@ -95,6 +95,20 @@ const arquivarObra = async (id, usuarioId) => {
   return obraArquivada;
 };
 
+const encerrarObra = async (id, usuarioId) => {
+  const obraExistente = await obraRepository.buscarPorId(id, usuarioId);
+  if (!obraExistente) {
+    throw new Error("Obra não encontrada ou você não tem permissão para encerrá-la.");
+  }
+
+  if (obraExistente.status === "encerrada") {
+    throw new Error("Esta obra já está encerrada.");
+  }
+
+  const obraEncerrada = await obraRepository.mudarStatus(id, usuarioId, "encerrada");
+  return obraEncerrada;
+};
+
 const obterObraPorId = async (id, usuarioId) => {
   const obra = await obraRepository.buscarPorId(id, usuarioId);
   if (!obra) {
@@ -109,5 +123,6 @@ module.exports = {
   obterObraPorId,
   atualizarObra,
   deletarObra,
-  arquivarObra
+  arquivarObra,
+  encerrarObra
 };

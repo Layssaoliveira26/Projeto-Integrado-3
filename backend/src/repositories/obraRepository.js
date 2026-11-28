@@ -30,15 +30,21 @@ const buscarPorId = async (id, usuarioId) => {
   return rows[0] || null;
 };
 
-const listarPorUsuario = async (usuarioId, incluirArquivadas = false) => {
+const listarPorUsuario = async (usuarioId, incluirArquivadas = false, incluirEncerradas = false) => {
   let sql = `
     SELECT * FROM obras 
     WHERE usuario_id = $1
   `;
   const values = [usuarioId];
 
-  if (!incluirArquivadas) {
+  if (!incluirArquivadas && !incluirEncerradas) {
     sql += ` AND status = 'ativa'`;
+  } else if (incluirArquivadas && !incluirEncerradas) {
+    sql += ` AND status = 'arquivada'`;
+  } else if (!incluirArquivadas && incluirEncerradas) {
+    sql += ` AND status = 'encerrada'`;
+  } else {
+    sql += ` AND status IN ('arquivada', 'encerrada')`;
   }
   
   sql += ` ORDER BY created_at DESC`;
@@ -80,7 +86,10 @@ const deletar = async (id, usuarioId) => {
 const mudarStatus = async (id, usuarioId, status) => {
   const sql = `
     UPDATE obras 
-    SET status = $1, updated_at = CURRENT_TIMESTAMP
+    SET status = $1::varchar(20),
+        data_arquivamento = CASE WHEN $1::varchar(20) = 'arquivada' THEN CURRENT_TIMESTAMP ELSE data_arquivamento END,
+        data_encerramento = CASE WHEN $1::varchar(20) = 'encerrada' THEN CURRENT_TIMESTAMP ELSE data_encerramento END,
+        updated_at = CURRENT_TIMESTAMP
     WHERE id = $2 AND usuario_id = $3
     RETURNING *;
   `;
