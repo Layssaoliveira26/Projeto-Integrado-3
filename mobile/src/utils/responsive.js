@@ -1,5 +1,13 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Dimensions, PixelRatio, useWindowDimensions, Keyboard, Platform } from "react-native";
+import {
+  Dimensions,
+  PixelRatio,
+  useWindowDimensions,
+  Keyboard,
+  Platform,
+  UIManager,
+  findNodeHandle,
+} from "react-native";
 
 const BASE_WIDTH = 375;
 const BASE_HEIGHT = 812;
@@ -117,40 +125,73 @@ export const useKeyboardScroll = (scrollViewRef) => {
       }
 
       if (typeof target === "object") {
-        const { node, fallbackY, margemExtra = 36 } = target;
+        const { node, fallbackY, margemExtra = 32 } = target;
         const keyboardTop = keyboardTopRef.current;
 
-        if (node && typeof node.measureInWindow === "function" && keyboardTop > 0) {
-          node.measureInWindow((_x, y, _w, height) => {
-            if (typeof y !== "number" || typeof height !== "number" || height <= 0) {
-              if (fallbackY === "end") {
-                scrollView.scrollToEnd({ animated: true });
-              } else if (typeof fallbackY === "number") {
-                scrollView.scrollTo({ y: fallbackY, animated: true });
-              }
+        const aplicarFallback = () => {
+          if (fallbackY === "end") {
+            scrollView.scrollToEnd({ animated: true });
+          } else if (typeof fallbackY === "number") {
+            scrollView.scrollTo({ y: fallbackY, animated: true });
+          }
+        };
+
+        const medirNode = (alvo, cb) => {
+          if (!alvo) return cb(null);
+          if (typeof alvo.measureInWindow === "function") {
+            alvo.measureInWindow((x, y, w, h) => cb({ x, y, w, h }));
+            return;
+          }
+          const handle = typeof alvo === "number" ? alvo : findNodeHandle(alvo);
+          if (handle && UIManager?.measureInWindow) {
+            UIManager.measureInWindow(handle, (x, y, w, h) => cb({ x, y, w, h }));
+            return;
+          }
+          cb(null);
+        };
+
+        medirNode(node, (inputRect) => {
+          if (
+            !inputRect ||
+            typeof inputRect.y !== "number" ||
+            typeof inputRect.h !== "number" ||
+            inputRect.h <= 0
+          ) {
+            aplicarFallback();
+            return;
+          }
+
+          medirNode(scrollView, (svRect) => {
+            const svBottom =
+              svRect && typeof svRect.y === "number" && svRect.h > 0
+                ? svRect.y + svRect.h
+                : 0;
+            const limiteInferior =
+              svBottom > 0 && keyboardTop > 0
+                ? Math.min(svBottom, keyboardTop)
+                : svBottom > 0
+                  ? svBottom
+                  : keyboardTop;
+
+            if (!limiteInferior || limiteInferior <= 0) {
+              aplicarFallback();
               return;
             }
 
-            const inputBottom = y + height;
-            const desiredBottom = keyboardTop - margemExtra;
+            const inputBottom = inputRect.y + inputRect.h;
+            const desiredBottom = limiteInferior - margemExtra;
 
             if (inputBottom > desiredBottom) {
               const delta = inputBottom - desiredBottom;
               const nextY = Math.max(0, currentScrollYRef.current + delta);
               scrollView.scrollTo({ y: nextY, animated: true });
-            } else if (y < 72 && currentScrollYRef.current > 0) {
-              const nextY = Math.max(0, currentScrollYRef.current - (72 - y));
+            } else if (svRect && inputRect.y < svRect.y + 16 && currentScrollYRef.current > 0) {
+              const nextY = Math.max(0, currentScrollYRef.current - (svRect.y + 16 - inputRect.y));
               scrollView.scrollTo({ y: nextY, animated: true });
             }
           });
-          return;
-        }
-
-        if (fallbackY === "end") {
-          scrollView.scrollToEnd({ animated: true });
-        } else if (typeof fallbackY === "number") {
-          scrollView.scrollTo({ y: fallbackY, animated: true });
-        }
+        });
+        return;
       }
     },
     [scrollViewRef],

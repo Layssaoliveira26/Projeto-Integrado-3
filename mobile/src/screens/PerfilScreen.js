@@ -405,7 +405,6 @@ export default function PerfilScreen({ navigation }) {
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior="padding"
-        keyboardVerticalOffset={Platform.OS === "ios" ? 0 : insets.top}
       >
         <ScrollView
           ref={scrollViewRef}

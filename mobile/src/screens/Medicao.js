@@ -427,7 +427,6 @@ export default function MedicaoScreen({ navigation, route }) {
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior="padding"
-        keyboardVerticalOffset={Platform.OS === "ios" ? 0 : StatusBar.currentHeight || 0}
       >
         <ScrollView
           ref={scrollViewRef}

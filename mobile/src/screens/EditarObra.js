@@ -329,11 +329,7 @@ export default function EditarObra({ navigation, route }) {
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
         behavior="padding"
-        keyboardVerticalOffset={
-          Platform.OS === "ios"
-            ? 10
-            : Math.max(insets.top, StatusBar.currentHeight || 0)
-        }
+        keyboardVerticalOffset={Platform.OS === "ios" ? 10 : 0}
       >
         {/* Cabeçalho */}
         <View style={styles.header}>
@@ -498,7 +494,7 @@ export default function EditarObra({ navigation, route }) {
             onChangeText={setDescricao}
             multiline
             textAlignVertical="top"
-            onFocus={(e) => scrollToInput(e, 460, 48)}
+            onFocus={(e) => scrollToInput(e, 560, 36)}
           />
 
           {/* Adicionar dias ao prazo final (Figma RF04 -1 e -2) */}

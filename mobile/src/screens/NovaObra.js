@@ -198,11 +198,7 @@ export default function NovaObra({ navigation }) {
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
         behavior="padding"
-        keyboardVerticalOffset={
-          Platform.OS === "ios"
-            ? 10
-            : Math.max(insets.top, StatusBar.currentHeight || 0)
-        }
+        keyboardVerticalOffset={Platform.OS === "ios" ? 10 : 0}
       >
         {/* Cabeçalho */}
         <View style={styles.header}>
