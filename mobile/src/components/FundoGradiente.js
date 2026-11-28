@@ -6,22 +6,20 @@ import {
   Platform,
   Keyboard,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
-import { gradienteCores, useKeyboardPadding } from "../styles/theme";
+import { gradienteCores, useKeyboardPadding, useKeyboardScroll } from "../styles/theme";
 import { ScrollContext } from "../context/ScrollContext";
 
 export default function FundoGradiente({ children }) {
-  const keyboardPadding = useKeyboardPadding(36, 24);
+  const insets = useSafeAreaInsets();
+  const keyboardPadding = useKeyboardPadding(36, 120);
   const scrollViewRef = useRef(null);
   const [tecladoAberto, setTecladoAberto] = useState(false);
+  const { scrollToY, scrollToEnd, scrollToInput, onScroll } = useKeyboardScroll(scrollViewRef);
 
   const scrollTo = (y) => {
-    scrollViewRef.current?.scrollTo({ y, animated: true });
-  };
-
-  const scrollToEnd = () => {
-    scrollViewRef.current?.scrollToEnd({ animated: true });
+    scrollToY(y);
   };
 
   useEffect(() => {
@@ -32,13 +30,6 @@ export default function FundoGradiente({ children }) {
 
     const onShow = () => {
       setTecladoAberto(true);
-      // Rola automaticamente para cima para dar visibilidade aos campos e botões
-      setTimeout(() => {
-        scrollViewRef.current?.scrollTo({ y: 140, animated: true });
-      }, 100);
-      setTimeout(() => {
-        scrollViewRef.current?.scrollTo({ y: 140, animated: true });
-      }, 250);
     };
 
     const onHide = () => {
@@ -67,10 +58,13 @@ export default function FundoGradiente({ children }) {
       <SafeAreaView style={styles.safeArea}>
         <KeyboardAvoidingView
           style={styles.keyboardView}
-          behavior={Platform.OS === "ios" ? "padding" : undefined}
+          behavior="padding"
+          keyboardVerticalOffset={Platform.OS === "ios" ? 0 : insets.top}
         >
           <ScrollView
             ref={scrollViewRef}
+            onScroll={onScroll}
+            scrollEventThrottle={16}
             contentContainerStyle={[
               styles.scrollContent,
               tecladoAberto && styles.scrollContentTecladoAberto,
@@ -79,7 +73,7 @@ export default function FundoGradiente({ children }) {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            <ScrollContext.Provider value={{ scrollTo, scrollToEnd }}>
+            <ScrollContext.Provider value={{ scrollTo, scrollToEnd, scrollToInput }}>
               {children}
             </ScrollContext.Provider>
           </ScrollView>
