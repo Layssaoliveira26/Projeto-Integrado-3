@@ -289,7 +289,7 @@ export default function PerfilScreen({ navigation }) {
   };
 
   const confirmarFotoCapturada = async () => {
-    if (!fotoCapturadaUri) return;
+    if (!fotoCapturadaUri || espelhandoPreview) return;
     const uriConfirmada = fotoCapturadaUri;
     setModalCameraVisivel(false);
     setFotoCapturadaUri(null);
@@ -619,7 +619,7 @@ export default function PerfilScreen({ navigation }) {
         animationType="slide"
         statusBarTranslucent
         onRequestClose={() => {
-          if (!capturandoFoto) {
+          if (!capturandoFoto && !espelhandoPreview) {
             setFotoCapturadaUri(null);
             setModalCameraVisivel(false);
           }
@@ -628,7 +628,7 @@ export default function PerfilScreen({ navigation }) {
         <CameraCaptura
           titulo="Foto de perfil"
           onVoltar={() => {
-            if (!capturandoFoto) {
+            if (!capturandoFoto && !espelhandoPreview) {
               setFotoCapturadaUri(null);
               setModalCameraVisivel(false);
             }

@@ -154,7 +154,7 @@ export default function CameraCaptura({
               style={styles.secondaryButton}
               onPress={onTentarNovamente}
               activeOpacity={0.8}
-              disabled={desabilitarAcoes || confirmando}
+              disabled={desabilitarAcoes || confirmando || espelhando}
             >
               <Text style={styles.secondaryButtonText}>
                 {textoBotaoSecundario}
@@ -165,7 +165,7 @@ export default function CameraCaptura({
               style={styles.primaryButton}
               onPress={onConfirmar}
               activeOpacity={0.8}
-              disabled={desabilitarAcoes || confirmando}
+              disabled={desabilitarAcoes || confirmando || espelhando}
             >
               {confirmando ? (
                 <ActivityIndicator color={cores.azulEscuro} size="small" />

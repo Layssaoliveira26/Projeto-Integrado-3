@@ -4,7 +4,6 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  Image,
   ActivityIndicator,
   StatusBar,
   Alert,
@@ -16,7 +15,7 @@ import * as Location from "expo-location";
 import * as FileSystem from "expo-file-system/legacy";
 import * as ImageManipulator from "expo-image-manipulator";
 import { ChevronLeft, Camera } from "lucide-react-native";
-import theme, { cores, fontes, rem, moderateScale } from "../styles/theme";
+import { cores, fontes, rem, moderateScale } from "../styles/theme";
 import ModalFeedback from "../components/ModalFeedback";
 import CameraCaptura from "../components/CameraCaptura";
 import useFeedbackAcao from "../hooks/useFeedbackAcao";
@@ -347,12 +346,6 @@ const styles = StyleSheet.create({
     fontFamily: fontes.regular,
     marginTop: moderateScale(2),
   },
-  content: {
-    flex: 1,
-    paddingHorizontal: moderateScale(20),
-    paddingTop: moderateScale(10),
-    paddingBottom: moderateScale(20),
-  },
   cameraCard: {
     flex: 1,
     width: "100%",
@@ -362,53 +355,6 @@ const styles = StyleSheet.create({
     position: "relative",
     backgroundColor: "#000000",
     marginBottom: moderateScale(28),
-  },
-  cameraCardCaptured: {
-    borderWidth: 2,
-    borderColor: cores.verdeAgua,
-  },
-  fullCamera: {
-    flex: 1,
-    width: "100%",
-    height: "100%",
-    borderRadius: moderateScale(20),
-    overflow: "hidden",
-  },
-  photoWrapper: {
-    flex: 1,
-    width: "100%",
-    height: "100%",
-    borderRadius: moderateScale(18),
-    overflow: "hidden",
-    position: "relative",
-  },
-  fullImage: {
-    width: "100%",
-    height: "100%",
-  },
-  gridRow: {
-    flex: 1,
-    flexDirection: "row",
-  },
-  gridCell: {
-    flex: 1,
-  },
-  gridBorderLeftRight: {
-    borderLeftWidth: 1,
-    borderRightWidth: 1,
-    borderColor: "rgba(0, 229, 188, 0.4)",
-  },
-  gridBorderTopBottom: {
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
-    borderColor: "rgba(0, 229, 188, 0.4)",
-  },
-  gridOverlay: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
   },
   overlayContainer: {
     position: "absolute",
@@ -456,54 +402,5 @@ const styles = StyleSheet.create({
     textShadowColor: "rgba(0, 0, 0, 0.75)",
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 3,
-  },
-  floatingCameraButton: {
-    position: "absolute",
-    bottom: moderateScale(-26),
-    alignSelf: "center",
-    width: moderateScale(60),
-    height: moderateScale(60),
-    borderRadius: moderateScale(30),
-    backgroundColor: cores.verdeAgua,
-    justifyContent: "center",
-    alignItems: "center",
-    elevation: 6,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
-    shadowRadius: 6,
-    zIndex: 10,
-  },
-  actionsContainer: {
-    marginTop: moderateScale(10),
-    gap: moderateScale(12),
-  },
-  primaryButton: {
-    width: "100%",
-    height: moderateScale(48),
-    borderRadius: moderateScale(14),
-    backgroundColor: cores.verdeAgua,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  primaryButtonText: {
-    color: cores.azulEscuro,
-    fontSize: rem(0.95),
-    fontFamily: fontes.negrito,
-  },
-  secondaryButton: {
-    width: "100%",
-    height: moderateScale(48),
-    borderRadius: moderateScale(14),
-    backgroundColor: cores.fundoCard,
-    borderWidth: 1,
-    borderColor: cores.borda,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  secondaryButtonText: {
-    color: cores.azulPetroleo,
-    fontSize: rem(0.95),
-    fontFamily: fontes.semiNegrito,
   },
 });
