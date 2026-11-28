@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   StatusBar,
   Alert,
+  Linking,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CameraView, useCameraPermissions } from "expo-camera";
@@ -16,9 +17,14 @@ import * as FileSystem from "expo-file-system/legacy";
 import * as ImageManipulator from "expo-image-manipulator";
 import { ChevronLeft, Camera } from "lucide-react-native";
 import theme, { cores, fontes, rem, moderateScale } from "../styles/theme";
-import FeedbackModal from "../components/FeedbackModal";
+import ModalFeedback from "../components/ModalFeedback";
+import useFeedbackAcao from "../hooks/useFeedbackAcao";
 import { useAuth } from "../context/AuthContext";
 import { salvarFotografia } from "../repositories/fotografiaRepository";
+import { obterObraLocalPorId } from "../repositories/obraLocalRepository";
+import { agendarSincronizacao } from "../sync/syncManager";
+import { gerarUUID } from "../utils/uuid";
+import { obterEnderecoPorCoordenadas } from "../utils/geolocalizacaoUtils";
 
 export default function CapturaFotoScreen({ route, navigation }) {
   const { servicoId, cicloId, obraId, etapaId, servicoNome } = route.params || {};
@@ -33,8 +39,7 @@ export default function CapturaFotoScreen({ route, navigation }) {
   const [capturedTime, setCapturedTime] = useState("");
   const [capturedDateTimeISO, setCapturedDateTimeISO] = useState("");
   const [carregandoFoto, setCarregandoFoto] = useState(false);
-  const [enviando, setEnviando] = useState(false);
-  const [feedback, setFeedback] = useState(null); // null | "loading" | "success"
+  const { feedback, executar } = useFeedbackAcao();
 
   const cameraRef = useRef(null);
 
@@ -52,31 +57,57 @@ export default function CapturaFotoScreen({ route, navigation }) {
 
   const obterLocalizacaoAtual = async () => {
     try {
-      const location = await Location.getCurrentPositionAsync({
+      // Timeout explícito de 4 segundos para evitar travamento em ambientes internos ou emuladores
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Timeout GPS")), 4000)
+      );
+
+      const posicaoPromise = Location.getCurrentPositionAsync({
         accuracy: Location.Accuracy.High,
       });
-      setLocationCoords({
-        latitude: location.coords.latitude,
-        longitude: location.coords.longitude,
-      });
 
-      const geocode = await Location.reverseGeocodeAsync({
-        latitude: location.coords.latitude,
-        longitude: location.coords.longitude,
-      });
+      let location = null;
+      try {
+        location = await Promise.race([posicaoPromise, timeoutPromise]);
+      } catch (gpsError) {
+        // Fallback suave: tenta a última localização conhecida do dispositivo
+        try {
+          location = await Location.getLastKnownPositionAsync();
+        } catch {
+          location = null;
+        }
+      }
 
-      if (geocode && geocode.length > 0) {
-        const item = geocode[0];
-        const rua = item.street || item.name || "";
-        const cidade = item.subregion || item.city || "";
-        setLocationText(rua ? `${rua}, ${cidade}` : cidade || "Localização obtida");
+      if (location?.coords) {
+        setLocationCoords({
+          latitude: location.coords.latitude,
+          longitude: location.coords.longitude,
+        });
+
+        let enderecoObraFallback = "";
+        if (obraId) {
+          try {
+            const obraLocal = await obterObraLocalPorId(obraId);
+            enderecoObraFallback = obraLocal?.endereco || "";
+          } catch {
+            enderecoObraFallback = "";
+          }
+        }
+
+        const enderecoFormatado = await obterEnderecoPorCoordenadas({
+          latitude: location.coords.latitude,
+          longitude: location.coords.longitude,
+          reverseGeocodeFn: Location.reverseGeocodeAsync,
+          enderecoFallback: enderecoObraFallback,
+        });
+
+        setLocationText(enderecoFormatado);
       } else {
-        setLocationText(
-          `${location.coords.latitude.toFixed(4)}, ${location.coords.longitude.toFixed(4)}`
-        );
+        // Continuidade suave sem bloquear interface
+        setLocationText("Localização não informada");
       }
     } catch (error) {
-      setLocationText("Localização indisponível");
+      setLocationText("Localização não informada");
     }
   };
 
@@ -90,13 +121,48 @@ export default function CapturaFotoScreen({ route, navigation }) {
 
   if (!permission.granted) {
     return (
-      <SafeAreaView style={styles.centerContainer}>
-        <Text style={styles.permissaoTexto}>
-          Precisamos de acesso à câmera para registrar as fotos do serviço.
-        </Text>
-        <TouchableOpacity style={styles.botaoPermissao} onPress={requestPermission}>
-          <Text style={styles.botaoPermissaoTexto}>Conceder Permissão</Text>
-        </TouchableOpacity>
+      <SafeAreaView style={styles.container}>
+        <StatusBar barStyle="dark-content" backgroundColor={cores.fundoTela} />
+        <View style={styles.header}>
+          <TouchableOpacity
+            style={styles.headerButton}
+            onPress={() => navigation.goBack()}
+            activeOpacity={0.7}
+            accessibilityLabel="Voltar"
+          >
+            <ChevronLeft color={cores.azulEscuro} size={moderateScale(28)} />
+            <View style={{ flex: 1, marginRight: moderateScale(16) }}>
+              <Text style={styles.headerTitle}>Capturar foto</Text>
+              {Boolean(servicoNome) && (
+                <Text style={styles.headerSubtitle} numberOfLines={1}>
+                  {servicoNome}
+                </Text>
+              )}
+            </View>
+          </TouchableOpacity>
+        </View>
+        <View style={styles.centerContainer}>
+          <Camera
+            size={moderateScale(44)}
+            color={cores.azulPetroleo}
+            style={{ marginBottom: moderateScale(14) }}
+          />
+          <Text style={styles.permissaoTexto}>
+            Precisamos de acesso à câmera para registrar as fotos do serviço.
+          </Text>
+          {permission.canAskAgain !== false ? (
+            <TouchableOpacity style={styles.botaoPermissao} onPress={requestPermission}>
+              <Text style={styles.botaoPermissaoTexto}>Conceder Permissão</Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity
+              style={styles.botaoPermissao}
+              onPress={() => Linking.openSettings()}
+            >
+              <Text style={styles.botaoPermissaoTexto}>Abrir Configurações</Text>
+            </TouchableOpacity>
+          )}
+        </View>
       </SafeAreaView>
     );
   }
@@ -149,11 +215,9 @@ export default function CapturaFotoScreen({ route, navigation }) {
 
   const handleConfirmar = async () => {
     if (!capturedPhoto) return;
-    setEnviando(true);
-    setFeedback("loading");
 
-    try {
-      const idFoto = Date.now().toString();
+    await executar("registrarImagem", async () => {
+      const idFoto = gerarUUID();
       const fileName = `foto_comprimida_${servicoId || "srv"}_${idFoto}.jpg`;
       const destPath = `${FileSystem.documentDirectory}${fileName}`;
 
@@ -177,18 +241,17 @@ export default function CapturaFotoScreen({ route, navigation }) {
       };
 
       await salvarFotografia(dadosFotografia);
-      setFeedback("success");
-      setTimeout(() => {
-        setFeedback(null);
-        navigation.goBack();
-      }, 1200);
-    } catch (error) {
-      setFeedback(null);
-      console.error("Erro ao salvar fotografia:", error);
-      Alert.alert("Erro", "Não foi possível salvar a foto no dispositivo. Tente novamente.");
-    } finally {
-      setEnviando(false);
-    }
+      agendarSincronizacao();
+    }, {
+      aoConcluir: () => navigation.goBack(),
+      aoFalhar: (error) => {
+        console.error("Erro ao salvar fotografia:", error);
+        Alert.alert(
+          "Erro",
+          "Não foi possível salvar a foto no dispositivo. Tente novamente.",
+        );
+      },
+    });
   };
 
   return (
@@ -221,7 +284,7 @@ export default function CapturaFotoScreen({ route, navigation }) {
               <View style={styles.overlayContainer}>
                 <View style={styles.overlayLeft}>
                   <Text style={styles.overlayLabel}>Geolocalização:</Text>
-                  <Text style={styles.overlayValue} numberOfLines={1}>
+                  <Text style={styles.overlayValue} numberOfLines={3}>
                     {locationText || "Localização"}
                   </Text>
                 </View>
@@ -275,7 +338,7 @@ export default function CapturaFotoScreen({ route, navigation }) {
               style={styles.secondaryButton}
               onPress={handleRetake}
               activeOpacity={0.8}
-              disabled={enviando}
+              disabled={feedback.visible}
             >
               <Text style={styles.secondaryButtonText}>Tentar novamente</Text>
             </TouchableOpacity>
@@ -284,9 +347,9 @@ export default function CapturaFotoScreen({ route, navigation }) {
               style={styles.primaryButton}
               onPress={handleConfirmar}
               activeOpacity={0.8}
-              disabled={enviando}
+              disabled={feedback.visible}
             >
-              {enviando ? (
+              {feedback.visible && feedback.estado === "loading" ? (
                 <ActivityIndicator color={cores.azulEscuro} size="small" />
               ) : (
                 <Text style={styles.primaryButtonText}>Registrar</Text>
@@ -296,17 +359,7 @@ export default function CapturaFotoScreen({ route, navigation }) {
         )}
       </View>
 
-      <FeedbackModal
-        visible={feedback !== null}
-        variant={feedback ?? "loading"}
-        title={feedback === "success" ? "Foto registrada" : "Processando foto"}
-        message={
-          feedback === "success"
-            ? "A foto foi registrada e guardada no dispositivo."
-            : "Salvando a fotografia no dispositivo..."
-        }
-        onRequestClose={() => setFeedback(null)}
-      />
+      <ModalFeedback {...feedback} />
     </SafeAreaView>
   );
 }
@@ -368,12 +421,14 @@ const styles = StyleSheet.create({
     paddingBottom: moderateScale(20),
   },
   cameraCard: {
+    flex: 1,
     width: "100%",
-    height: moderateScale(420),
+    minHeight: moderateScale(300),
+    maxHeight: moderateScale(520),
     borderRadius: moderateScale(20),
     position: "relative",
     backgroundColor: "#000000",
-    marginBottom: moderateScale(36),
+    marginBottom: moderateScale(28),
   },
   cameraCardCaptured: {
     borderWidth: 2,

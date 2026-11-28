@@ -1,32 +1,21 @@
 {
   "expo": {
-    "name": "mobile",
+    "name": "Metria",
     "slug": "mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "br.ufc.pies3.mobile",
-      "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
-      }
+      "supportsTablet": true
     },
     "android": {
-      "package": "br.ufc.pies3.mobile",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "permissions": [
-        "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO",
-        "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.ACCESS_FINE_LOCATION"
-      ]
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -40,6 +29,13 @@
         }
       ],
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "O app acessa suas fotos para escolher a foto de perfil ou capa da obra.",
+          "cameraPermission": "O app usa a câmera para tirar a foto de perfil."
+        }
+      ],
+      [
         "expo-location",
         {
           "locationAlwaysAndWhenInUsePermission": "O app usa sua localização para registrar onde a medição foi feita."
@@ -47,7 +43,8 @@
       ],
       "expo-font",
       "expo-secure-store",
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-sharing"
     ],
     "extra": {
       "apiUrl": "https://projeto-integrado-3.onrender.com",
