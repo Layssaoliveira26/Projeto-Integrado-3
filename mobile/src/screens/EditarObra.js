@@ -16,7 +16,6 @@ import {
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AlertTriangleGradient from "../components/AlertTriangleGradient";
 import ModalFeedback from "../components/ModalFeedback";
 import useFeedbackAcao from "../hooks/useFeedbackAcao";
@@ -31,7 +30,6 @@ import {
   moderateScale,
   isSmallPhone,
   useKeyboardPadding,
-  useKeyboardScroll,
 } from "../styles/theme";
 import api, { obterObra, atualizarObra } from "../services/api";
 import { selecionarEPersistirImagemCapa } from "../utils/imagemCapaUtils";
@@ -49,14 +47,12 @@ import {
 } from "../utils/prazoObraUtils";
 
 export default function EditarObra({ navigation, route }) {
-  const insets = useSafeAreaInsets();
   const scrollViewRef = useRef(null);
-  const { scrollToInput, onScroll } = useKeyboardScroll(scrollViewRef);
   const inputDiasRef = useRef(null);
   const { feedback, executar } = useFeedbackAcao();
   const keyboardPadding = useKeyboardPadding(
     moderateScale(36),
-    moderateScale(120),
+    moderateScale(24),
   );
   const telaPequena = isSmallPhone();
   const obraId = route?.params?.obraId || route?.params?.id;
@@ -328,7 +324,7 @@ export default function EditarObra({ navigation, route }) {
 
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
-        behavior="padding"
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
         keyboardVerticalOffset={Platform.OS === "ios" ? 10 : 0}
       >
         {/* Cabeçalho */}
@@ -353,8 +349,6 @@ export default function EditarObra({ navigation, route }) {
 
         <ScrollView
           ref={scrollViewRef}
-          onScroll={onScroll}
-          scrollEventThrottle={16}
           contentContainerStyle={[
             styles.scrollConteudo,
             { paddingBottom: keyboardPadding },
@@ -427,7 +421,9 @@ export default function EditarObra({ navigation, route }) {
             placeholderTextColor="#94A3B8"
             value={nome}
             onChangeText={setNome}
-            onFocus={(e) => scrollToInput(e, 80)}
+            onFocus={() =>
+              scrollViewRef.current?.scrollTo({ y: 50, animated: true })
+            }
           />
 
           {/* Campo *Endereço */}
@@ -438,7 +434,9 @@ export default function EditarObra({ navigation, route }) {
             placeholderTextColor="#94A3B8"
             value={endereco}
             onChangeText={setEndereco}
-            onFocus={(e) => scrollToInput(e, 160)}
+            onFocus={() =>
+              scrollViewRef.current?.scrollTo({ y: 120, animated: true })
+            }
           />
 
           {/* Datas lado a lado */}
@@ -457,7 +455,9 @@ export default function EditarObra({ navigation, route }) {
                 onChangeText={handleAlterarDataInicio}
                 keyboardType="numeric"
                 maxLength={10}
-                onFocus={(e) => scrollToInput(e, 240)}
+                onFocus={() =>
+                  scrollViewRef.current?.scrollTo({ y: 200, animated: true })
+                }
               />
             </View>
 
@@ -475,7 +475,9 @@ export default function EditarObra({ navigation, route }) {
                 onChangeText={handleAlterarDataConclusaoManual}
                 keyboardType="numeric"
                 maxLength={10}
-                onFocus={(e) => scrollToInput(e, 240)}
+                onFocus={() =>
+                  scrollViewRef.current?.scrollTo({ y: 200, animated: true })
+                }
               />
             </View>
           </View>
@@ -494,7 +496,9 @@ export default function EditarObra({ navigation, route }) {
             onChangeText={setDescricao}
             multiline
             textAlignVertical="top"
-            onFocus={(e) => scrollToInput(e, 560, 36)}
+            onFocus={() =>
+              scrollViewRef.current?.scrollTo({ y: 280, animated: true })
+            }
           />
 
           {/* Adicionar dias ao prazo final (Figma RF04 -1 e -2) */}
@@ -520,9 +524,9 @@ export default function EditarObra({ navigation, route }) {
                 keyboardType="number-pad"
                 maxLength={focadoDias ? 4 : 10}
                 accessibilityLabel="Quantidade de dias para adicionar ao prazo final"
-                onFocus={(e) => {
+                onFocus={() => {
                   setFocadoDias(true);
-                  scrollToInput(e, "end", 48);
+                  scrollViewRef.current?.scrollToEnd({ animated: true });
                 }}
                 onBlur={() => setFocadoDias(false)}
               />

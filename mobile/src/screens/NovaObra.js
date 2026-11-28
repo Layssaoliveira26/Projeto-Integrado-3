@@ -16,7 +16,6 @@ import {
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AlertTriangleGradient from "../components/AlertTriangleGradient";
 import ModalFeedback from "../components/ModalFeedback";
 import useFeedbackAcao from "../hooks/useFeedbackAcao";
@@ -30,19 +29,16 @@ import {
   rem,
   moderateScale,
   useKeyboardPadding,
-  useKeyboardScroll,
 } from "../styles/theme";
 import { criarObra } from "../services/api";
 import { selecionarEPersistirImagemCapa } from "../utils/imagemCapaUtils";
 
 export default function NovaObra({ navigation }) {
-  const insets = useSafeAreaInsets();
   const scrollViewRef = useRef(null);
-  const { scrollToInput, onScroll } = useKeyboardScroll(scrollViewRef);
   const { feedback, executar } = useFeedbackAcao();
   const keyboardPadding = useKeyboardPadding(
     moderateScale(36),
-    moderateScale(120),
+    moderateScale(24),
   );
   const [imagemCapa, setImagemCapa] = useState(null);
   const [nome, setNome] = useState("");
@@ -197,7 +193,7 @@ export default function NovaObra({ navigation }) {
 
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
-        behavior="padding"
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
         keyboardVerticalOffset={Platform.OS === "ios" ? 10 : 0}
       >
         {/* Cabeçalho */}
@@ -222,8 +218,6 @@ export default function NovaObra({ navigation }) {
 
         <ScrollView
           ref={scrollViewRef}
-          onScroll={onScroll}
-          scrollEventThrottle={16}
           contentContainerStyle={[
             styles.scrollConteudo,
             { paddingBottom: keyboardPadding },
@@ -296,7 +290,9 @@ export default function NovaObra({ navigation }) {
             placeholderTextColor="#94A3B8"
             value={nome}
             onChangeText={setNome}
-            onFocus={(e) => scrollToInput(e, 80)}
+            onFocus={() =>
+              scrollViewRef.current?.scrollTo({ y: 50, animated: true })
+            }
           />
 
           {/* Campo *Endereço */}
@@ -307,7 +303,9 @@ export default function NovaObra({ navigation }) {
             placeholderTextColor="#94A3B8"
             value={endereco}
             onChangeText={setEndereco}
-            onFocus={(e) => scrollToInput(e, 160)}
+            onFocus={() =>
+              scrollViewRef.current?.scrollTo({ y: 120, animated: true })
+            }
           />
 
           {/* Datas lado a lado */}
@@ -325,7 +323,9 @@ export default function NovaObra({ navigation }) {
                 onChangeText={(txt) => setDataInicio(aplicarMascaraData(txt))}
                 keyboardType="numeric"
                 maxLength={10}
-                onFocus={(e) => scrollToInput(e, 240)}
+                onFocus={() =>
+                  scrollViewRef.current?.scrollTo({ y: 200, animated: true })
+                }
               />
             </View>
 
@@ -344,7 +344,9 @@ export default function NovaObra({ navigation }) {
                 }
                 keyboardType="numeric"
                 maxLength={10}
-                onFocus={(e) => scrollToInput(e, 240)}
+                onFocus={() =>
+                  scrollViewRef.current?.scrollTo({ y: 200, animated: true })
+                }
               />
             </View>
           </View>
@@ -363,7 +365,9 @@ export default function NovaObra({ navigation }) {
             onChangeText={setDescricao}
             multiline
             textAlignVertical="top"
-            onFocus={(e) => scrollToInput(e, "end", 48)}
+            onFocus={() =>
+              scrollViewRef.current?.scrollToEnd({ animated: true })
+            }
           />
 
           {/* Botão Próximo passo */}
