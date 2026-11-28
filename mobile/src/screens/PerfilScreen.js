@@ -733,19 +733,11 @@ export default function PerfilScreen({ navigation }) {
 
               <View style={styles.cameraCardWrapper}>
                 <View style={styles.cameraCard}>
-                  <View style={styles.fullCamera}>
-                    <CameraView
-                      ref={cameraRef}
-                      style={styles.fullCamera}
-                      facing={cameraFacing}
-                    />
-                    <View style={styles.cameraGuideOverlay} pointerEvents="none">
-                      <View style={styles.cameraGuideCircle} />
-                      <Text style={styles.cameraGuideText}>
-                        Centralize seu rosto
-                      </Text>
-                    </View>
-                  </View>
+                  <CameraView
+                    ref={cameraRef}
+                    style={styles.fullCamera}
+                    facing={cameraFacing}
+                  />
                 </View>
               </View>
 
@@ -1014,48 +1006,20 @@ const styles = StyleSheet.create({
   cameraCardWrapper: {
     flex: 1,
     justifyContent: "center",
+    alignItems: "center",
     paddingHorizontal: moderateScale(20),
     paddingVertical: moderateScale(8),
   },
   cameraCard: {
-    flex: 1,
     width: "100%",
-    minHeight: moderateScale(300),
-    maxHeight: moderateScale(520),
-    borderRadius: moderateScale(20),
-    position: "relative",
+    maxWidth: moderateScale(360),
+    aspectRatio: 1,
+    borderRadius: moderateScale(24),
+    overflow: "hidden",
     backgroundColor: "#000000",
   },
   fullCamera: {
     flex: 1,
-    width: "100%",
-    height: "100%",
-    borderRadius: moderateScale(20),
-    overflow: "hidden",
-  },
-  cameraGuideOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  cameraGuideCircle: {
-    width: moderateScale(240),
-    height: moderateScale(240),
-    borderRadius: moderateScale(120),
-    borderWidth: 2,
-    borderColor: "rgba(255, 255, 255, 0.8)",
-    backgroundColor: "transparent",
-  },
-  cameraGuideText: {
-    marginTop: moderateScale(14),
-    fontFamily: fontes.media,
-    fontSize: rem(0.84),
-    color: "#FFFFFF",
-    backgroundColor: "rgba(0, 0, 0, 0.45)",
-    paddingHorizontal: moderateScale(14),
-    paddingVertical: moderateScale(6),
-    borderRadius: moderateScale(16),
-    overflow: "hidden",
   },
   cameraControlsBar: {
     alignItems: "center",
