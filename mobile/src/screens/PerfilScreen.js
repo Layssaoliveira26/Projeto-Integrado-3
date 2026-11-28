@@ -18,7 +18,6 @@ import {
   ChevronLeft,
   SquarePen,
   Camera,
-  SwitchCamera,
   Image as ImageIcon,
   Eye,
   EyeOff,
@@ -27,11 +26,12 @@ import {
 } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import NetInfo from "@react-native-community/netinfo";
-import { CameraView, useCameraPermissions } from "expo-camera";
+import { useCameraPermissions } from "expo-camera";
 import * as ImagePicker from "expo-image-picker";
 import * as ImageManipulator from "expo-image-manipulator";
 
 import { useAuth } from "../context/AuthContext";
+import CameraCaptura from "../components/CameraCaptura";
 import ModalConfirmarSenhaPerfil from "../components/ModalConfirmarSenhaPerfil";
 import ModalSucessoPerfil from "../components/ModalSucessoPerfil";
 import ModalAviso from "../components/ModalAviso";
@@ -42,12 +42,17 @@ import {
   shadows,
   rem,
   moderateScale,
+  useKeyboardPadding,
+  useKeyboardScroll,
 } from "../styles/theme";
 
 const AVATAR_PADRAO = require("../utils/img/avatar.png");
 
 export default function PerfilScreen({ navigation }) {
   const insets = useSafeAreaInsets();
+  const scrollViewRef = useRef(null);
+  const keyboardPadding = useKeyboardPadding(moderateScale(36), moderateScale(120));
+  const { scrollToInput, onScroll } = useKeyboardScroll(scrollViewRef);
   const { usuario, atualizarDadosUsuario } = useAuth();
 
   const [modoEdicao, setModoEdicao] = useState(false);
@@ -63,6 +68,8 @@ export default function PerfilScreen({ navigation }) {
   const [modalCameraVisivel, setModalCameraVisivel] = useState(false);
   const [cameraFacing, setCameraFacing] = useState("front");
   const [capturandoFoto, setCapturandoFoto] = useState(false);
+  const [fotoCapturadaUri, setFotoCapturadaUri] = useState(null);
+  const [espelhandoPreview, setEspelhandoPreview] = useState(false);
   const [cameraPermission, requestCameraPermission] = useCameraPermissions();
   const cameraRef = useRef(null);
   const [modalSenhaVisivel, setModalSenhaVisivel] = useState(false);
@@ -174,6 +181,7 @@ export default function PerfilScreen({ navigation }) {
         if (Platform.OS !== "web") {
           await new Promise((resolve) => setTimeout(resolve, 250));
         }
+        setFotoCapturadaUri(null);
         setCameraFacing("front");
         setModalCameraVisivel(true);
         return;
@@ -213,20 +221,79 @@ export default function PerfilScreen({ navigation }) {
     setCapturandoFoto(true);
     try {
       const photo = await cameraRef.current.takePictureAsync({
-        quality: 0.85,
+        quality: 0.9,
         base64: false,
       });
-      setModalCameraVisivel(false);
-      if (photo?.uri) {
-        await processarImagemEscolhida(photo.uri);
+      if (!photo?.uri) {
+        return;
       }
+
+      // 1. Normaliza orientação EXIF e corrige espelhamento automático da câmera frontal (selfie)
+      const acoesIniciais =
+        cameraFacing === "front"
+          ? [{ flip: ImageManipulator.FlipType.Horizontal }]
+          : [];
+      const normalizada = await ImageManipulator.manipulateAsync(
+        photo.uri,
+        acoesIniciais,
+        { compress: 0.92, format: ImageManipulator.SaveFormat.JPEG }
+      );
+
+      // 2. Recorte central 1:1 para enquadrar como foto de perfil
+      let uriFinal = normalizada.uri;
+      if (normalizada?.width && normalizada?.height) {
+        const lado = Math.min(normalizada.width, normalizada.height);
+        const originX = Math.max(0, Math.floor((normalizada.width - lado) / 2));
+        const originY = Math.max(0, Math.floor((normalizada.height - lado) / 2));
+        const recortada = await ImageManipulator.manipulateAsync(
+          normalizada.uri,
+          [
+            { crop: { originX, originY, width: lado, height: lado } },
+            { resize: { width: 512 } },
+          ],
+          { compress: 0.85, format: ImageManipulator.SaveFormat.JPEG }
+        );
+        if (recortada?.uri) {
+          uriFinal = recortada.uri;
+        }
+      }
+
+      setFotoCapturadaUri(uriFinal);
     } catch (error) {
       console.error("[PerfilScreen] Erro ao capturar foto de perfil:", error);
       setModalCameraVisivel(false);
+      setFotoCapturadaUri(null);
       abrirModalAviso("Erro", "Não foi possível capturar a foto. Tente novamente.");
     } finally {
       setCapturandoFoto(false);
     }
+  };
+
+  const espelharFotoCapturada = async () => {
+    if (!fotoCapturadaUri || espelhandoPreview) return;
+    setEspelhandoPreview(true);
+    try {
+      const invertida = await ImageManipulator.manipulateAsync(
+        fotoCapturadaUri,
+        [{ flip: ImageManipulator.FlipType.Horizontal }],
+        { compress: 0.88, format: ImageManipulator.SaveFormat.JPEG }
+      );
+      if (invertida?.uri) {
+        setFotoCapturadaUri(invertida.uri);
+      }
+    } catch (error) {
+      console.error("[PerfilScreen] Erro ao espelhar prévia:", error);
+    } finally {
+      setEspelhandoPreview(false);
+    }
+  };
+
+  const confirmarFotoCapturada = async () => {
+    if (!fotoCapturadaUri) return;
+    const uriConfirmada = fotoCapturadaUri;
+    setModalCameraVisivel(false);
+    setFotoCapturadaUri(null);
+    await processarImagemEscolhida(uriConfirmada);
   };
 
   const iniciarEdicao = () => {
@@ -334,12 +401,18 @@ export default function PerfilScreen({ navigation }) {
     >
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior="padding"
       >
         <ScrollView
+          ref={scrollViewRef}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
           contentContainerStyle={[
             styles.scrollContent,
-            { paddingTop: Math.max(insets.top, moderateScale(20)) + moderateScale(12) },
+            {
+              paddingTop: Math.max(insets.top, moderateScale(20)) + moderateScale(12),
+              paddingBottom: keyboardPadding,
+            },
           ]}
           keyboardShouldPersistTaps="handled"
         >
@@ -391,6 +464,7 @@ export default function PerfilScreen({ navigation }) {
                 editable={modoEdicao && !salvando}
                 placeholder="Seu nome completo"
                 placeholderTextColor={cores.textoSecundario}
+                onFocus={(e) => scrollToInput(e, 140)}
               />
             </View>
 
@@ -409,6 +483,7 @@ export default function PerfilScreen({ navigation }) {
                 autoCapitalize="none"
                 placeholder="seuemail@exemplo.com"
                 placeholderTextColor={cores.textoSecundario}
+                onFocus={(e) => scrollToInput(e, 220)}
               />
             </View>
 
@@ -435,6 +510,7 @@ export default function PerfilScreen({ navigation }) {
                       : "••••••••"
                   }
                   placeholderTextColor={cores.textoSecundario}
+                  onFocus={(e) => scrollToInput(e, "end", 48)}
                 />
                 {modoEdicao && online && (
                   <TouchableOpacity
@@ -543,64 +619,39 @@ export default function PerfilScreen({ navigation }) {
         animationType="slide"
         statusBarTranslucent
         onRequestClose={() => {
-          if (!capturandoFoto) setModalCameraVisivel(false);
+          if (!capturandoFoto) {
+            setFotoCapturadaUri(null);
+            setModalCameraVisivel(false);
+          }
         }}
       >
-        <View style={styles.cameraModalContainer}>
-          <CameraView
-            ref={cameraRef}
-            style={styles.cameraView}
-            facing={cameraFacing}
-          />
-
-          <View
-            style={[
-              styles.cameraTopBar,
-              { paddingTop: Math.max(insets.top, moderateScale(20)) + moderateScale(10) },
-            ]}
-          >
-            <TouchableOpacity
-              style={styles.cameraIconBtn}
-              onPress={() => {
-                if (!capturandoFoto) setModalCameraVisivel(false);
-              }}
-              accessibilityLabel="Fechar câmera"
-            >
-              <X color="#FFFFFF" size={moderateScale(24)} />
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.cameraIconBtn}
-              onPress={() =>
-                setCameraFacing((prev) => (prev === "front" ? "back" : "front"))
-              }
-              accessibilityLabel="Alternar câmera"
-            >
-              <SwitchCamera color="#FFFFFF" size={moderateScale(24)} />
-            </TouchableOpacity>
-          </View>
-
-          <View
-            style={[
-              styles.cameraBottomBar,
-              { paddingBottom: Math.max(insets.bottom, moderateScale(24)) + moderateScale(12) },
-            ]}
-          >
-            <TouchableOpacity
-              style={styles.cameraShutterOuter}
-              onPress={capturarFotoPerfil}
-              disabled={capturandoFoto}
-              activeOpacity={0.8}
-              accessibilityLabel="Tirar foto"
-            >
-              <View style={styles.cameraShutterInner}>
-                {capturandoFoto && (
-                  <ActivityIndicator color={cores.azulPetroleo} size="small" />
-                )}
-              </View>
-            </TouchableOpacity>
-          </View>
-        </View>
+        <CameraCaptura
+          titulo="Foto de perfil"
+          onVoltar={() => {
+            if (!capturandoFoto) {
+              setFotoCapturadaUri(null);
+              setModalCameraVisivel(false);
+            }
+          }}
+          cameraRef={cameraRef}
+          facing={cameraFacing}
+          onAlternarCamera={() =>
+            setCameraFacing((prev) => (prev === "front" ? "back" : "front"))
+          }
+          fotoCapturadaUri={fotoCapturadaUri}
+          capturando={capturandoFoto}
+          onCapturar={capturarFotoPerfil}
+          onTentarNovamente={() => setFotoCapturadaUri(null)}
+          onConfirmar={confirmarFotoCapturada}
+          onEspelhar={espelharFotoCapturada}
+          espelhando={espelhandoPreview}
+          textoBotaoPrimario="Usar foto"
+          textoBotaoSecundario="Tentar novamente"
+          containerStyle={{
+            paddingTop: Math.max(insets.top, moderateScale(16)),
+            paddingBottom: Math.max(insets.bottom, moderateScale(12)),
+          }}
+        />
       </Modal>
 
       <ModalConfirmarSenhaPerfil
@@ -820,56 +871,5 @@ const styles = StyleSheet.create({
     fontFamily: fontes.semiNegrito,
     fontSize: rem(0.88),
     color: cores.titulo,
-  },
-  cameraModalContainer: {
-    flex: 1,
-    backgroundColor: "#000000",
-  },
-  cameraView: {
-    flex: 1,
-  },
-  cameraTopBar: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingHorizontal: moderateScale(20),
-  },
-  cameraIconBtn: {
-    width: moderateScale(44),
-    height: moderateScale(44),
-    borderRadius: moderateScale(22),
-    backgroundColor: "rgba(0, 0, 0, 0.55)",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  cameraBottomBar: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  cameraShutterOuter: {
-    width: moderateScale(74),
-    height: moderateScale(74),
-    borderRadius: moderateScale(37),
-    borderWidth: 4,
-    borderColor: "#FFFFFF",
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "rgba(255, 255, 255, 0.2)",
-  },
-  cameraShutterInner: {
-    width: moderateScale(58),
-    height: moderateScale(58),
-    borderRadius: moderateScale(29),
-    backgroundColor: "#FFFFFF",
-    justifyContent: "center",
-    alignItems: "center",
   },
 });
