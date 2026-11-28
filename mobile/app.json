@@ -45,6 +45,12 @@
       "expo-secure-store",
       "expo-status-bar",
       "expo-sharing"
-    ]
+    ],
+    "extra": {
+      "apiUrl": "https://projeto-integrado-3.onrender.com",
+      "eas": {
+        "projectId": "e22abcdf-c094-42f8-baf0-dab12a428396"
+      }
+    }
   }
 }
