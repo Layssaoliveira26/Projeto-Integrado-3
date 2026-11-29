@@ -59,10 +59,10 @@ app.get("/health/db", async (_req, res) => {
       timestamp: new Date().toISOString(),
     });
   } catch (err) {
+    console.error("Falha ao conectar ao PostgreSQL em /health/db:", err.message);
     res.status(503).json({
       status: "error",
       erro: "Falha ao conectar ao PostgreSQL.",
-      detalhe: err.message,
     });
   }
 });
