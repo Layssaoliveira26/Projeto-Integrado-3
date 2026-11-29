@@ -4,6 +4,7 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
+  Pressable,
   Image,
   ScrollView,
   Modal,
@@ -399,6 +400,11 @@ export default function NovaObra({ navigation }) {
           onRequestClose={() => setModalErroVisivel(false)}
         >
           <View style={styles.modalFundo}>
+            <Pressable
+              style={StyleSheet.absoluteFill}
+              onPress={() => setModalErroVisivel(false)}
+              accessibilityLabel="Fechar"
+            />
             <View style={styles.modalCard}>
               <View style={styles.modalAccentBar} />
 

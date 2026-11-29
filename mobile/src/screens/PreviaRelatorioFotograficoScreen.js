@@ -4,6 +4,7 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
+  Pressable,
   ScrollView,
   Image,
   ActivityIndicator,
@@ -325,6 +326,11 @@ export default function PreviaRelatorioFotograficoScreen({ route, navigation }) 
         onRequestClose={() => setFotoSelecionada(null)}
       >
         <View style={styles.modalFundo}>
+          <Pressable
+            style={StyleSheet.absoluteFill}
+            onPress={() => setFotoSelecionada(null)}
+            accessibilityLabel="Fechar"
+          />
           <View style={styles.modalCard}>
             <View style={styles.modalHeader}>
               <View style={{ flex: 1, marginRight: 10 }}>
