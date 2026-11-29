@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { FEEDBACK } from "../constants/mensagensFeedback";
+import { calcularTempoLeituraModal } from "../utils/tempoModal";
 
 const FEEDBACK_OCULTO = {
   visible: false,
@@ -60,7 +62,7 @@ export default function useFeedbackAcao() {
       contexto,
       acao,
       {
-        duracaoSucesso = 4000,
+        duracaoSucesso,
         acoes,
         aoConcluir,
         aoFalhar,
@@ -76,6 +78,7 @@ export default function useFeedbackAcao() {
       setFeedback({ visible: true, contexto, estado: "loading" });
 
       let resultadoAcao;
+      let concluido = false;
       try {
         const promessaAcao = Promise.resolve()
           .then(acao)
@@ -101,23 +104,52 @@ export default function useFeedbackAcao() {
           typeof acoes === "function"
             ? acoes(resultadoAcao.valor)
             : acoes;
+        const possuiAcoes = Boolean(acoesSucesso?.length > 0);
+        const mensagensSucesso = FEEDBACK[contexto]?.sucesso;
+        const duracaoResolvida =
+          duracaoSucesso === undefined
+            ? calcularTempoLeituraModal(
+                mensagensSucesso?.titulo,
+                mensagensSucesso?.mensagem,
+              )
+            : duracaoSucesso;
+
+        const fecharSucesso = () => {
+          if (
+            concluido ||
+            desmontadoRef.current ||
+            execucaoId !== execucaoIdRef.current
+          ) {
+            return;
+          }
+          concluido = true;
+          execucaoIdRef.current += 1;
+          executandoRef.current = false;
+          limparTemporizadores();
+          setFeedback(FEEDBACK_OCULTO);
+          if (aoConcluir) aoConcluir(resultadoAcao.valor);
+        };
+
         setFeedback({
           visible: true,
           contexto,
           estado: "sucesso",
           acoes: acoesSucesso,
-          onClose: acoesSucesso?.length > 0 ? fechar : undefined,
+          onClose: possuiAcoes ? fechar : fecharSucesso,
         });
 
-        if (duracaoSucesso === null) {
+        if (duracaoResolvida === null) {
           executandoRef.current = false;
           return resultadoAcao.valor;
         }
 
         const duracao =
-          typeof duracaoSucesso === "number"
-            ? Math.max(0, duracaoSucesso)
-            : 4000;
+          typeof duracaoResolvida === "number"
+            ? Math.max(0, duracaoResolvida)
+            : calcularTempoLeituraModal(
+                mensagensSucesso?.titulo,
+                mensagensSucesso?.mensagem,
+              );
         await aguardar(duracao);
       } catch (erro) {
         if (
@@ -157,19 +189,21 @@ export default function useFeedbackAcao() {
       }
 
       if (
+        concluido ||
         desmontadoRef.current ||
         execucaoId !== execucaoIdRef.current
       ) {
         executandoRef.current = false;
-        return undefined;
+        return concluido ? resultadoAcao.valor : undefined;
       }
 
+      concluido = true;
       setFeedback(FEEDBACK_OCULTO);
       executandoRef.current = false;
       if (aoConcluir) aoConcluir(resultadoAcao.valor);
       return resultadoAcao.valor;
     },
-    [aguardar, fechar],
+    [aguardar, fechar, limparTemporizadores],
   );
 
   return { feedback, executar, fechar };

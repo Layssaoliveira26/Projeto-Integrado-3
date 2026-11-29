@@ -4,6 +4,7 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
+  Pressable,
   Image,
   ScrollView,
   Modal,
@@ -656,6 +657,11 @@ export default function EditarObra({ navigation, route }) {
           onRequestClose={() => setStatusSalvamento("idle")}
         >
           <View style={styles.modalFundo}>
+            <Pressable
+              style={StyleSheet.absoluteFill}
+              onPress={() => setStatusSalvamento("idle")}
+              accessibilityLabel="Fechar"
+            />
             <View style={styles.modalCard}>
               <View style={styles.modalAccentBar} />
 
