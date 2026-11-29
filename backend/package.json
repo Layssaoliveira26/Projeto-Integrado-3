@@ -4,8 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build": "node -e \"const fs=require('fs'),path=require('path'),cp=require('child_process');const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):e.name.endsWith('.js')?[path.join(d,e.name)]:[]);for(const f of walk('src'))cp.execFileSync(process.execPath,['--check',f]);console.log('Backend syntax check OK');\"",
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
+    "db:migrate": "node src/database/migrate.js",
     "test": "node --test tests/*.test.js"
   },
   "keywords": [],
