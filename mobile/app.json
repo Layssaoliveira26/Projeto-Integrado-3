@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "mobile",
+    "name": "Metria",
     "slug": "mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -26,6 +26,13 @@
         "expo-camera",
         {
           "cameraPermission": "O app usa a câmera para fotografar o andamento da obra."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O app acessa suas fotos para escolher a foto de perfil ou capa da obra.",
+          "cameraPermission": "O app usa a câmera para tirar a foto de perfil."
         }
       ],
       [
