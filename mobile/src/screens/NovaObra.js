@@ -14,7 +14,6 @@ import {
   StatusBar,
   ActivityIndicator,
   KeyboardAvoidingView,
-  Keyboard,
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
@@ -387,14 +386,8 @@ export default function NovaObra({ navigation }) {
             onChangeText={setDescricao}
             multiline
             textAlignVertical="top"
-            returnKeyType="done"
-            submitBehavior="blurAndSubmit"
-            onSubmitEditing={() => {
-              Keyboard.dismiss();
-              setTimeout(() => {
-                scrollViewRef.current?.scrollToEnd({ animated: true });
-              }, 120);
-            }}
+            returnKeyType="default"
+            submitBehavior="newline"
             onFocus={(e) => scrollToInput(e, "end", 48)}
           />
 
