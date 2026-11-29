@@ -1,25 +1,23 @@
 import React from "react";
-import { StyleSheet } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
-import { gradienteCores } from "../styles/theme";
+import { Image, StyleSheet } from "react-native";
+
+const LOGO_METRIA = require("../../assets/metria-logo.png");
 
 export default function Logo({
   tamanho = 105,
-  raio = 18,
   style,
-  accessibilityLabel = "Logo da aplicação",
+  accessibilityLabel = "Logo do Metria",
 }) {
   return (
-    <LinearGradient
-      colors={gradienteCores}
-      start={{ x: 0.5, y: 0 }}
-      end={{ x: 0.5, y: 1 }}
+    <Image
+      source={LOGO_METRIA}
+      resizeMode="contain"
       accessible={true}
       accessibilityRole="image"
       accessibilityLabel={accessibilityLabel}
       style={[
-        styles.quadrado,
-        { width: tamanho, height: tamanho, borderRadius: raio },
+        styles.logo,
+        { width: tamanho, height: tamanho },
         style,
       ]}
     />
@@ -27,7 +25,7 @@ export default function Logo({
 }
 
 const styles = StyleSheet.create({
-  quadrado: {
-    marginBottom: 24,
+  logo: {
+    marginBottom: 20,
   },
 });

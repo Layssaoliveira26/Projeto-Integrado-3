@@ -50,12 +50,16 @@ export default function InputTexto({
           selectionColor={cores.azulPetroleo}
           onFocus={(e) => {
             setFocado(true);
-            if (scrollOffsetOnFocus !== undefined) {
-              scrollContext?.scrollTo(scrollOffsetOnFocus);
-            } else if (ehCampoSenha) {
-              scrollContext?.scrollTo(140);
+            const fallbackY =
+              scrollOffsetOnFocus !== undefined
+                ? scrollOffsetOnFocus
+                : ehCampoSenha
+                  ? 140
+                  : 60;
+            if (scrollContext?.scrollToInput) {
+              scrollContext.scrollToInput(e, fallbackY);
             } else {
-              scrollContext?.scrollTo(60);
+              scrollContext?.scrollTo(fallbackY);
             }
             if (onFocus) onFocus(e);
           }}

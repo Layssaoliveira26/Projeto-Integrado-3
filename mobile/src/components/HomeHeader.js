@@ -10,9 +10,7 @@ import {
   bordas,
   fontes,
   shadows,
-  gradienteCores,
   gardianteDistribuicaoHeader,
-  gradienteDistribuicaoCompleta,
   rem,
   moderateScale,
 } from "../styles/theme";
@@ -41,13 +39,6 @@ export default function HomeHeader({ onLogout, onPressPerfil }) {
       ]}
     >
       <View style={styles.marca}>
-        <LinearGradient
-          colors={gradienteCores}
-          locations={gradienteDistribuicaoCompleta}
-          start={{ x: 0.5, y: 0 }}
-          end={{ x: 0.5, y: 1 }}
-          style={styles.logoBolinha}
-        />
         <Text style={styles.logo}>Metria</Text>
       </View>
 
@@ -95,12 +86,6 @@ const styles = StyleSheet.create({
   marca: {
     flexDirection: "row",
     alignItems: "center",
-  },
-  logoBolinha: {
-    width: moderateScale(26),
-    height: moderateScale(26),
-    borderRadius: moderateScale(13),
-    marginRight: moderateScale(10),
   },
   logo: {
     fontFamily: fontes.semiNegrito,
