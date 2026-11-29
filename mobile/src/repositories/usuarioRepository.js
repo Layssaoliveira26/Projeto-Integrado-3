@@ -59,6 +59,13 @@ export const salvarUsuarioLocal = async (usuario, opcoes = {}) => {
     fotoLocal = null;
   }
 
+  if (usuario.email) {
+    await db.runAsync(
+      "DELETE FROM usuarios WHERE LOWER(email) = LOWER(?) AND id != ?",
+      [String(usuario.email), String(usuario.id)]
+    );
+  }
+
   await db.runAsync(
     `INSERT INTO usuarios (id, nome, email, foto_url, foto_local, updated_at)
      VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
