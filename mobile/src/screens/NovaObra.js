@@ -14,7 +14,6 @@ import {
   StatusBar,
   ActivityIndicator,
   KeyboardAvoidingView,
-  Keyboard,
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
@@ -35,6 +34,7 @@ import {
 } from "../styles/theme";
 import { criarObra } from "../services/api";
 import { selecionarEPersistirImagemCapa } from "../utils/imagemCapaUtils";
+import { gerarUUID } from "../utils/uuid";
 
 export default function NovaObra({ navigation }) {
   const scrollViewRef = useRef(null);
@@ -43,6 +43,8 @@ export default function NovaObra({ navigation }) {
   const dataInicioRef = useRef(null);
   const dataConclusaoRef = useRef(null);
   const descricaoRef = useRef(null);
+  // Mantém o mesmo ID caso o cadastro precise ser repetido após uma falha de rede.
+  const idCadastroRef = useRef(null);
   const { feedback, executar } = useFeedbackAcao();
   const keyboardPadding = useKeyboardPadding(
     moderateScale(36),
@@ -165,6 +167,7 @@ export default function NovaObra({ navigation }) {
         "cadastrarObra",
         () =>
           criarObra({
+            id: idCadastroRef.current || (idCadastroRef.current = gerarUUID()),
             nome: nome.trim(),
             endereco: endereco.trim(),
             data_inicio: dataInicio.trim(),
@@ -383,14 +386,8 @@ export default function NovaObra({ navigation }) {
             onChangeText={setDescricao}
             multiline
             textAlignVertical="top"
-            returnKeyType="done"
-            submitBehavior="blurAndSubmit"
-            onSubmitEditing={() => {
-              Keyboard.dismiss();
-              setTimeout(() => {
-                scrollViewRef.current?.scrollToEnd({ animated: true });
-              }, 120);
-            }}
+            returnKeyType="default"
+            submitBehavior="newline"
             onFocus={(e) => scrollToInput(e, "end", 48)}
           />
 

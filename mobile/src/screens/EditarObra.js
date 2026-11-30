@@ -514,9 +514,8 @@ export default function EditarObra({ navigation, route }) {
             onChangeText={setDescricao}
             multiline
             textAlignVertical="top"
-            returnKeyType="next"
-            submitBehavior="submit"
-            onSubmitEditing={() => inputDiasRef.current?.focus?.()}
+            returnKeyType="default"
+            submitBehavior="newline"
             onFocus={(e) => scrollToInput(e, 520, 48)}
           />
 

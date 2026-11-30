@@ -59,6 +59,11 @@ const obterUrlBase = () => {
     return process.env.EXPO_PUBLIC_API_URL.replace(/\/$/, "");
   }
 
+  const apiUrlConfigurada = Constants.expoConfig?.extra?.apiUrl;
+  if (apiUrlConfigurada) {
+    return apiUrlConfigurada.replace(/\/$/, "");
+  }
+
   const hostUri =
     Constants.expoConfig?.hostUri ||
     Constants.manifest2?.extra?.expoClient?.hostUri ||
