@@ -2,8 +2,10 @@ const path = require("path");
 const fs = require("fs");
 const dotenv = require("dotenv");
 
-dotenv.config({ quiet: true });
+// Carrega o .env da raiz primeiro para que tenha prioridade sobre o .env local do backend
 dotenv.config({ path: path.resolve(__dirname, "../../.env"), quiet: true });
+dotenv.config({ path: path.resolve(__dirname, "../.env"), quiet: true });
+dotenv.config({ quiet: true });
 
 const express = require("express");
 const cors = require("cors");
