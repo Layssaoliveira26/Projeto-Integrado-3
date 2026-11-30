@@ -61,7 +61,7 @@ export default function RegisterScreen({ navigation }) {
       <CardAutenticacao>
         {/* Logo */}
 
-        <Logo />
+        <Logo flutuar />
 
         {/* Título */}
         <Titulo style={{ marginBottom: 18 }}>Criar conta</Titulo>

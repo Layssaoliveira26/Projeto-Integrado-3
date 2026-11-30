@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "../context/AuthContext";
+import Logo from "./Logo";
 
 import {
   cores,
@@ -24,8 +25,8 @@ export default function HomeHeader({ onLogout, onPressPerfil }) {
   const avatarSource = usuario?.foto_local
     ? { uri: usuario.foto_local }
     : usuario?.foto_url
-    ? { uri: usuario.foto_url }
-    : AVATAR_PADRAO;
+      ? { uri: usuario.foto_url }
+      : AVATAR_PADRAO;
 
   return (
     <LinearGradient
@@ -35,10 +36,18 @@ export default function HomeHeader({ onLogout, onPressPerfil }) {
       end={{ x: 0.5, y: 1 }}
       style={[
         styles.container,
-        { paddingTop: Math.max(insets.top, moderateScale(14)) + moderateScale(10) },
+        {
+          paddingTop:
+            Math.max(insets.top, moderateScale(14)) + moderateScale(10),
+        },
       ]}
     >
       <View style={styles.marca}>
+        <Logo
+          tamanho={moderateScale(32)}
+          style={styles.imagemLogo}
+          accessibilityLabel="Logo Metria"
+        />
         <Text style={styles.logo}>Metria</Text>
       </View>
 
@@ -86,6 +95,10 @@ const styles = StyleSheet.create({
   marca: {
     flexDirection: "row",
     alignItems: "center",
+  },
+  imagemLogo: {
+    marginBottom: 0,
+    marginRight: moderateScale(12),
   },
   logo: {
     fontFamily: fontes.semiNegrito,

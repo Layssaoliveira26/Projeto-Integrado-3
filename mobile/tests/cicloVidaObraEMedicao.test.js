@@ -113,7 +113,7 @@ test("Telas de medição e gerenciamento utilizam ModalAviso padronizado em vez 
     "../src/screens/PreviaRelatorioFotograficoScreen.js",
     "../src/components/MenuAcoesObra.js",
     "../src/components/ObraZeradaView.js",
-    "../src/components/BannerModelo.js",
+    "../src/components/DownloadSpreadsheetBar.js",
     "../src/components/ModalErroPlanilha.js",
   ];
 

@@ -15,7 +15,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useFocusEffect } from "@react-navigation/native";
 
 import HomeHeader from "../components/HomeHeader";
-import BannerModelo from "../components/BannerModelo";
+import DownloadSpreadsheetBar from "../components/DownloadSpreadsheetBar";
 import ObraCard from "../components/ObraCard";
 import FiltroObra, {
   FILTROS_OBRA_INICIAIS,
@@ -226,14 +226,27 @@ export default function Home({ navigation }) {
           <>
             {abaAtivaNavBar === "Obras" && <SyncStatusBanner />}
 
-            <View style={styles.linhaTitulo}>
-              <Text style={styles.titulo}>
+            <View
+              style={[
+                styles.linhaTitulo,
+                abaAtivaNavBar === "Obras" && styles.linhaTituloComAcoes,
+              ]}
+            >
+              <Text
+                style={styles.titulo}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
                 {abaAtivaNavBar === "Concluidas"
                   ? "Obras Concluídas"
                   : abaAtivaNavBar === "Arquivadas"
                   ? "Obras Arquivadas"
                   : "Minhas Obras"}
               </Text>
+              {abaAtivaNavBar === "Obras" && (
+                <DownloadSpreadsheetBar compact />
+              )}
             </View>
 
             <View style={styles.linhaPesquisa}>
@@ -266,34 +279,30 @@ export default function Home({ navigation }) {
             </View>
 
             {abaAtivaNavBar === "Obras" && (
-              <>
-                <BannerModelo />
-
-                <TouchableOpacity
-                  style={styles.botaoAdicionarObra}
-                  onPress={handleAdicionarObra}
-                  activeOpacity={0.85}
-                  accessibilityRole="button"
-                  accessibilityLabel="Adicionar uma obra"
+              <TouchableOpacity
+                style={styles.botaoAdicionarObra}
+                onPress={handleAdicionarObra}
+                activeOpacity={0.85}
+                accessibilityRole="button"
+                accessibilityLabel="Adicionar uma obra"
+              >
+                <LinearGradient
+                  colors={[cores.ciano, cores.verdeAgua, cores.verdeClaro]}
+                  locations={gradianteDistribuicaoDownload}
+                  start={{ x: 0.5, y: 0 }}
+                  end={{ x: 0.5, y: 1 }}
+                  style={styles.iconeAdicionarObra}
                 >
-                  <LinearGradient
-                    colors={[cores.ciano, cores.verdeAgua, cores.verdeClaro]}
-                    locations={gradianteDistribuicaoDownload}
-                    start={{ x: 0.5, y: 0 }}
-                    end={{ x: 0.5, y: 1 }}
-                    style={styles.iconeAdicionarObra}
-                  >
-                    <Plus
-                      size={moderateScale(18)}
-                      color="#FFFFFF"
-                      strokeWidth={6}
-                    />
-                  </LinearGradient>
-                  <Text style={styles.textoAdicionarObra}>
-                    Adicionar uma obra
-                  </Text>
-                </TouchableOpacity>
-              </>
+                  <Plus
+                    size={moderateScale(18)}
+                    color="#FFFFFF"
+                    strokeWidth={6}
+                  />
+                </LinearGradient>
+                <Text style={styles.textoAdicionarObra}>
+                  Adicionar uma obra
+                </Text>
+              </TouchableOpacity>
             )}
           </>
         }
@@ -356,7 +365,13 @@ const styles = StyleSheet.create({
     marginTop: moderateScale(16),
     marginBottom: moderateScale(10),
   },
+  linhaTituloComAcoes: {
+    marginRight: 0,
+  },
   titulo: {
+    flex: 1,
+    minWidth: 0,
+    marginRight: moderateScale(6),
     fontFamily: fontes.negrito,
     fontSize: rem(1.35),
     color: cores.titulo,
