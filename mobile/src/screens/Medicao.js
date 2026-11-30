@@ -18,6 +18,7 @@ import {
   fontes,
   gradianteDistribuicaoDownload,
   useKeyboardPadding,
+  useKeyboardScroll,
 } from "../styles/theme";
 import ModalAviso from "../components/ModalAviso";
 import ModalFeedback from "../components/ModalFeedback";
@@ -418,16 +419,19 @@ export default function MedicaoScreen({ navigation, route }) {
   ]);
 
   const scrollViewRef = useRef(null);
-  const keyboardPadding = useKeyboardPadding(32, 24);
+  const keyboardPadding = useKeyboardPadding(32, 120);
+  const { scrollToInput, onScroll } = useKeyboardScroll(scrollViewRef);
 
   return (
     <View style={styles.screen}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior="padding"
       >
         <ScrollView
           ref={scrollViewRef}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
           contentContainerStyle={[
             styles.scrollContent,
             { paddingBottom: keyboardPadding },
@@ -498,11 +502,7 @@ export default function MedicaoScreen({ navigation, route }) {
                 onChangeText={handleChangeTexto}
                 onBlur={handleBlur}
                 editable={maxPermitido > 0 || quantidade > 0}
-                onFocus={() => {
-                  setTimeout(() => {
-                    scrollViewRef.current?.scrollToEnd({ animated: true });
-                  }, 120);
-                }}
+                onFocus={(e) => scrollToInput(e, "end", 48)}
                 keyboardType={isInteger ? "number-pad" : "decimal-pad"}
                 selectTextOnFocus
                 textAlign="center"

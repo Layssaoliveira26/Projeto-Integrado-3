@@ -148,14 +148,14 @@ export default function ModalFeedback({
       statusBarTranslucent
       onRequestClose={podeFechar ? onClose : () => {}}
     >
-      <Pressable
-        style={ESTILOS_COMPARTILHADOS_MODAL.overlay}
-        onPress={podeFechar ? onClose : undefined}
-      >
-        <Pressable
-          style={{ width: "100%", alignItems: "center" }}
-          onPress={() => {}}
-        >
+      <View style={ESTILOS_COMPARTILHADOS_MODAL.overlay}>
+        {podeFechar && (
+          <Pressable
+            style={StyleSheet.absoluteFill}
+            onPress={onClose}
+            accessibilityLabel="Fechar"
+          />
+        )}
         <Animated.View
           style={[
             ESTILOS_COMPARTILHADOS_MODAL.card,
@@ -300,8 +300,7 @@ export default function ModalFeedback({
             )}
           </View>
         </Animated.View>
-        </Pressable>
-      </Pressable>
+      </View>
     </Modal>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useId } from "react";
+import React, { useEffect, useId, useRef } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { Defs, LinearGradient, Stop } from "react-native-svg";
 import { Check } from "lucide-react-native";
@@ -10,6 +10,7 @@ import {
 } from "../styles/theme";
 import { ESTILOS_BOTOES_MODAL } from "../styles/modalButtonStyles";
 import { ESTILOS_COMPARTILHADOS_MODAL } from "./ModalFeedback";
+import { calcularTempoLeituraModal } from "../utils/tempoModal";
 
 export default function ModalSucessoPerfil({
   visivel,
@@ -19,6 +20,19 @@ export default function ModalSucessoPerfil({
   onFechar = () => {},
 }) {
   const gradienteId = `modalSucessoPerfil${useId().replace(/:/g, "")}`;
+  const onFecharRef = useRef(onFechar);
+  onFecharRef.current = onFechar;
+
+  useEffect(() => {
+    if (!visivel) return undefined;
+
+    const tempo = calcularTempoLeituraModal(titulo, mensagem);
+    const timer = setTimeout(() => {
+      onFecharRef.current?.();
+    }, tempo);
+
+    return () => clearTimeout(timer);
+  }, [visivel, titulo, mensagem]);
 
   if (!visivel) return null;
 

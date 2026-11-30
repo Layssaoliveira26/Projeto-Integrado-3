@@ -46,7 +46,7 @@ export default function LoginScreen({ navigation }) {
     <FundoGradiente>
       <CardAutenticacao>
         {/* Logo */}
-        <Logo />
+        <Logo flutuar />
 
         {/* Título */}
         <Titulo>Entrar</Titulo>

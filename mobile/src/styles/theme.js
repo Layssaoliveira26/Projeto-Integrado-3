@@ -7,6 +7,7 @@ import {
   isSmallPhone,
   useResponsiveLayout,
   useKeyboardPadding,
+  useKeyboardScroll,
 } from "../utils/responsive";
 
 // Padrões de Design - Metria
@@ -20,6 +21,7 @@ export {
   isSmallPhone,
   useResponsiveLayout,
   useKeyboardPadding,
+  useKeyboardScroll,
 };
 
 

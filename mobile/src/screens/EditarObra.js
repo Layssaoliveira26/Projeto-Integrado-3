@@ -4,6 +4,7 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
+  Pressable,
   Image,
   ScrollView,
   Modal,
@@ -13,6 +14,7 @@ import {
   StatusBar,
   ActivityIndicator,
   KeyboardAvoidingView,
+  Keyboard,
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
@@ -30,6 +32,7 @@ import {
   moderateScale,
   isSmallPhone,
   useKeyboardPadding,
+  useKeyboardScroll,
 } from "../styles/theme";
 import api, { obterObra, atualizarObra } from "../services/api";
 import { selecionarEPersistirImagemCapa } from "../utils/imagemCapaUtils";
@@ -48,11 +51,16 @@ import {
 
 export default function EditarObra({ navigation, route }) {
   const scrollViewRef = useRef(null);
+  const { scrollToInput, onScroll } = useKeyboardScroll(scrollViewRef);
+  const enderecoRef = useRef(null);
+  const dataInicioRef = useRef(null);
+  const dataConclusaoRef = useRef(null);
+  const descricaoRef = useRef(null);
   const inputDiasRef = useRef(null);
   const { feedback, executar } = useFeedbackAcao();
   const keyboardPadding = useKeyboardPadding(
     moderateScale(36),
-    moderateScale(24),
+    moderateScale(160),
   );
   const telaPequena = isSmallPhone();
   const obraId = route?.params?.obraId || route?.params?.id;
@@ -324,7 +332,7 @@ export default function EditarObra({ navigation, route }) {
 
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior="padding"
         keyboardVerticalOffset={Platform.OS === "ios" ? 10 : 0}
       >
         {/* Cabeçalho */}
@@ -349,6 +357,8 @@ export default function EditarObra({ navigation, route }) {
 
         <ScrollView
           ref={scrollViewRef}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
           contentContainerStyle={[
             styles.scrollConteudo,
             { paddingBottom: keyboardPadding },
@@ -421,22 +431,25 @@ export default function EditarObra({ navigation, route }) {
             placeholderTextColor="#94A3B8"
             value={nome}
             onChangeText={setNome}
-            onFocus={() =>
-              scrollViewRef.current?.scrollTo({ y: 50, animated: true })
-            }
+            returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => enderecoRef.current?.focus?.()}
+            onFocus={(e) => scrollToInput(e, 120, 48)}
           />
 
           {/* Campo *Endereço */}
           <Text style={styles.rotulo}>*Endereço:</Text>
           <TextInput
+            ref={enderecoRef}
             style={[styles.input, endereco.trim() && styles.inputPreenchido]}
             placeholder="Ex: Rua Miguelina Martins, 2328, Centro..."
             placeholderTextColor="#94A3B8"
             value={endereco}
             onChangeText={setEndereco}
-            onFocus={() =>
-              scrollViewRef.current?.scrollTo({ y: 120, animated: true })
-            }
+            returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => dataInicioRef.current?.focus?.()}
+            onFocus={(e) => scrollToInput(e, 220, 48)}
           />
 
           {/* Datas lado a lado */}
@@ -444,6 +457,7 @@ export default function EditarObra({ navigation, route }) {
             <View style={styles.colunaData}>
               <Text style={styles.rotulo}>*Data de início:</Text>
               <TextInput
+                ref={dataInicioRef}
                 style={[
                   styles.input,
                   styles.inputData,
@@ -455,15 +469,17 @@ export default function EditarObra({ navigation, route }) {
                 onChangeText={handleAlterarDataInicio}
                 keyboardType="numeric"
                 maxLength={10}
-                onFocus={() =>
-                  scrollViewRef.current?.scrollTo({ y: 200, animated: true })
-                }
+                returnKeyType="next"
+                submitBehavior="submit"
+                onSubmitEditing={() => dataConclusaoRef.current?.focus?.()}
+                onFocus={(e) => scrollToInput(e, 320, 48)}
               />
             </View>
 
             <View style={styles.colunaData}>
               <Text style={styles.rotulo}>*Data de conclusão:</Text>
               <TextInput
+                ref={dataConclusaoRef}
                 style={[
                   styles.input,
                   styles.inputData,
@@ -475,9 +491,10 @@ export default function EditarObra({ navigation, route }) {
                 onChangeText={handleAlterarDataConclusaoManual}
                 keyboardType="numeric"
                 maxLength={10}
-                onFocus={() =>
-                  scrollViewRef.current?.scrollTo({ y: 200, animated: true })
-                }
+                returnKeyType="next"
+                submitBehavior="submit"
+                onSubmitEditing={() => descricaoRef.current?.focus?.()}
+                onFocus={(e) => scrollToInput(e, 320, 48)}
               />
             </View>
           </View>
@@ -485,6 +502,7 @@ export default function EditarObra({ navigation, route }) {
           {/* Campo Descrição (opcional) - acima de Adicionar dias conforme Figma */}
           <Text style={styles.rotulo}>Descrição:</Text>
           <TextInput
+            ref={descricaoRef}
             style={[
               styles.input,
               styles.inputDescricao,
@@ -496,9 +514,9 @@ export default function EditarObra({ navigation, route }) {
             onChangeText={setDescricao}
             multiline
             textAlignVertical="top"
-            onFocus={() =>
-              scrollViewRef.current?.scrollTo({ y: 280, animated: true })
-            }
+            returnKeyType="default"
+            submitBehavior="newline"
+            onFocus={(e) => scrollToInput(e, 520, 48)}
           />
 
           {/* Adicionar dias ao prazo final (Figma RF04 -1 e -2) */}
@@ -523,10 +541,17 @@ export default function EditarObra({ navigation, route }) {
                 onChangeText={handleAlterarDias}
                 keyboardType="number-pad"
                 maxLength={focadoDias ? 4 : 10}
+                returnKeyType="done"
+                onSubmitEditing={() => {
+                  Keyboard.dismiss();
+                  setTimeout(() => {
+                    scrollViewRef.current?.scrollToEnd({ animated: true });
+                  }, 120);
+                }}
                 accessibilityLabel="Quantidade de dias para adicionar ao prazo final"
-                onFocus={() => {
+                onFocus={(e) => {
                   setFocadoDias(true);
-                  scrollViewRef.current?.scrollToEnd({ animated: true });
+                  scrollToInput(e, "end", 48);
                 }}
                 onBlur={() => setFocadoDias(false)}
               />
@@ -631,6 +656,11 @@ export default function EditarObra({ navigation, route }) {
           onRequestClose={() => setStatusSalvamento("idle")}
         >
           <View style={styles.modalFundo}>
+            <Pressable
+              style={StyleSheet.absoluteFill}
+              onPress={() => setStatusSalvamento("idle")}
+              accessibilityLabel="Fechar"
+            />
             <View style={styles.modalCard}>
               <View style={styles.modalAccentBar} />
 

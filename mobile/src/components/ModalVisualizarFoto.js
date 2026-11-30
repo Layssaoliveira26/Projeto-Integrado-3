@@ -4,6 +4,7 @@ import {
   View,
   Text,
   TouchableOpacity,
+  Pressable,
   Image,
   StyleSheet,
 } from "react-native";
@@ -94,6 +95,11 @@ export default function ModalVisualizarFoto({
       onRequestClose={onFechar}
     >
       <View style={styles.modalFotoFundo}>
+        <Pressable
+          style={StyleSheet.absoluteFill}
+          onPress={() => onFechar?.()}
+          accessibilityLabel="Fechar visualização"
+        />
         <View style={styles.modalFotoCard}>
           <View style={styles.modalFotoHeader}>
             <View style={{ flex: 1, marginRight: moderateScale(10) }}>
