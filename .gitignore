@@ -1,6 +1,11 @@
 node_modules/
 npm-debug.log*
 .env
+.env.local
+backend/.env
+backend/.env.local
+mobile/.env
+mobile/.env.local
 
 mobile/.expo/
 mobile/dist/
@@ -18,3 +23,4 @@ Thumbs.db
 
 arquitetura.md
 requisitos.md
+.neon

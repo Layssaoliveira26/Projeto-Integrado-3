@@ -1,12 +1,14 @@
--- Definição do schema da tabela de usuários no PostgreSQL para autenticação e rastreabilidade
 CREATE TABLE IF NOT EXISTS usuarios (
   id UUID PRIMARY KEY,
   nome VARCHAR(255) NOT NULL,
   email VARCHAR(255) NOT NULL UNIQUE,
   senha_hash VARCHAR(255) NOT NULL,
+  foto_url TEXT,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
+
+ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS foto_url TEXT;
 
 CREATE TABLE IF NOT EXISTS obras (
   id UUID PRIMARY KEY,
@@ -16,8 +18,9 @@ CREATE TABLE IF NOT EXISTS obras (
   data_inicio DATE,
   data_conclusao DATE,
   descricao TEXT,
+  imagem_capa TEXT,
   orcamento_total NUMERIC(15,2) NOT NULL DEFAULT 0,
-  status VARCHAR(20) NOT NULL DEFAULT 'ativa' CHECK (status IN ('ativa','arquivada')),
+  status VARCHAR(20) NOT NULL DEFAULT 'ativa' CHECK (status IN ('ativa','arquivada','encerrada')),
   data_arquivamento TIMESTAMP WITH TIME ZONE,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
@@ -25,6 +28,8 @@ CREATE TABLE IF NOT EXISTS obras (
   sync_status VARCHAR(20) NOT NULL DEFAULT 'pending' CHECK (sync_status IN ('pending','synced','conflict')),
   version INT NOT NULL DEFAULT 1
 );
+
+ALTER TABLE obras ADD COLUMN IF NOT EXISTS imagem_capa TEXT;
 
 CREATE TABLE IF NOT EXISTS planilhas_base (
   id UUID PRIMARY KEY,
@@ -106,3 +111,50 @@ CREATE TABLE IF NOT EXISTS fotos_medicao (
 );
 
 CREATE INDEX IF NOT EXISTS idx_fotos_medicao ON fotos_medicao(medicao_id);
+
+CREATE TABLE IF NOT EXISTS historico_datas_obra (
+  id UUID PRIMARY KEY,
+  obra_id UUID NOT NULL REFERENCES obras(id) ON DELETE CASCADE,
+  usuario_id UUID NOT NULL REFERENCES usuarios(id),
+  data_anterior DATE NOT NULL,
+  data_conclusao DATE NOT NULL,
+  dias_adicionados INT NOT NULL,
+  motivo TEXT,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_historico_datas_obra ON historico_datas_obra(obra_id);
+
+CREATE TABLE IF NOT EXISTS fotografias (
+  id VARCHAR(100) PRIMARY KEY,
+  obra_id UUID NOT NULL REFERENCES obras(id) ON DELETE CASCADE,
+  ciclo_id UUID NOT NULL REFERENCES ciclos_medicao(id) ON DELETE CASCADE,
+  servico_id UUID REFERENCES servicos(id) ON DELETE CASCADE,
+  usuario_id UUID NOT NULL REFERENCES usuarios(id),
+  caminho_local TEXT,
+  caminho_comprimido TEXT,
+  url_nuvem TEXT,
+  arquivo_base64 TEXT,
+  latitude NUMERIC(12,8),
+  longitude NUMERIC(12,8),
+  possui_localizacao INT NOT NULL DEFAULT 0,
+  data_hora_captura TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE fotografias ADD COLUMN IF NOT EXISTS arquivo_base64 TEXT;
+
+CREATE INDEX IF NOT EXISTS idx_fotografias_obra_ciclo ON fotografias(obra_id, ciclo_id);
+CREATE INDEX IF NOT EXISTS idx_fotografias_servico ON fotografias(servico_id);
+
+CREATE TABLE IF NOT EXISTS registros_excluidos_sync (
+  id UUID PRIMARY KEY,
+  usuario_id UUID NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+  tabela_referencia VARCHAR(50) NOT NULL,
+  registro_id VARCHAR(100) NOT NULL,
+  deleted_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_excluidos_sync_usuario_data
+  ON registros_excluidos_sync(usuario_id, deleted_at);

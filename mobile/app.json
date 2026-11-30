@@ -1,17 +1,23 @@
 {
   "expo": {
-    "name": "mobile",
+    "name": "Metria",
     "slug": "mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F6F4F0"
+    },
     "ios": {
       "supportsTablet": true
     },
     "android": {
+      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#F6F4F0",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -29,13 +35,28 @@
         }
       ],
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "O app acessa suas fotos para escolher a foto de perfil ou capa da obra.",
+          "cameraPermission": "O app usa a câmera para tirar a foto de perfil."
+        }
+      ],
+      [
         "expo-location",
         {
           "locationAlwaysAndWhenInUsePermission": "O app usa sua localização para registrar onde a medição foi feita."
         }
       ],
       "expo-font",
-      "expo-secure-store"
-    ]
+      "expo-secure-store",
+      "expo-status-bar",
+      "expo-sharing"
+    ],
+    "extra": {
+      "apiUrl": "https://projeto-integrado-3.onrender.com",
+      "eas": {
+        "projectId": "e22abcdf-c094-42f8-baf0-dab12a428396"
+      }
+    }
   }
 }

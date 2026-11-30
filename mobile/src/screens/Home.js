@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -10,26 +10,47 @@ import {
   StyleSheet,
 } from "react-native";
 import { Feather } from "@expo/vector-icons";
-import { Search, Filter } from "lucide-react-native";
+import { Search, Filter, Plus } from "lucide-react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import { useFocusEffect } from "@react-navigation/native";
 
 import HomeHeader from "../components/HomeHeader";
-import BannerModelo from "../components/BannerModelo";
+import DownloadSpreadsheetBar from "../components/DownloadSpreadsheetBar";
 import ObraCard from "../components/ObraCard";
+import FiltroObra, {
+  FILTROS_OBRA_INICIAIS,
+} from "../components/FiltroObra";
 import NavBar from "../components/NavBar";
+import SyncStatusBanner from "../components/SyncStatusBanner";
 import { useAuth } from "../context/AuthContext";
-import { cores, bordas, dimensoes, fontes, rem, moderateScale } from "../styles/theme";
-import { listarObrasComProgresso, baixarModeloPlanilha } from "../services/api";
+import { useSync } from "../context/SyncContext";
+import {
+  cores,
+  bordas,
+  dimensoes,
+  fontes,
+  gradianteDistribuicaoDownload,
+  rem,
+  moderateScale,
+  shadows,
+} from "../styles/theme";
+import { listarObrasComProgresso } from "../services/api";
+import { filtrarObras } from "../utils/filtrarObras";
 
 export default function Home({ navigation }) {
   const { logout } = useAuth();
+  const { lastPullAt } = useSync();
+  const ultimoPullRef = useRef(lastPullAt);
   const [busca, setBusca] = useState("");
   const [obras, setObras] = useState([]);
+  const [abaSelecionada, setAbaSelecionada] = useState("ativas");
+  const [filtros, setFiltros] = useState({ ...FILTROS_OBRA_INICIAIS });
+  const [filtroVisivel, setFiltroVisivel] = useState(false);
   const [carregando, setCarregando] = useState(true);
   const [recarregando, setRecarregando] = useState(false);
   const [erro, setErro] = useState(null);
 
-  const carregarObras = useCallback(async (isRefresh = false) => {
+  const carregarObras = useCallback(async (isRefresh = false, { pularSync = false } = {}) => {
     if (isRefresh) {
       setRecarregando(true);
     } else {
@@ -38,7 +59,13 @@ export default function Home({ navigation }) {
     setErro(null);
 
     try {
-      const dados = await listarObrasComProgresso();
+      const dados = await listarObrasComProgresso({
+        incluirArquivadas:
+          abaSelecionada === "arquivadas",
+        incluirEncerradas:
+          abaSelecionada === "concluidas",
+        pularSyncEmSegundoPlano: pularSync,
+      });
       setObras(dados);
     } catch (err) {
       console.error("Erro ao carregar obras na Home:", err);
@@ -47,13 +74,20 @@ export default function Home({ navigation }) {
       setCarregando(false);
       setRecarregando(false);
     }
-  }, []);
+  }, [abaSelecionada]);
 
   useFocusEffect(
     useCallback(() => {
       carregarObras(true);
-    }, [carregarObras])
+    }, [carregarObras]),
   );
+
+  useEffect(() => {
+    if (lastPullAt && lastPullAt !== ultimoPullRef.current) {
+      ultimoPullRef.current = lastPullAt;
+      carregarObras(true, { pularSync: true });
+    }
+  }, [lastPullAt, carregarObras]);
 
   const handleSair = async () => {
     try {
@@ -63,11 +97,45 @@ export default function Home({ navigation }) {
     }
   };
 
-  const obrasFiltradas = obras.filter((obra) => {
-    if (obra.status === "arquivada") return false;
+  const obrasDaAba = obras.filter((obra) => {
+    const arquivada = obra.status === "arquivada";
+    const progressoReal = Number(
+      obra._raw?.estrutura?.progresso_geral_percentual ?? obra.progresso ?? 0,
+    );
+    const concluida = obra.status === "encerrada" || progressoReal >= 100;
+
+    if (abaSelecionada === "ativas" && (arquivada || concluida)) return false;
+    if (abaSelecionada === "concluidas" && (arquivada || !concluida)) return false;
+    if (abaSelecionada === "arquivadas" && !arquivada) return false;
+    return true;
+  });
+  const obrasComFiltros = filtrarObras(obrasDaAba, filtros);
+  const obrasFiltradas = obrasComFiltros.filter((obra) => {
     if (!busca.trim()) return true;
     return obra.nome?.toLowerCase().includes(busca.trim().toLowerCase());
   });
+  const quantidadeFiltrosAtivos = Object.values(filtros).filter(Boolean).length;
+
+  const abaAtivaNavBar =
+    abaSelecionada === "arquivadas"
+      ? "Arquivadas"
+      : abaSelecionada === "concluidas"
+        ? "Concluidas"
+        : "Obras";
+
+  const handleChangeAbaNavBar = (novaAba) => {
+    if (novaAba === "Arquivadas") {
+      setAbaSelecionada("arquivadas");
+    } else if (novaAba === "Concluidas") {
+      setAbaSelecionada("concluidas");
+    } else {
+      setAbaSelecionada("ativas");
+    }
+  };
+
+  const handleAdicionarObra = () => {
+    navigation.navigate("NovaObra");
+  };
 
   const renderFeedbackVazio = () => {
     if (carregando) {
@@ -102,10 +170,20 @@ export default function Home({ navigation }) {
 
     return (
       <View style={styles.containerFeedback}>
-        <Feather name="inbox" size={moderateScale(36)} color={cores.textoSecundario} />
+        <Feather
+          name="inbox"
+          size={moderateScale(36)}
+          color={cores.textoSecundario}
+        />
         <Text style={styles.textoFeedback}>
-          {busca.trim()
+          {quantidadeFiltrosAtivos > 0
+            ? "Nenhuma obra encontrada com esses filtros."
+            : busca.trim()
             ? `Nenhuma obra encontrada para "${busca}".`
+            : abaSelecionada === "arquivadas"
+            ? "Nenhuma obra arquivada encontrada."
+            : abaSelecionada === "concluidas"
+            ? "Nenhuma obra concluída até o momento."
             : "Nenhuma obra cadastrada até o momento."}
         </Text>
       </View>
@@ -114,7 +192,10 @@ export default function Home({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <HomeHeader onLogout={handleSair} />
+      <HomeHeader
+        onLogout={handleSair}
+        onPressPerfil={() => navigation?.navigate("Perfil")}
+      />
 
       <FlatList
         data={obrasFiltradas}
@@ -124,18 +205,11 @@ export default function Home({ navigation }) {
           <ObraCard
             obra={item}
             onPress={() => {
-              if (!item.servicos || item.servicos === 0) {
-                navigation?.navigate("ImportarPlanilha", {
-                  obraId: item.id,
-                  nome: item.nome,
-                });
-              } else {
-                navigation?.navigate("AcompanhamentoObra", {
-                  obraId: item.id,
-                  imagem: item.imagem,
-                  nome: item.nome,
-                });
-              }
+              navigation?.navigate("AcompanhamentoObra", {
+                obraId: item.id,
+                imagem: item.imagem,
+                nome: item.nome,
+              });
             }}
           />
         )}
@@ -150,8 +224,29 @@ export default function Home({ navigation }) {
         }
         ListHeaderComponent={
           <>
-            <View style={styles.linhaTitulo}>
-              <Text style={styles.titulo}>Minhas Obras</Text>
+            {abaAtivaNavBar === "Obras" && <SyncStatusBanner />}
+
+            <View
+              style={[
+                styles.linhaTitulo,
+                abaAtivaNavBar === "Obras" && styles.linhaTituloComAcoes,
+              ]}
+            >
+              <Text
+                style={styles.titulo}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+              >
+                {abaAtivaNavBar === "Concluidas"
+                  ? "Obras Concluídas"
+                  : abaAtivaNavBar === "Arquivadas"
+                  ? "Obras Arquivadas"
+                  : "Minhas Obras"}
+              </Text>
+              {abaAtivaNavBar === "Obras" && (
+                <DownloadSpreadsheetBar compact />
+              )}
             </View>
 
             <View style={styles.linhaPesquisa}>
@@ -170,18 +265,59 @@ export default function Home({ navigation }) {
                 />
               </View>
 
-              <TouchableOpacity style={styles.botaoFiltro} activeOpacity={0.8}>
+              <TouchableOpacity
+                style={[
+                  styles.botaoFiltro,
+                  quantidadeFiltrosAtivos > 0 && styles.botaoFiltroAtivo,
+                ]}
+                onPress={() => setFiltroVisivel(true)}
+                activeOpacity={0.8}
+                accessibilityLabel="Filtrar obras"
+              >
                 <Filter size={moderateScale(20)} color="#FFFFFF" strokeWidth={2.2} />
               </TouchableOpacity>
             </View>
 
-            <BannerModelo onPress={baixarModeloPlanilha} />
+            {abaAtivaNavBar === "Obras" && (
+              <TouchableOpacity
+                style={styles.botaoAdicionarObra}
+                onPress={handleAdicionarObra}
+                activeOpacity={0.85}
+                accessibilityRole="button"
+                accessibilityLabel="Adicionar uma obra"
+              >
+                <LinearGradient
+                  colors={[cores.ciano, cores.verdeAgua, cores.verdeClaro]}
+                  locations={gradianteDistribuicaoDownload}
+                  start={{ x: 0.5, y: 0 }}
+                  end={{ x: 0.5, y: 1 }}
+                  style={styles.iconeAdicionarObra}
+                >
+                  <Plus
+                    size={moderateScale(18)}
+                    color="#FFFFFF"
+                    strokeWidth={6}
+                  />
+                </LinearGradient>
+                <Text style={styles.textoAdicionarObra}>
+                  Adicionar uma obra
+                </Text>
+              </TouchableOpacity>
+            )}
           </>
         }
         contentContainerStyle={styles.listaConteudo}
       />
 
-      <NavBar abaAtiva="Obras" />
+      <FiltroObra
+        visible={filtroVisivel}
+        onClose={() => setFiltroVisivel(false)}
+        filtrosAtuais={filtros}
+        onApply={setFiltros}
+        onClear={() => setFiltros({ ...FILTROS_OBRA_INICIAIS })}
+      />
+
+      <NavBar abaAtiva={abaAtivaNavBar} onChangeAba={handleChangeAbaNavBar} />
     </View>
   );
 }
@@ -195,6 +331,32 @@ const styles = StyleSheet.create({
   listaConteudo: {
     paddingBottom: moderateScale(96),
   },
+  botaoAdicionarObra: {
+    flexDirection: "row",
+    alignItems: "center",
+    minHeight: moderateScale(56),
+    marginHorizontal: moderateScale(20),
+    marginBottom: moderateScale(20),
+    paddingHorizontal: moderateScale(12),
+    backgroundColor: "#FFFFFF",
+    borderWidth: 2.5,
+    borderColor: cores.verdeAgua,
+    borderRadius: moderateScale(14),
+    ...shadows.padrao,
+  },
+  iconeAdicionarObra: {
+    width: moderateScale(30),
+    height: moderateScale(30),
+    borderRadius: moderateScale(16),
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  textoAdicionarObra: {
+    marginLeft: moderateScale(10),
+    fontFamily: fontes.bold,
+    fontSize: rem(0.9),
+    color: cores.azulPetroleo,
+  },
   linhaTitulo: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -203,7 +365,13 @@ const styles = StyleSheet.create({
     marginTop: moderateScale(16),
     marginBottom: moderateScale(10),
   },
+  linhaTituloComAcoes: {
+    marginRight: 0,
+  },
   titulo: {
+    flex: 1,
+    minWidth: 0,
+    marginRight: moderateScale(6),
     fontFamily: fontes.negrito,
     fontSize: rem(1.35),
     color: cores.titulo,
@@ -214,8 +382,6 @@ const styles = StyleSheet.create({
     marginHorizontal: moderateScale(20),
     marginBottom: moderateScale(16),
   },
-
-
   inputContainer: {
     flex: 1,
     flexDirection: "row",
@@ -235,12 +401,16 @@ const styles = StyleSheet.create({
     marginRight: moderateScale(8),
   },
   botaoFiltro: {
+    position: "relative",
     width: dimensoes.alturaInput,
     height: dimensoes.alturaInput,
     borderRadius: moderateScale(bordas.input),
     backgroundColor: cores.azulPetroleo,
     justifyContent: "center",
     alignItems: "center",
+  },
+  botaoFiltroAtivo: {
+    backgroundColor: cores.ciano,
   },
   containerFeedback: {
     alignItems: "center",
@@ -275,4 +445,3 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
   },
 });
-

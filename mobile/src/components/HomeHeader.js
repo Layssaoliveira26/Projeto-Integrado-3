@@ -1,36 +1,52 @@
 import React from "react";
 import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
+import { useAuth } from "../context/AuthContext";
+import Logo from "./Logo";
 
 import {
   cores,
   bordas,
   fontes,
   shadows,
-  gradienteCores,
   gardianteDistribuicaoHeader,
-  gradienteDistribuicaoCompleta,
   rem,
   moderateScale,
 } from "../styles/theme";
 
-export default function HomeHeader({ onLogout }) {
+const AVATAR_PADRAO = require("../utils/img/avatar.png");
+
+export default function HomeHeader({ onLogout, onPressPerfil }) {
+  const { usuario } = useAuth();
+  const insets = useSafeAreaInsets();
+
+  const avatarSource = usuario?.foto_local
+    ? { uri: usuario.foto_local }
+    : usuario?.foto_url
+      ? { uri: usuario.foto_url }
+      : AVATAR_PADRAO;
+
   return (
     <LinearGradient
       colors={[cores.azulPetroleo, cores.azulEsverdeado]}
       locations={gardianteDistribuicaoHeader}
       start={{ x: 0.5, y: 0 }}
       end={{ x: 0.5, y: 1 }}
-      style={styles.container}
+      style={[
+        styles.container,
+        {
+          paddingTop:
+            Math.max(insets.top, moderateScale(14)) + moderateScale(10),
+        },
+      ]}
     >
       <View style={styles.marca}>
-        <LinearGradient
-          colors={gradienteCores}
-          locations={gradienteDistribuicaoCompleta}
-          start={{ x: 0.5, y: 0 }}
-          end={{ x: 0.5, y: 1 }}
-          style={styles.logoBolinha}
+        <Logo
+          tamanho={moderateScale(32)}
+          style={styles.imagemLogo}
+          accessibilityLabel="Logo Metria"
         />
         <Text style={styles.logo}>Metria</Text>
       </View>
@@ -42,6 +58,7 @@ export default function HomeHeader({ onLogout }) {
             onPress={onLogout}
             activeOpacity={0.8}
             accessibilityLabel="Sair da conta"
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           >
             <Ionicons
               name="log-out-outline"
@@ -51,10 +68,14 @@ export default function HomeHeader({ onLogout }) {
           </TouchableOpacity>
         ) : null}
 
-        <Image
-          source={require("../utils/img/avatar.png")}
-          style={styles.avatar}
-        />
+        <TouchableOpacity
+          onPress={onPressPerfil}
+          activeOpacity={0.8}
+          accessibilityLabel="Acessar perfil"
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+        >
+          <Image source={avatarSource} style={styles.avatar} />
+        </TouchableOpacity>
       </View>
     </LinearGradient>
   );
@@ -66,8 +87,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     paddingHorizontal: moderateScale(20),
-    paddingTop: moderateScale(14),
-    paddingBottom: moderateScale(14),
+    paddingBottom: moderateScale(16),
     borderBottomLeftRadius: moderateScale(bordas.header),
     borderBottomRightRadius: moderateScale(bordas.header),
     ...shadows.padrao,
@@ -76,11 +96,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
   },
-  logoBolinha: {
-    width: moderateScale(26),
-    height: moderateScale(26),
-    borderRadius: moderateScale(13),
-    marginRight: moderateScale(10),
+  imagemLogo: {
+    marginBottom: 0,
+    marginRight: moderateScale(12),
   },
   logo: {
     fontFamily: fontes.semiNegrito,
@@ -101,9 +119,8 @@ const styles = StyleSheet.create({
     marginRight: moderateScale(8),
   },
   avatar: {
-    width: moderateScale(32),
-    height: moderateScale(32),
-    borderRadius: moderateScale(16),
+    width: moderateScale(34),
+    height: moderateScale(34),
+    borderRadius: moderateScale(17),
   },
 });
-
