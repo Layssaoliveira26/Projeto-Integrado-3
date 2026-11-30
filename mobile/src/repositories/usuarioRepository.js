@@ -100,15 +100,21 @@ export const salvarUsuarioLocal = async (usuario, opcoes = {}) => {
       fotoLocal = null;
     }
 
+    let duplicados = [];
     if (usuario.email) {
-      const duplicados = await db.getAllAsync(
+      duplicados = await db.getAllAsync(
         "SELECT id FROM usuarios WHERE LOWER(email) = LOWER(?) AND id != ?",
         [String(usuario.email), novoId]
       );
 
+      // Libera a restrição UNIQUE do e-mail antes de garantir o registro novoId
+      // para que as FKs permitam migrar as referências sem erro.
       for (const dup of duplicados) {
-        await migrarReferenciasUsuario(db, String(dup.id), novoId);
-        await db.runAsync("DELETE FROM usuarios WHERE id = ?", [String(dup.id)]);
+        const dupId = String(dup.id);
+        await db.runAsync("UPDATE usuarios SET email = ? WHERE id = ?", [
+          `__migrating__${dupId}__${Date.now()}__${Math.random().toString(36).slice(2)}`,
+          dupId,
+        ]);
       }
     }
 
@@ -123,6 +129,12 @@ export const salvarUsuarioLocal = async (usuario, opcoes = {}) => {
          updated_at = CURRENT_TIMESTAMP`,
       [novoId, nomeFinal, usuario.email || "", fotoUrl, fotoLocal]
     );
+
+    for (const dup of duplicados) {
+      const dupId = String(dup.id);
+      await migrarReferenciasUsuario(db, dupId, novoId);
+      await db.runAsync("DELETE FROM usuarios WHERE id = ?", [dupId]);
+    }
   });
 
   return buscarUsuarioLocal(usuario.id);

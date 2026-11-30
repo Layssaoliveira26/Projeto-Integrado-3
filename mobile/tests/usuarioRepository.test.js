@@ -78,6 +78,7 @@ function carregarUsuarioRepository(dbMock) {
 test("salvarUsuarioLocal migra referências dependentes em transação antes de remover usuário duplicado por e-mail", async () => {
   const db = criarSqliteEmMemoria();
   await db.execAsync(`
+    PRAGMA foreign_keys = ON;
     CREATE TABLE usuarios (
       id TEXT PRIMARY KEY NOT NULL,
       nome TEXT NOT NULL,
@@ -86,11 +87,11 @@ test("salvarUsuarioLocal migra referências dependentes em transação antes de 
       foto_local TEXT,
       updated_at TEXT DEFAULT CURRENT_TIMESTAMP
     );
-    CREATE TABLE obras (id TEXT PRIMARY KEY, usuario_id TEXT NOT NULL, nome TEXT);
-    CREATE TABLE medicoes (id TEXT PRIMARY KEY, usuario_id TEXT NOT NULL);
-    CREATE TABLE fotografias (id TEXT PRIMARY KEY, usuario_id TEXT);
-    CREATE TABLE fila_sincronizacao (id TEXT PRIMARY KEY, tabela_referencia TEXT, registro_id TEXT, operacao TEXT, payload TEXT, status TEXT, tentativas INTEGER, usuario_id TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
-    CREATE TABLE historico_datas_obra (id TEXT PRIMARY KEY, usuario_id TEXT);
+    CREATE TABLE obras (id TEXT PRIMARY KEY, usuario_id TEXT NOT NULL REFERENCES usuarios(id), nome TEXT);
+    CREATE TABLE medicoes (id TEXT PRIMARY KEY, usuario_id TEXT NOT NULL REFERENCES usuarios(id));
+    CREATE TABLE fotografias (id TEXT PRIMARY KEY, usuario_id TEXT REFERENCES usuarios(id));
+    CREATE TABLE fila_sincronizacao (id TEXT PRIMARY KEY, tabela_referencia TEXT, registro_id TEXT, operacao TEXT, payload TEXT, status TEXT, tentativas INTEGER, usuario_id TEXT NOT NULL REFERENCES usuarios(id), created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+    CREATE TABLE historico_datas_obra (id TEXT PRIMARY KEY, usuario_id TEXT NOT NULL REFERENCES usuarios(id));
   `);
 
   await db.runAsync(
