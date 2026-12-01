@@ -380,6 +380,10 @@ export default function AcompanhamentoObraScreen({ navigation, route }) {
     statusObra || dadosObra?.status || route?.params?.status || "ativa";
   const obraSomenteLeitura = statusObraEfetivo !== "ativa";
   const enderecoObraEfetivo = enderecoObra || dadosObra?.endereco || "";
+  const podeEncerrarCiclo =
+    abaAtiva === "Ciclos" &&
+    !obraSomenteLeitura &&
+    dadosObra?.ciclo_ativo?.status === "aberto";
 
   const numeroCicloAtual = String(
     dadosObra?.ciclo_ativo?.numero_ciclo || 1,
@@ -388,10 +392,8 @@ export default function AcompanhamentoObraScreen({ navigation, route }) {
   return (
     <View style={styles.container}>
       <ScrollView
-        contentContainerStyle={[
-          styles.scrollContent,
-          mapearAction && styles.scrollContentComMapear,
-        ]}
+        style={styles.scroll}
+        contentContainerStyle={styles.scrollContent}
       >
         <ImageBackground
           source={imagemSource}
@@ -771,22 +773,6 @@ export default function AcompanhamentoObraScreen({ navigation, route }) {
         </View>
       </ScrollView>
 
-      {abaAtiva === "Ciclos" &&
-        !obraSomenteLeitura &&
-        dadosObra?.ciclo_ativo?.status === "aberto" && (
-        <View style={styles.footerContainer}>
-          <TouchableOpacity
-            style={styles.encerrarButton}
-            onPress={() => setModalEncerrarCicloAberto(true)}
-            activeOpacity={0.85}
-          >
-            <Text style={styles.encerrarButtonText}>
-              Encerrar Ciclo {Number(numeroCicloAtual)}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      )}
-
       <ModalVisualizarFoto
         foto={fotoSelecionada}
         onFechar={() => setFotoSelecionada(null)}
@@ -831,23 +817,39 @@ export default function AcompanhamentoObraScreen({ navigation, route }) {
       <NavBarAcompanhamento
         abaAtiva={abaAtiva}
         aboveBar={
-          mapearAction ? (
-            <TouchableOpacity
-              style={styles.botaoMapear}
-              onPress={mapearAction}
-              activeOpacity={0.85}
-              accessibilityRole="button"
-              accessibilityLabel="Mapear"
-            >
-              <LinearGradient
-                colors={["#09D1C7", "#46DFB3", "#81EF99"]}
-                start={{ x: 0, y: 0.5 }}
-                end={{ x: 1, y: 0.5 }}
-                style={styles.gradienteMapear}
-              >
-                <Text style={styles.textoBotaoMapear}>Mapear</Text>
-              </LinearGradient>
-            </TouchableOpacity>
+          podeEncerrarCiclo || mapearAction ? (
+            <>
+              {podeEncerrarCiclo && (
+                <TouchableOpacity
+                  style={styles.encerrarButton}
+                  onPress={() => setModalEncerrarCicloAberto(true)}
+                  activeOpacity={0.85}
+                  accessibilityRole="button"
+                >
+                  <Text style={styles.encerrarButtonText}>
+                    Encerrar Ciclo {Number(numeroCicloAtual)}
+                  </Text>
+                </TouchableOpacity>
+              )}
+              {mapearAction && (
+                <TouchableOpacity
+                  style={styles.botaoMapear}
+                  onPress={mapearAction}
+                  activeOpacity={0.85}
+                  accessibilityRole="button"
+                  accessibilityLabel="Mapear"
+                >
+                  <LinearGradient
+                    colors={["#09D1C7", "#46DFB3", "#81EF99"]}
+                    start={{ x: 0, y: 0.5 }}
+                    end={{ x: 1, y: 0.5 }}
+                    style={styles.gradienteMapear}
+                  >
+                    <Text style={styles.textoBotaoMapear}>Mapear</Text>
+                  </LinearGradient>
+                </TouchableOpacity>
+              )}
+            </>
           ) : null
         }
         onChangeAba={(novaAba) => {
@@ -961,11 +963,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: theme.cores.fundoCard,
   },
-  scrollContent: {
-    paddingBottom: moderateScale(140),
+  scroll: {
+    flex: 1,
   },
-  scrollContentComMapear: {
-    paddingBottom: moderateScale(200),
+  scrollContent: {
+    paddingBottom: moderateScale(20),
   },
   botaoMapear: {
     borderRadius: moderateScale(14),
@@ -1360,12 +1362,6 @@ const styles = StyleSheet.create({
     fontFamily: theme.fontes.regular,
     color: theme.cores.textoSecundario,
     textAlign: "center",
-  },
-  footerContainer: {
-    position: "absolute",
-    bottom: moderateScale(85),
-    left: 20,
-    right: 20,
   },
   encerrarButton: {
     backgroundColor: theme.cores.azulPetroleo,
