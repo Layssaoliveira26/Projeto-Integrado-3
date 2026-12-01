@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metria — Apresentação Interativa</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="stage-viewport">
+    <div id="stage" class="stage" data-mode="focus">
+
+      <!-- BARRA SUPERIOR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand-mark">
+            <img src="./assets/metria-logo.svg" alt="Metria" />
+            <span>Metria</span>
+          </div>
+          <div class="mode-pills" role="group" aria-label="Modo de visualização">
+            <button type="button" class="mode-pill" data-set-mode="focus" title="Modo Foco (tecla 1)">1 · Foco</button>
+            <button type="button" class="mode-pill" data-set-mode="split" title="Modo Palco (tecla 2)">2 · Palco</button>
+            <button type="button" class="mode-pill" data-set-mode="demo" title="Modo Demo (tecla 3)">3 · Demo</button>
+          </div>
+        </div>
+
+        <div class="topbar-center">UFC Quixadá • 2026.2</div>
+
+        <div class="topbar-right">
+          <div id="slide-counter" class="slide-counter tnum">01 / 11</div>
+          <button type="button" id="btn-fullscreen" class="icon-btn" title="Tela cheia (tecla F)" aria-label="Alternar tela cheia">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ÁREA PRINCIPAL DO PALCO -->
+      <main class="stage-body">
+
+        <!-- COLUNA 1: SLIDES -->
+        <section class="panel panel-slide" aria-label="Conteúdo da apresentação">
+          <svg class="panel-slide-bg" viewBox="0 0 1200 960" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Círculos concêntricos técnicos — topo direito -->
+            <g stroke="#16929C" opacity="0.32">
+              <circle cx="1115" cy="90" r="72" stroke-width="1.5" />
+              <circle cx="1115" cy="90" r="126" stroke-width="1.35" stroke-dasharray="7 7" />
+              <circle cx="1115" cy="90" r="186" stroke-width="1.15" stroke-dasharray="2 10" />
+              <circle cx="1115" cy="90" r="248" stroke-width="1" stroke-dasharray="10 14" opacity="0.6" />
+            </g>
+
+            <!-- Círculos concêntricos técnicos — base esquerda -->
+            <g stroke="#0D6579" opacity="0.28">
+              <circle cx="85" cy="875" r="64" stroke-width="1.5" />
+              <circle cx="85" cy="875" r="118" stroke-width="1.25" stroke-dasharray="6 7" />
+              <circle cx="85" cy="875" r="176" stroke-width="1.1" stroke-dasharray="2 10" />
+            </g>
+
+            <!-- Satélites espalhados e pontos de marcação -->
+            <g stroke="#46DFB3" opacity="0.38">
+              <circle cx="1160" cy="560" r="36" stroke-width="1.35" />
+              <circle cx="1160" cy="560" r="64" stroke-width="1.1" stroke-dasharray="4 6" />
+              <circle cx="965" cy="185" r="22" stroke-width="1.3" />
+              <circle cx="245" cy="72" r="16" stroke-width="1.2" stroke-dasharray="3 5" />
+            </g>
+
+            <circle cx="912" cy="74" r="6" fill="#09D1C7" opacity="0.35" />
+            <circle cx="1012" cy="245" r="4.5" fill="#46DFB3" opacity="0.42" />
+            <circle cx="220" cy="900" r="6" fill="#16929C" opacity="0.3" />
+            <circle cx="48" cy="690" r="4" fill="#81EF99" opacity="0.45" />
+
+            <!-- Retículas de medição -->
+            <g stroke="#0D6579" stroke-width="1.4" opacity="0.25" stroke-linecap="round">
+              <line x1="948" y1="125" x2="960" y2="125" />
+              <line x1="954" y1="119" x2="954" y2="131" />
+              <line x1="176" y1="818" x2="188" y2="818" />
+              <line x1="182" y1="812" x2="182" y2="824" />
+            </g>
+          </svg>
+
+          <!-- SLIDE 01 · CAPA -->
+          <article class="slide is-active" data-mode="focus" data-index="0">
+            <svg class="cover-open-art" viewBox="0 0 1856 965" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Círculos orbitais abertos à direita -->
+              <g stroke="#16929C" opacity="0.34">
+                <circle cx="1440" cy="430" r="108" stroke-width="1.6" />
+                <circle cx="1440" cy="430" r="184" stroke-width="1.4" stroke-dasharray="8 9" />
+                <circle cx="1440" cy="430" r="268" stroke-width="1.2" stroke-dasharray="2 12" />
+                <circle cx="1440" cy="430" r="360" stroke-width="1" stroke-dasharray="14 14" opacity="0.65" />
+              </g>
+
+              <!-- Grupos menores espalhados -->
+              <g stroke="#0D6579" opacity="0.28">
+                <circle cx="1140" cy="190" r="46" stroke-width="1.5" />
+                <circle cx="1140" cy="190" r="82" stroke-width="1.2" stroke-dasharray="5 7" />
+                <circle cx="1690" cy="740" r="64" stroke-width="1.4" />
+                <circle cx="1690" cy="740" r="106" stroke-width="1.1" stroke-dasharray="4 8" />
+                <circle cx="970" cy="790" r="28" stroke-width="1.3" stroke-dasharray="4 6" />
+              </g>
+
+              <!-- Esferas flutuantes -->
+              <circle cx="1440" cy="430" r="18" fill="#46DFB3" opacity="0.32" />
+              <circle cx="1272" cy="355" r="9" fill="#09D1C7" opacity="0.48" />
+              <circle cx="1605" cy="275" r="12" fill="#81EF99" opacity="0.52" />
+              <circle cx="1310" cy="645" r="8" fill="#16929C" opacity="0.4" />
+              <circle cx="1186" cy="224" r="6" fill="#0D6579" opacity="0.35" />
+              <circle cx="1560" cy="560" r="7" fill="#09D1C7" opacity="0.45" />
+              <circle cx="885" cy="155" r="5.5" fill="#46DFB3" opacity="0.45" />
+
+              <!-- Marcadores de mira técnica -->
+              <g stroke="#0D6579" stroke-width="1.6" stroke-linecap="round" opacity="0.34">
+                <line x1="1230" y1="490" x2="1246" y2="490" />
+                <line x1="1238" y1="482" x2="1238" y2="498" />
+                <line x1="1640" y1="365" x2="1656" y2="365" />
+                <line x1="1648" y1="357" x2="1648" y2="373" />
+                <line x1="1038" y1="680" x2="1052" y2="680" />
+                <line x1="1045" y1="673" x2="1045" y2="687" />
+              </g>
+            </svg>
+
+            <div class="cover-hero">
+              <div class="cover-brand-row">
+                <img class="cover-logo" src="./assets/metria-logo.svg" alt="Logo Metria" />
+                <h1 class="cover-name">Metria</h1>
+              </div>
+              <p class="cover-sub">Medição de obras, <span class="brand-accent">do canteiro ao boletim.</span></p>
+              <p class="cover-team-line">
+                Cícero Higor · Emilly Wictoria · Gabriel Sousa · Kawan Torres · Layssa Oliveira · Mel Mello
+              </p>
+            </div>
+
+            <div class="slide-footer-note">
+              <span>Programação para Dispositivos Móveis · 2026.2</span>
+              <img class="ufc-logo-dark" src="./assets/ufc-quixada-logo.png" alt="UFC Campus Quixadá" />
+            </div>
+          </article>
+
+          <!-- SLIDE 02 · O PROBLEMA -->
+          <article class="slide" data-mode="focus" data-index="1">
+            <div>
+              <div class="slide-eyebrow">Contexto de campo</div>
+              <h2 class="slide-title is-hero">Prancheta, redigitação e <span class="brand-accent">fotos soltas.</span></h2>
+              <p class="slide-lead">O levantamento manual em canteiros ainda separa a obra do escritório e atrasa cada boletim de medição.</p>
+            </div>
+            <div class="problem-grid">
+              <div class="clean-card">
+                <div class="icon-badge">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="3" width="16" height="18" rx="3" />
+                    <line x1="8" y1="8" x2="16" y2="8" />
+                    <line x1="8" y1="13" x2="13" y2="13" />
+                    <line x1="8" y1="17" x2="11" y2="17" />
+                  </svg>
+                </div>
+                <h3>Erros de cálculo acumulado</h3>
+                <p>Planilhas avulsas e digitação tardia geram divergência entre saldo orçado e executado.</p>
+              </div>
+              <div class="clean-card">
+                <div class="icon-badge">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="3" />
+                    <circle cx="9" cy="10.5" r="1.5" />
+                    <path d="M21 15l-4.5-4.5L9 19" />
+                  </svg>
+                </div>
+                <h3>Evidência fotográfica desvinculada</h3>
+                <p>Fotos ficam perdidas na galeria pessoal sem vínculo com ciclo, serviço ou GPS.</p>
+              </div>
+              <div class="clean-card">
+                <div class="icon-badge">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="2" y1="2" x2="22" y2="22" />
+                    <path d="M8.5 16.5a5 5 0 0 1 7 0" />
+                    <path d="M5 13a10 10 0 0 1 5.17-2.66" />
+                    <path d="M10.71 5.05A15 15 0 0 1 22 9.5" />
+                    <circle cx="12" cy="19.5" r="0.8" fill="currentColor" />
+                  </svg>
+                </div>
+                <h3>Canteiro sem sinal</h3>
+                <p>Vistorias em campo ocorrem sem conexão estável, exigindo persistência local confiável.</p>
+              </div>
+            </div>
+            <div class="slide-footer-note">
+              <span>Público-alvo: engenheiros, fiscais e gestores de obra</span>
+              <span>02 / 11</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 03 · A SOLUÇÃO -->
+          <article class="slide" data-mode="split" data-index="2">
+            <div>
+              <div class="slide-eyebrow">A solução</div>
+              <h2 class="slide-title">App offline-first integrado à <span class="brand-accent">API REST.</span></h2>
+              <p class="slide-lead">Do orçamento em planilha à prestação de contas em PDF e XLSX no mesmo fluxo.</p>
+            </div>
+            <div class="steps-stack">
+              <div class="step-row">
+                <div class="step-num tnum">1</div>
+                <div>
+                  <strong>Importar planilha orçamentária</strong>
+                  <span>Parser estrutura etapas e serviços e inicia o Ciclo 1 automaticamente.</span>
+                </div>
+                <span class="metric-pill">SINAPI / .xlsx</span>
+              </div>
+              <div class="step-row">
+                <div class="step-num tnum">2</div>
+                <div>
+                  <strong>Medir serviço ALV-01 em campo</strong>
+                  <span>Lançamento de <span class="tnum">80,00 m²</span> sobre <span class="tnum">200,00 m²</span> orçados, mesmo sem rede.</span>
+                </div>
+                <span class="metric-pill tnum">40% · saldo 120 m²</span>
+              </div>
+              <div class="step-row">
+                <div class="step-num tnum">3</div>
+                <div>
+                  <strong>Encerrar ciclo e exportar boletim</strong>
+                  <span>Auditoria imutável do período com planilha final e relatório fotográfico.</span>
+                </div>
+                <span class="metric-pill">.xlsx + .pdf</span>
+              </div>
+            </div>
+            <div class="slide-footer-note">
+              <span>Caso de uso: Reforma da Escola Municipal São José</span>
+              <span>03 / 11</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 04 · ARQUITETURA -->
+          <article class="slide" data-mode="split" data-index="3">
+            <div>
+              <div class="slide-eyebrow">Arquitetura da solução</div>
+              <h2 class="slide-title">Persistência dupla e <span class="brand-accent">sync incremental.</span></h2>
+            </div>
+            <div class="arch-flow">
+              <div class="arch-node">
+                <div>
+                  <div class="arch-node-title">App Mobile (Cliente)</div>
+                  <div class="arch-node-sub">Camadas: screens, components, repositories, sync</div>
+                </div>
+                <div class="chip-row">
+                  <span class="chip is-accent">React Native 0.88</span>
+                  <span class="chip">Expo SDK 58</span>
+                  <span class="chip">SQLite</span>
+                </div>
+              </div>
+
+              <div class="arch-arrow">
+                <span class="arch-arrow-bar" aria-hidden="true"></span>
+                <span>fila local ⇄ HTTP JSON · /sync/push &amp; pull</span>
+                <span class="arch-arrow-bar" aria-hidden="true"></span>
+              </div>
+
+              <div class="arch-node">
+                <div>
+                  <div class="arch-node-title">API REST (Backend)</div>
+                  <div class="arch-node-sub">Rotas, middlewares JWT, services, decimal.js e SheetJS</div>
+                </div>
+                <div class="chip-row">
+                  <span class="chip is-accent">Express 5</span>
+                  <span class="chip">Node 24</span>
+                  <span class="chip">Render</span>
+                </div>
+              </div>
+
+              <div class="arch-arrow">
+                <span class="arch-arrow-bar" aria-hidden="true"></span>
+                <span>driver pg · migrações SQL</span>
+                <span class="arch-arrow-bar" aria-hidden="true"></span>
+              </div>
+
+              <div class="arch-node">
+                <div>
+                  <div class="arch-node-title">Banco Relacional</div>
+                  <div class="arch-node-sub">Obras, etapas, serviços, ciclos, medições e fotos</div>
+                </div>
+                <div class="chip-row">
+                  <span class="chip is-accent">PostgreSQL 16</span>
+                  <span class="chip">Neon</span>
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer-note">
+              <span>Nuvem pronta em Render + Neon · fallback local via Docker</span>
+              <span>04 / 11</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 05 · API REST & CRUD -->
+          <article class="slide" data-mode="split" data-index="4">
+            <div>
+              <div class="slide-eyebrow">Consumo HTTP · 29 endpoints</div>
+              <h2 class="slide-title">Operações <span class="brand-accent">CRUD reais</span> em JSON.</h2>
+            </div>
+            <div class="crud-grid">
+              <div class="crud-card">
+                <span class="method-badge method-get">GET</span>
+                <ul class="route-list">
+                  <li>/obras</li>
+                  <li>/obras/estrutura/:obra_id</li>
+                  <li>/sync/pull?since=…</li>
+                </ul>
+              </div>
+              <div class="crud-card">
+                <span class="method-badge method-post">POST</span>
+                <ul class="route-list">
+                  <li>/obras</li>
+                  <li>/medicoes</li>
+                  <li>/ciclos/:id/encerrar</li>
+                </ul>
+              </div>
+              <div class="crud-card">
+                <span class="method-badge method-put">PUT · PATCH</span>
+                <ul class="route-list">
+                  <li>PUT /obras/:id</li>
+                  <li>PATCH /obras/:id/arquivar</li>
+                  <li>PATCH /obras/:id/encerrar</li>
+                </ul>
+              </div>
+              <div class="crud-card">
+                <span class="method-badge method-delete">DELETE</span>
+                <ul class="route-list">
+                  <li>DELETE /obras/:id</li>
+                  <li>Soft-tombstone p/ sync</li>
+                  <li>Cascata controlada</li>
+                </ul>
+              </div>
+            </div>
+            <div class="slide-footer-note">
+              <span>JWT · isolamento por usuário · validações 400 / 401 / 403 / 404</span>
+              <span>05 / 11</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 06 · ROTEIRO DA DEMO (CHECKLIST INTERATIVO) -->
+          <article class="slide" data-mode="demo" data-index="5">
+            <div>
+              <div class="demo-header-row">
+                <div class="slide-eyebrow">Demonstração ao vivo</div>
+                <span id="demo-progress-label" class="demo-progress-label tnum">0 / 9</span>
+              </div>
+              <h2 class="slide-title">Roteiro da <span class="brand-accent">demo</span></h2>
+            </div>
+
+            <ul id="demo-checklist" class="demo-checklist">
+              <li class="demo-item is-current" data-step="0">
+                <span class="demo-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="demo-item-body">
+                  <span class="demo-item-title">1. Login no aplicativo</span>
+                  <span class="demo-item-route">POST /auth/login 200</span>
+                </div>
+              </li>
+              <li class="demo-item" data-step="1">
+                <span class="demo-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="demo-item-body">
+                  <span class="demo-item-title">2. Cadastrar nova obra</span>
+                  <span class="demo-item-route">POST /obras 201</span>
+                </div>
+              </li>
+              <li class="demo-item" data-step="2">
+                <span class="demo-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="demo-item-body">
+                  <span class="demo-item-title">3. Importar planilha base</span>
+                  <span class="demo-item-route">POST /obras/:id/planilha-base 201</span>
+                </div>
+              </li>
+              <li class="demo-item" data-step="3">
+                <span class="demo-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="demo-item-body">
+                  <span class="demo-item-title">4. Registrar medição em serviço</span>
+                  <span class="demo-item-route">POST /medicoes 201</span>
+                </div>
+              </li>
+              <li class="demo-item" data-step="4">
+                <span class="demo-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="demo-item-body">
+                  <span class="demo-item-title">5. Editar obra e prorrogar prazo</span>
+                  <span class="demo-item-route">PUT /obras/:id 200</span>
+                </div>
+              </li>
+              <li class="demo-item" data-step="5">
+                <span class="demo-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="demo-item-body">
+                  <span class="demo-item-title">6. Foto GPS + modo offline</span>
+                  <span class="demo-item-route">POST /sync/push 200</span>
+                </div>
+              </li>
+              <li class="demo-item" data-step="6">
+                <span class="demo-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="demo-item-body">
+                  <span class="demo-item-title">7. Encerrar ciclo e abrir próximo</span>
+                  <span class="demo-item-route">POST /ciclos/:id/encerrar 200</span>
+                </div>
+              </li>
+              <li class="demo-item" data-step="7">
+                <span class="demo-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="demo-item-body">
+                  <span class="demo-item-title">8. Arquivar e excluir obra</span>
+                  <span class="demo-item-route">PATCH …/arquivar · DELETE /obras/:id 200</span>
+                </div>
+              </li>
+              <li class="demo-item" data-step="8">
+                <span class="demo-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                </span>
+                <div class="demo-item-body">
+                  <span class="demo-item-title">9. Reabrir app (persistência)</span>
+                  <span class="demo-item-route">GET /sync/pull 200</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="demo-shortcut-hint">
+              <span>Tecla D avança · Shift+D volta</span>
+              <span class="tnum">06 / 11</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 07 · OFFLINE-FIRST & SYNC -->
+          <article class="slide" data-mode="split" data-index="6">
+            <div>
+              <div class="slide-eyebrow">Resiliência em canteiro</div>
+              <h2 class="slide-title">Offline-first e <span class="brand-accent">sync incremental.</span></h2>
+              <p class="slide-lead">Operações gravadas no SQLite entram na fila local e sobem em ordem quando a rede retorna.</p>
+            </div>
+            <div class="sync-cards">
+              <div class="sync-card">
+                <span class="chip is-accent" style="width: fit-content;">1 · Local SQLite</span>
+                <h3>Fila idempotente</h3>
+                <p>Obras, medições e fotos recebem UUID local e ficam na <code>sync_queue</code> sem perda.</p>
+              </div>
+              <div class="sync-card">
+                <span class="chip is-accent" style="width: fit-content;">2 · Push &amp; Pull</span>
+                <h3>Reconciliação por cursor</h3>
+                <p><code>POST /sync/push</code> envia lotes ordenados e <code>GET /sync/pull?since</code> traz deltas.</p>
+              </div>
+              <div class="sync-card is-wide">
+                <div>
+                  <h3>SyncStatusBanner em tempo real</h3>
+                  <p>Informa estado offline, fila pendente e sincronização concluída via NetInfo.</p>
+                </div>
+                <span class="metric-pill">expo-sqlite + NetInfo</span>
+              </div>
+            </div>
+            <div class="slide-footer-note">
+              <span>Persistência preservada mesmo após fechar e reabrir o aplicativo</span>
+              <span>07 / 11</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 08 · VALIDAÇÃO & EXPERIÊNCIA -->
+          <article class="slide" data-mode="split" data-index="7">
+            <div>
+              <div class="slide-eyebrow">Validação &amp; experiência</div>
+              <h2 class="slide-title">Feedback claro em <span class="brand-accent">cada estado.</span></h2>
+            </div>
+            <div class="ux-layout">
+              <ul class="ux-list">
+                <li>
+                  <div class="icon-badge" style="width:36px;height:36px;border-radius:10px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+                  </div>
+                  <div>
+                    <strong>Validação antes do envio</strong>
+                    <span>Datas reais, teto de 100% na medição e unidades discretas inteiras.</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="icon-badge" style="width:36px;height:36px;border-radius:10px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                  </div>
+                  <div>
+                    <strong>Carregamento, sucesso e erro</strong>
+                    <span>Indicadores durante requisições e modais com resposta objetiva.</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="icon-badge" style="width:36px;height:36px;border-radius:10px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+                  </div>
+                  <div>
+                    <strong>Lista vazia e falha de rede</strong>
+                    <span>Mensagens guiadas quando não há obras ou a API não responde.</span>
+                  </div>
+                </li>
+              </ul>
+              <div class="ux-screens">
+                <div class="ux-screen-frame">
+                  <img src="./assets/screen-acompanhamento.png" alt="Tela de acompanhamento de obra" />
+                </div>
+                <div class="ux-screen-frame">
+                  <img src="./assets/screen-dados-obra.png" alt="Tela de dados da obra" />
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer-note">
+              <span>Design system responsivo em <code>theme.js</code></span>
+              <span>08 / 11</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 09 · QUALIDADE & GIT -->
+          <article class="slide" data-mode="split" data-index="8">
+            <div>
+              <div class="slide-eyebrow">Engenharia &amp; colaboração</div>
+              <h2 class="slide-title">Histórico rastreável e <span class="brand-accent">178 testes.</span></h2>
+            </div>
+            <div class="stats-trio">
+              <div class="stat-card">
+                <div class="stat-value tnum">319</div>
+                <div class="stat-label">Commits</div>
+                <div class="stat-sub">Contribuições dos 6 integrantes</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value tnum">58</div>
+                <div class="stat-label">Pull Requests</div>
+                <div class="stat-sub">Revisados antes da <code>develop</code></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value tnum">178</div>
+                <div class="stat-label">Testes passando</div>
+                <div class="stat-sub">73 backend + 105 mobile</div>
+              </div>
+            </div>
+            <div class="git-rail-card">
+              <svg viewBox="0 0 740 168" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Fluxo de branches feature, develop e main até Metria v.1.0.0">
+                <defs>
+                  <linearGradient id="gradFeature" x1="118" y1="36" x2="370" y2="86" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#46DFB3" />
+                    <stop offset="100%" stop-color="#09D1C7" />
+                  </linearGradient>
+                  <linearGradient id="gradDevelop" x1="118" y1="86" x2="560" y2="136" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#16929C" />
+                    <stop offset="100%" stop-color="#09D1C7" />
+                  </linearGradient>
+                  <linearGradient id="gradMain" x1="118" y1="136" x2="560" y2="136" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#223B59" />
+                    <stop offset="100%" stop-color="#0D6579" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Guias horizontais sutis -->
+                <g stroke="#EDF2F3" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="118" y1="36" x2="722" y2="36" />
+                  <line x1="118" y1="86" x2="722" y2="86" />
+                  <line x1="118" y1="136" x2="722" y2="136" />
+                </g>
+
+                <!-- Badges das branches à esquerda -->
+                <g>
+                  <rect x="14" y="23" width="90" height="26" rx="8" fill="#E6F7F4" />
+                  <text x="59" y="40" text-anchor="middle" fill="#0D6579" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">feature/*</text>
+
+                  <rect x="14" y="73" width="90" height="26" rx="8" fill="#E0EAE7" />
+                  <text x="59" y="90" text-anchor="middle" fill="#0D6579" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">develop</text>
+
+                  <rect x="14" y="123" width="90" height="26" rx="8" fill="#E5EBF1" />
+                  <text x="59" y="140" text-anchor="middle" fill="#223B59" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">main</text>
+                </g>
+
+                <!-- Trilhos animados (construção one-shot) -->
+                <path class="git-draw git-draw-1" pathLength="100" d="M 118 36 H 295 C 335 36 335 86 370 86" stroke="url(#gradFeature)" stroke-width="3.25" stroke-linecap="round" />
+                <path class="git-draw git-draw-2" pathLength="100" d="M 118 86 H 485 C 520 86 525 136 560 136" stroke="url(#gradDevelop)" stroke-width="3.5" stroke-linecap="round" />
+                <path class="git-draw git-draw-3" pathLength="100" d="M 118 136 H 560" stroke="url(#gradMain)" stroke-width="4" stroke-linecap="round" />
+
+                <!-- Nós de commit e merge -->
+                <circle class="git-node" style="--node-delay: 0.30s" cx="185" cy="36" r="6.5" fill="#46DFB3" stroke="#FFFFFF" stroke-width="2.5" />
+                <circle class="git-node" style="--node-delay: 0.55s" cx="275" cy="36" r="6.5" fill="#09D1C7" stroke="#FFFFFF" stroke-width="2.5" />
+                <circle class="git-node" style="--node-delay: 0.72s" cx="230" cy="86" r="6.5" fill="#16929C" stroke="#FFFFFF" stroke-width="2.5" />
+                <circle class="git-node" style="--node-delay: 0.92s" cx="370" cy="86" r="7.5" fill="#0D6579" stroke="#FFFFFF" stroke-width="2.5" />
+                <circle class="git-node" style="--node-delay: 1.12s" cx="465" cy="86" r="6.5" fill="#09D1C7" stroke="#FFFFFF" stroke-width="2.5" />
+                <circle class="git-node" style="--node-delay: 1.50s" cx="560" cy="136" r="9" fill="#0A1E32" stroke="#46DFB3" stroke-width="3" />
+
+                <!-- Pill badge final Metria v.1.0.0 -->
+                <g class="git-release-badge">
+                  <rect x="582" y="120" width="142" height="32" rx="16" fill="#0A1E32" />
+                  <circle cx="600" cy="136" r="4.5" fill="#46DFB3" />
+                  <text x="613" y="140.5" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="12" font-weight="700">Metria v.1.0.0</text>
+                </g>
+              </svg>
+            </div>
+            <div class="slide-footer-note">
+              <span>Suíte executada com <code>node --test</code> sem falhas</span>
+              <span>09 / 11</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 10 · EQUIPE -->
+          <article class="slide" data-mode="focus" data-index="9">
+            <div>
+              <div class="slide-eyebrow">Divisão de responsabilidades</div>
+              <h2 class="slide-title">Equipe <span class="brand-accent">Metria</span></h2>
+            </div>
+            <div class="team-grid">
+              <div class="team-card">
+                <div class="team-name">Cícero Higor</div>
+                <div class="team-handle">@cicerocarnauba</div>
+                <div class="team-role">Autenticação JWT, edição de obras, precisão decimal, fotos, sync e nuvem.</div>
+              </div>
+              <div class="team-card">
+                <div class="team-name">Emilly Wictoria</div>
+                <div class="team-handle">@Emilly-Pinheiro</div>
+                <div class="team-role">Importação de planilha, listagem de obras, integração e motor de sincronização.</div>
+              </div>
+              <div class="team-card">
+                <div class="team-name">Gabriel Sousa</div>
+                <div class="team-handle">@gabrielrbsousa</div>
+                <div class="team-role">Acompanhamento ponderado, ciclos de medição, fotos por ciclo e perfil.</div>
+              </div>
+              <div class="team-card">
+                <div class="team-name">Kawan Torres</div>
+                <div class="team-handle">@kawantorres</div>
+                <div class="team-role">Cadastro/exclusão de obras, planilha final XLSX e relatório fotográfico PDF.</div>
+              </div>
+              <div class="team-card">
+                <div class="team-name">Layssa Oliveira</div>
+                <div class="team-handle">@Layssaoliveira26</div>
+                <div class="team-role">Arquitetura inicial, Docker, schemas SQL, rotas de obras e encerramento.</div>
+              </div>
+              <div class="team-card">
+                <div class="team-name">Mel Mello</div>
+                <div class="team-handle">@abebuh21</div>
+                <div class="team-role">Setup mobile, navegação, tela Home, filtros avançados e design system.</div>
+              </div>
+            </div>
+            <div class="slide-footer-note">
+              <span>6 integrantes · participação registrada em commits e PRs</span>
+              <span>10 / 11</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 11 · OBRIGADO -->
+          <article class="slide" data-mode="focus" data-index="10">
+            <div class="closing-layout">
+              <div>
+                <div class="cover-brand-row">
+                  <img class="cover-logo" src="./assets/metria-logo.svg" alt="Logo Metria" />
+                  <h2 class="cover-name">Perguntas?</h2>
+                </div>
+                <p class="slide-lead">
+                  Obrigado! Baixe o aplicativo no Android ou acesse o repositório e o protótipo pelos QR Codes.
+                </p>
+              </div>
+              <div class="closing-qrs">
+                <div class="qr-card">
+                  <img src="./assets/qr-expo.svg" alt="QR Code para baixar o app Android pelo Expo" />
+                  <strong>Baixar App (Android)</strong>
+                  <span>Build interno · Expo EAS</span>
+                </div>
+                <div class="qr-card">
+                  <img src="./assets/qr-github.svg" alt="QR Code do repositório GitHub" />
+                  <strong>Repositório GitHub</strong>
+                  <span>Layssaoliveira26/Projeto-Integrado-3</span>
+                </div>
+                <div class="qr-card">
+                  <img src="./assets/qr-figma.svg" alt="QR Code do protótipo Figma" />
+                  <strong>Protótipo Figma</strong>
+                  <span>Fluxos e telas da Etapa 1</span>
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer-note">
+              <span>Metria · Programação para Dispositivos Móveis 2026.2 · UFC Quixadá</span>
+              <span>11 / 11</span>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- COLUNA 2: APP ANDROID (MOLDURA DE CELULAR) -->
+        <aside class="panel panel-app" aria-label="Espelhamento do aplicativo Android">
+          <div class="phone-bezel">
+            <div class="phone-notch-bar">
+              <span>App · Android</span>
+              <span class="phone-speaker" aria-hidden="true"></span>
+              <span aria-hidden="true" style="width: 84px"></span>
+            </div>
+            <div id="app-capture-stage" class="capture-stage">
+              <video id="app-video" class="capture-video" autoplay muted playsinline></video>
+              <div class="capture-toolbar">
+                <button type="button" data-action="autocrop" title="Cortar bordas pretas (C)">Auto-cortar</button>
+                <button type="button" data-action="fill" title="Alternar ajustar/preencher">Preencher</button>
+                <button type="button" data-action="reset" title="Resetar zoom (duplo clique)">Resetar</button>
+                <button type="button" id="app-reconnect" data-action="reconnect" title="Trocar janela (A)">Trocar janela</button>
+              </div>
+
+              <div class="capture-placeholder">
+                <img class="app-fallback-img" src="./assets/screen-home.png" alt="Prévia estática da tela inicial do Metria" />
+                <div class="placeholder-scrim">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#46DFB3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="7" y="2" width="10" height="20" rx="2.5" />
+                    <line x1="11" y1="18" x2="13" y2="18" />
+                  </svg>
+                  <div id="app-placeholder-title" class="placeholder-title">Espelhar janela do App</div>
+                  <div id="app-placeholder-sub" class="placeholder-sub">Selecione a janela do scrcpy ou do emulador Android.</div>
+                  <button type="button" id="btn-connect-app" class="connect-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                    Conectar janela (A)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- COLUNA 3: TERMINAL DO BACKEND -->
+        <aside class="panel panel-terminal" aria-label="Terminal da API Express">
+          <div class="terminal-titlebar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="terminal-label">backend · express · :3000</div>
+            <div aria-hidden="true" style="width: 46px"></div>
+          </div>
+
+          <div id="terminal-capture-stage" class="capture-stage terminal-body">
+            <video id="terminal-video" class="capture-video" autoplay muted playsinline></video>
+            <div class="capture-toolbar">
+              <button type="button" data-action="autocrop" title="Cortar bordas pretas (C)">Auto-cortar</button>
+              <button type="button" data-action="fill" title="Alternar ajustar/preencher">Preencher</button>
+              <button type="button" data-action="reset" title="Resetar zoom (duplo clique)">Resetar</button>
+              <button type="button" id="terminal-reconnect" data-action="reconnect" title="Trocar janela (T)">Trocar janela</button>
+            </div>
+
+            <div class="capture-placeholder">
+              <div class="placeholder-scrim" style="max-width: 440px;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#09D1C7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="4 17 10 11 4 5" />
+                  <line x1="12" y1="19" x2="20" y2="19" />
+                </svg>
+                <div id="terminal-placeholder-title" class="placeholder-title">Conectar janela do Terminal</div>
+                <div id="terminal-placeholder-sub" class="placeholder-sub">Mostre os logs HTTP em tempo real durante a demonstração.</div>
+                <div class="terminal-sample" aria-hidden="true">
+                  <div><span class="m">POST  </span> /auth/login <span class="ok">-> 200</span> (28ms)</div>
+                  <div><span class="m">POST  </span> /obras      <span class="ok">-> 201</span> (19ms)</div>
+                  <div><span class="m">POST  </span> /medicoes   <span class="ok">-> 201</span> (24ms)</div>
+                </div>
+                <button type="button" id="btn-connect-terminal" class="connect-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="4 17 10 11 4 5" />
+                    <line x1="12" y1="19" x2="20" y2="19" />
+                  </svg>
+                  Conectar janela (T)
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </main>
+
+      <!-- BARRA DE PROGRESSO NO RODAPÉ -->
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="./stage.js"></script>
+</body>
+</html>
