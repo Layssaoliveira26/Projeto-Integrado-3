@@ -1455,6 +1455,48 @@ body {
   transition: width 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+  .slide.is-active :is(.cover-brand-row, .cover-sub, .problem-grid > .clean-card, .step-row, .arch-node) {
+    animation: content-arrive 440ms cubic-bezier(0.2, 0.7, 0.3, 1) 100ms backwards;
+  }
+
+  .slide.is-active :is(.cover-sub, .clean-card:nth-child(2), .step-row:nth-child(2), .arch-node:nth-child(3)) {
+    animation-delay: 260ms;
+  }
+
+  .slide.is-active :is(.clean-card:nth-child(3), .step-row:nth-child(3), .arch-node:nth-child(5)) {
+    animation-delay: 420ms;
+  }
+
+  .slide.is-active .arch-arrow-bar {
+    animation: connect-layers 320ms ease-out backwards;
+  }
+
+  .slide.is-active .arch-arrow:nth-of-type(4) .arch-arrow-bar {
+    animation-delay: 140ms;
+  }
+
+  .slide.is-active .demo-item.is-done .demo-check polyline {
+    stroke-dasharray: 24;
+    animation: confirm-step 200ms ease-out;
+  }
+}
+
+@keyframes content-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes connect-layers {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes confirm-step {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
 /* =========================================================
    REDUCED MOTION
    ========================================================= */

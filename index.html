@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Metria — Apresentação Interativa</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=motion-2" />
 </head>
 <body>
   <div class="stage-viewport">
@@ -17,10 +17,12 @@
             <img src="./assets/metria-logo.svg" alt="Metria" />
             <span>Metria</span>
           </div>
-          <div class="mode-pills" role="group" aria-label="Modo de visualização">
-            <button type="button" class="mode-pill" data-set-mode="focus" title="Modo Foco (tecla 1)">1 · Foco</button>
-            <button type="button" class="mode-pill" data-set-mode="split" title="Modo Palco (tecla 2)">2 · Palco</button>
-            <button type="button" class="mode-pill" data-set-mode="demo" title="Modo Demo (tecla 3)">3 · Demo</button>
+          <div class="mode-pills" role="group" aria-label="Etapas da apresentação">
+            <button type="button" class="mode-pill" data-start="0">1 · Abertura</button>
+            <button type="button" class="mode-pill" data-start="2">2 · Solução</button>
+            <button type="button" class="mode-pill" data-start="5">3 · Demo</button>
+            <button type="button" class="mode-pill" data-start="6">4 · Detalhes técnicos</button>
+            <button type="button" class="mode-pill" data-start="9">5 · Encerramento</button>
           </div>
         </div>
 
@@ -778,6 +780,6 @@
     </div>
   </div>
 
-  <script src="./stage.js"></script>
+  <script src="./stage.js?v=roteiro"></script>
 </body>
 </html>

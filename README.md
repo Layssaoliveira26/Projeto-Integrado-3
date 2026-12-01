@@ -92,9 +92,7 @@ As preferências de zoom, posição e preenchimento são salvas automaticamente 
 | :--- | :--- |
 | `→` / `Espaço` / `PageDown` | Próximo slide |
 | `←` / `PageUp` | Slide anterior |
-| `1` | Modo **Foco** (slide em tela cheia) |
-| `2` | Modo **Palco** (slide + app + terminal) |
-| `3` | Modo **Demo** (app e terminal grandes + checklist) |
+| `1` a `5` | Ir ao início da etapa: Abertura, Solução, Demo, Detalhes técnicos ou Encerramento |
 | `F` | Alternar tela cheia (*Fullscreen*) |
 | `A` | Conectar / trocar janela do **App** |
 | `T` | Conectar / trocar janela do **Terminal** |

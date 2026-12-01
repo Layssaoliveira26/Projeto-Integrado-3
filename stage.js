@@ -9,7 +9,7 @@
 
   const stageEl = document.getElementById("stage");
   const slides = Array.from(document.querySelectorAll(".slide"));
-  const modeButtons = Array.from(document.querySelectorAll("[data-set-mode]"));
+  const chapterButtons = Array.from(document.querySelectorAll("[data-start]"));
   const counterEl = document.getElementById("slide-counter");
   const progressFillEl = document.getElementById("progress-fill");
   const btnFullscreen = document.getElementById("btn-fullscreen");
@@ -119,9 +119,6 @@
     if (!["focus", "split", "demo"].includes(mode)) return;
     currentMode = mode;
     stageEl.setAttribute("data-mode", mode);
-    modeButtons.forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.setMode === mode);
-    });
   }
 
   function goToSlide(index, { syncMode = true } = {}) {
@@ -130,6 +127,13 @@
 
     slides.forEach((slide, i) => {
       slide.classList.toggle("is-active", i === clamped);
+    });
+
+    const chapter = chapterButtons.filter(button => Number(button.dataset.start) <= clamped).pop();
+    chapterButtons.forEach(button => {
+      button.classList.toggle("is-active", button === chapter);
+      if (button === chapter) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
     });
 
     const total = slides.length;
@@ -497,9 +501,9 @@
   }
 
   // Bind UI buttons
-  modeButtons.forEach((btn) => {
+  chapterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      setMode(btn.dataset.setMode);
+      goToSlide(Number(btn.dataset.start));
     });
   });
 
@@ -536,16 +540,9 @@
       return;
     }
 
-    if (key === "1") {
-      setMode("focus");
-      return;
-    }
-    if (key === "2") {
-      setMode("split");
-      return;
-    }
-    if (key === "3") {
-      setMode("demo");
+    if (/^[1-5]$/.test(key)) {
+      event.preventDefault();
+      chapterButtons[Number(key) - 1].click();
       return;
     }
 
