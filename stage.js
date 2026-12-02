@@ -561,7 +561,7 @@
 
     if (lower === "t") {
       event.preventDefault();
-      if (currentMode === "focus") setMode("split");
+      if (currentMode !== "demo") setMode("demo");
       connectWindow("terminal");
       return;
     }
