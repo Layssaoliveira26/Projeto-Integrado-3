@@ -351,6 +351,7 @@ body {
   line-height: 1.1;
   letter-spacing: -0.025em;
   color: var(--primary-deep);
+  text-wrap: balance;
 }
 
 .stage[data-mode="focus"] .slide-title.is-hero {
@@ -358,7 +359,7 @@ body {
 }
 
 .stage[data-mode="split"] .slide-title {
-  font-size: 40px;
+  font-size: 36px;
 }
 
 .stage[data-mode="demo"] .slide-title {
@@ -378,7 +379,8 @@ body {
   font-weight: 400;
   line-height: 1.45;
   color: var(--muted-teal);
-  max-width: 68ch;
+  max-width: none;
+  text-wrap: pretty;
 }
 
 .stage[data-mode="split"] .slide-lead {
@@ -421,7 +423,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  max-width: 960px;
+  max-width: 1120px;
 }
 
 .cover-brand-row {
@@ -450,7 +452,8 @@ body {
   line-height: 1.24;
   letter-spacing: -0.015em;
   color: var(--primary);
-  max-width: 24ch;
+  max-width: none;
+  text-wrap: balance;
 }
 
 .cover-team-line {
@@ -486,23 +489,47 @@ body {
 }
 
 /* Slide 2 — O problema */
+.problem-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  margin: 20px 0;
+}
+
 .problem-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
-  margin-top: 40px;
-  flex: 1;
-  align-content: center;
 }
 
 .clean-card {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 22px;
-  padding: 34px 30px;
+  padding: 30px 28px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+}
+
+.clean-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.problem-tag {
+  padding: 4px 11px;
+  border-radius: 9999px;
+  background: var(--paper-surface);
+  border: 1px solid var(--border);
+  color: var(--muted-teal);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .icon-badge {
@@ -528,21 +555,173 @@ body {
   font-size: 16px;
   line-height: 1.5;
   color: var(--muted-teal);
+  text-wrap: pretty;
 }
 
-/* Slide 3 — A solução (caso de uso em 3 passos) */
-.steps-stack {
+.clean-card-impact {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.problem-contrast-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+
+.contrast-card {
+  padding: 20px 26px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.contrast-card.is-before {
+  background: var(--white);
+  padding-right: 34px;
+}
+
+.contrast-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contrast-card.is-before .contrast-kicker {
+  color: var(--muted-teal);
+}
+
+.contrast-card.is-before strong {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--primary-deep);
+}
+
+.contrast-card.is-before p {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--muted-teal);
+  text-wrap: pretty;
+}
+
+.contrast-divider {
+  width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.contrast-arrow-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: var(--gradient-brand);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 3px solid var(--white);
+  box-shadow: 0 3px 10px rgba(13, 101, 121, 0.18);
+}
+
+.contrast-card.is-after {
+  background: linear-gradient(135deg, #E8F5F3 0%, #DCF3EE 100%);
+  border-left: 1px solid rgba(13, 101, 121, 0.14);
+  padding-left: 36px;
+}
+
+.contrast-card.is-after .contrast-kicker {
+  color: var(--primary);
+}
+
+.contrast-card.is-after strong {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--primary-deep);
+}
+
+.contrast-card.is-after p {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #375B6C;
+  text-wrap: pretty;
+}
+
+/* Slide 3 — Caso de uso concreto */
+.usecase-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 14px;
+  margin: 12px 0;
+}
+
+.usecase-banner {
+  background: var(--paper-banner);
+  border: 1px solid rgba(13, 101, 121, 0.22);
+  border-radius: 18px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  margin: auto 0;
+}
+
+.usecase-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.usecase-banner strong {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-deep);
+}
+
+.usecase-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted-teal);
+  text-align: right;
+}
+
+.steps-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .step-row {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 18px;
-  padding: 20px 24px;
+  padding: 18px 22px;
   display: grid;
   grid-template-columns: 44px 1fr auto;
   align-items: center;
@@ -572,6 +751,7 @@ body {
 .step-row span {
   font-size: 14px;
   color: var(--muted-teal);
+  text-wrap: pretty;
 }
 
 .metric-pill {
@@ -588,7 +768,7 @@ body {
 .arch-flow {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 0;
   margin: auto 0;
 }
 
@@ -596,11 +776,30 @@ body {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 18px;
-  padding: 18px 22px;
+  padding: 22px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+.arch-node-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.arch-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--paper-banner);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .arch-node-title {
@@ -636,23 +835,11 @@ body {
   color: var(--primary);
 }
 
-.arch-arrow {
+.arch-connector {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  color: var(--primary);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.arch-arrow-bar {
-  height: 3px;
-  width: 64px;
-  border-radius: 9999px;
-  background: var(--gradient-brand);
+  height: 44px;
 }
 
 /* Slide 5 — API REST & CRUD */
@@ -829,11 +1016,19 @@ body {
 }
 
 /* Slide 7 — Offline-first & Sync */
+.sync-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 16px;
+  margin: 14px 0;
+}
+
 .sync-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  margin: auto 0;
 }
 
 .sync-card {
@@ -847,12 +1042,8 @@ body {
 }
 
 .sync-card.is-wide {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--paper-banner);
-  border-color: rgba(13, 101, 121, 0.22);
+  background: var(--white);
+  border-color: var(--border);
 }
 
 .sync-card h3 {
@@ -865,65 +1056,125 @@ body {
   font-size: 14px;
   color: var(--muted-teal);
   line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.sync-pipeline {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pipe-node {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--paper-surface);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary-deep);
+  white-space: nowrap;
+}
+
+.pipe-node.is-done {
+  background: var(--paper-banner);
+  color: var(--primary);
+}
+
+.pipe-arrow {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.banner-states-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sync-banner-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sync-banner-preview.is-offline {
+  background: #E0EAE7;
+  border-color: #BCE3DE;
+  color: #0D6579;
+}
+
+.sync-banner-preview.is-syncing {
+  background: #E0EAE7;
+  border-color: #09D1C7;
+  color: #0D6579;
+}
+
+.sync-banner-preview.is-success {
+  background: #D8FFE0;
+  border-color: #81EF99;
+  color: #3AA150;
 }
 
 /* Slide 8 — Validação & UX */
-.ux-layout {
+.ux-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 24px;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
   margin: auto 0;
-  align-items: center;
 }
 
-.ux-list {
-  list-style: none;
+.ux-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.ux-list li {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 14px 16px;
+.ux-card-top {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.ux-list strong {
-  display: block;
-  font-size: 15px;
+.ux-tag {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--paper-banner);
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ux-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--primary-deep);
 }
 
-.ux-list span {
-  font-size: 13px;
+.ux-card p {
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--muted-teal);
-}
-
-.ux-screens {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.ux-screen-frame {
-  background: var(--navy);
-  border-radius: 18px;
-  padding: 8px;
-  box-shadow: 0 12px 30px rgba(10, 30, 50, 0.16);
-}
-
-.ux-screen-frame img {
-  width: 100%;
-  height: 330px;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 12px;
-  display: block;
+  text-wrap: pretty;
 }
 
 /* Slide 9 — Qualidade & Git */
@@ -1047,11 +1298,28 @@ body {
   gap: 10px;
 }
 
+.team-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .team-name {
   font-size: 21px;
   font-weight: 700;
   color: var(--primary-deep);
   letter-spacing: -0.015em;
+}
+
+.team-meta {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--paper-banner);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .team-handle {
@@ -1066,6 +1334,7 @@ body {
   font-size: 15px;
   line-height: 1.5;
   color: var(--muted-teal);
+  text-wrap: pretty;
 }
 
 /* Slide 11 — Obrigado */
@@ -1075,6 +1344,15 @@ body {
   flex-direction: column;
   justify-content: center;
   gap: 40px;
+}
+
+.stage[data-mode="focus"] .closing-layout .slide-lead {
+  max-width: none;
+  white-space: nowrap;
+}
+
+.stage[data-mode="split"] .closing-layout .slide-lead {
+  white-space: normal;
 }
 
 .closing-qrs {
@@ -1141,8 +1419,29 @@ body {
 
 .stage[data-mode="split"] .problem-grid {
   grid-template-columns: 1fr;
-  gap: 14px;
-  margin-top: 24px;
+  gap: 12px;
+}
+
+.stage[data-mode="split"] .problem-contrast-bar {
+  grid-template-columns: 1fr;
+}
+
+.stage[data-mode="split"] .contrast-card {
+  padding: 14px 20px;
+}
+
+.stage[data-mode="split"] .contrast-divider {
+  display: none;
+}
+
+.stage[data-mode="split"] .usecase-banner {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.stage[data-mode="split"] .usecase-meta {
+  align-items: flex-start;
+  text-align: left;
 }
 
 .stage[data-mode="split"] .clean-card {
@@ -1468,12 +1767,12 @@ body {
     animation-delay: 420ms;
   }
 
-  .slide.is-active .arch-arrow-bar {
-    animation: connect-layers 320ms ease-out backwards;
+  .slide.is-active .arch-connector {
+    animation: connect-layers 320ms ease-out 220ms backwards;
   }
 
-  .slide.is-active .arch-arrow:nth-of-type(4) .arch-arrow-bar {
-    animation-delay: 140ms;
+  .slide.is-active .arch-connector:nth-of-type(4) {
+    animation-delay: 360ms;
   }
 
   .slide.is-active .demo-item.is-done .demo-check polyline {
@@ -1488,8 +1787,8 @@ body {
 }
 
 @keyframes connect-layers {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from { opacity: 0; transform: scaleY(0); }
+  to { opacity: 1; transform: scaleY(1); }
 }
 
 @keyframes confirm-step {
