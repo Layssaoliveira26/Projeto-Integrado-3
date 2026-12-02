@@ -448,7 +448,7 @@
                 </span>
                 <div class="demo-item-body">
                   <span class="demo-item-title">3. Importar planilha base</span>
-                  <span class="demo-item-route">POST /obras/:id/planilha-base 201</span>
+                  <span class="demo-item-route">POST /sync/push 200 (SQLite → servidor)</span>
                 </div>
               </li>
               <li class="demo-item" data-step="3">
@@ -457,7 +457,7 @@
                 </span>
                 <div class="demo-item-body">
                   <span class="demo-item-title">4. Registrar medição em serviço</span>
-                  <span class="demo-item-route">POST /medicoes 201</span>
+                  <span class="demo-item-route">POST /sync/push 200 (fila local)</span>
                 </div>
               </li>
               <li class="demo-item" data-step="4">
@@ -475,7 +475,7 @@
                 </span>
                 <div class="demo-item-body">
                   <span class="demo-item-title">6. Foto GPS + modo offline</span>
-                  <span class="demo-item-route">POST /sync/push 200</span>
+                  <span class="demo-item-route">POST /sync/push · /sync/fotos/:id/arquivo 200</span>
                 </div>
               </li>
               <li class="demo-item" data-step="6">
