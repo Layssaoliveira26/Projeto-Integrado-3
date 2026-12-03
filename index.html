@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Metria — Apresentação Interativa</title>
-  <link rel="stylesheet" href="./styles.css?v=20261203-2" />
+  <link rel="stylesheet" href="./styles.css?v=20261203-3" />
 </head>
 <body>
   <div class="stage-viewport">
@@ -777,21 +777,22 @@
               <div class="code-grid">
                 <div class="code-card">
                   <div class="code-card-head">
-                    <span class="chip is-accent">Controller</span>
+                    <span class="chip is-accent">1 · Controller</span>
                     <span class="ux-tag">HTTP &amp; JWT</span>
                   </div>
                   <div class="code-file">backend/src/controllers/medicaoController.js</div>
-                  <p>Recebe a requisição autenticada, extrai os parâmetros e delega ao Service.</p>
+                  <p>Recebe a requisição autenticada, extrai os parâmetros e chama o Service.</p>
                   <pre class="code-block"><code><span class="tok-kw">const</span> <span class="tok-fn">registrar</span> = <span class="tok-kw">async</span> (req, res) =&gt; {
   <span class="tok-kw">try</span> {
     <span class="tok-kw">const</span> usuario_id = req.user?.id || <span class="tok-kw">null</span>;
     <span class="tok-kw">const</span> { ciclo_id, servico_id } = req.body;
 
     <span class="tok-kw">const</span> resultado = <span class="tok-kw">await</span> medicaoService
-      .<span class="tok-fn">registrarOuAtualizarMedicao</span>({
+      .<span class="tok-call">registrarOuAtualizarMedicao</span>({
         id, ciclo_id, servico_id,
         usuario_id, quantidade_medida_periodo
       });
+
     <span class="tok-kw">return</span> res.<span class="tok-fn">status</span>(<span class="tok-num">201</span>).<span class="tok-fn">json</span>(resultado);
   } <span class="tok-kw">catch</span> (error) {
     <span class="tok-kw">return</span> <span class="tok-fn">tratarErro</span>(res, error);
@@ -799,64 +800,73 @@
 };</code></pre>
                 </div>
 
-                <div class="code-card">
-                  <div class="code-card-head">
-                    <span class="chip is-accent">Service</span>
-                    <span class="ux-tag">Regras &amp; decimal.js</span>
-                  </div>
-                  <div class="code-file">backend/src/services/medicaoService.js</div>
-                  <p>Valida ciclo aberto e unidade inteira, calcula com precisão exata e chama o Repository.</p>
-                  <pre class="code-block"><code><span class="tok-cm">// Regras de domínio isoladas do HTTP</span>
-<span class="tok-kw">if</span> (ciclo.status !== <span class="tok-str">"aberto"</span>) {
-  <span class="tok-kw">throw</span> <span class="tok-fn">criarErro</span>(<span class="tok-str">"Ciclo encerrado."</span>, <span class="tok-num">400</span>);
-}
-<span class="tok-kw">if</span> (<span class="tok-fn">ehUnidadeInteira</span>(servico.unidade_medida)
-    &amp;&amp; decQtd.<span class="tok-fn">decimalPlaces</span>() &gt; <span class="tok-num">0</span>) {
-  <span class="tok-kw">throw</span> <span class="tok-fn">criarErro</span>(<span class="tok-str">"Unidade inteira."</span>, <span class="tok-num">400</span>);
-}
-
-<span class="tok-kw">const</span> calculos = <span class="tok-fn">calcularMedicaoServico</span>({
-  quantidadePeriodo, quantidadeAnterior,
-  quantidadeOrcada, precoUnitario
-});
-<span class="tok-kw">return</span> medicaoRepository.<span class="tok-fn">salvarMedicao</span>(calculos);</code></pre>
+                <div class="code-arrow" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
                 </div>
 
                 <div class="code-card">
                   <div class="code-card-head">
-                    <span class="chip is-accent">Repository</span>
-                    <span class="ux-tag">SQLite / SQL</span>
+                    <span class="chip is-accent">2 · Service</span>
+                    <span class="ux-tag">Regras &amp; decimal.js</span>
                   </div>
-                  <div class="code-file">mobile/src/repositories/medicaoLocalRepository.js</div>
-                  <p>Isola todo acesso SQL/SQLite para que telas e services não conheçam a estrutura do banco.</p>
-                  <pre class="code-block"><code><span class="tok-cm">// Persistência local encapsulada</span>
-<span class="tok-kw">await</span> db.<span class="tok-fn">runAsync</span>(
-  <span class="tok-str">`INSERT INTO medicoes (
-    id, ciclo_id, servico_id,
-    quantidade_medida_periodo, sync_status
-  ) VALUES (?, ?, ?, ?, 'pending')
-  ON CONFLICT(ciclo_id, servico_id)
-  DO UPDATE SET
-    quantidade_medida_periodo =
-      excluded.quantidade_medida_periodo,
-    sync_status = 'pending';`</span>,
-  [medicaoId, cicloId, servicoId, qtd]
-);</code></pre>
+                  <div class="code-file">backend/src/services/medicaoService.js</div>
+                  <p>Valida ciclo e unidade, calcula com precisão exata e chama o Repository.</p>
+                  <pre class="code-block"><code><span class="tok-kw">const</span> <span class="tok-call">registrarOuAtualizarMedicao</span> = <span class="tok-kw">async</span> (dados) =&gt; {
+  <span class="tok-kw">if</span> (ciclo.status !== <span class="tok-str">"aberto"</span>)
+    <span class="tok-kw">throw</span> <span class="tok-fn">criarErro</span>(<span class="tok-str">"Ciclo encerrado."</span>, <span class="tok-num">400</span>);
+  <span class="tok-kw">if</span> (<span class="tok-fn">ehUnidadeInteira</span>(servico.unidade_medida)
+      &amp;&amp; decQtd.<span class="tok-fn">decimalPlaces</span>() &gt; <span class="tok-num">0</span>)
+    <span class="tok-kw">throw</span> <span class="tok-fn">criarErro</span>(<span class="tok-str">"Unidade inteira."</span>, <span class="tok-num">400</span>);
+
+  <span class="tok-kw">const</span> calculos = <span class="tok-fn">calcularMedicaoServico</span>({
+    quantidadePeriodo, quantidadeAnterior,
+    quantidadeOrcada, precoUnitario
+  });
+  <span class="tok-kw">return</span> <span class="tok-call">medicaoRepository.salvarMedicao</span>({
+    id, ciclo_id, servico_id, ...calculos
+  });
+};</code></pre>
+                </div>
+
+                <div class="code-arrow" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </div>
+
+                <div class="code-card">
+                  <div class="code-card-head">
+                    <span class="chip is-accent">3 · Repository</span>
+                    <span class="ux-tag">PostgreSQL · pg</span>
+                  </div>
+                  <div class="code-file">backend/src/repositories/medicaoRepository.js</div>
+                  <p>Executa a query SQL parametrizada no PostgreSQL e devolve a medição salva ao Service.</p>
+                  <pre class="code-block"><code><span class="tok-kw">const</span> <span class="tok-call">salvarMedicao</span> = <span class="tok-kw">async</span> (dados) =&gt; {
+  <span class="tok-kw">const</span> query = <span class="tok-str">`
+    INSERT INTO medicoes (
+      id, ciclo_id, servico_id, usuario_id,
+      quantidade_medida_periodo, percentual_execucao
+    ) VALUES ($1, $2, $3, $4, $5, $6)
+    ON CONFLICT (ciclo_id, servico_id)
+    DO UPDATE SET updated_at = NOW()
+    RETURNING *;`</span>;
+
+  <span class="tok-kw">const</span> { rows } = <span class="tok-kw">await</span> db.<span class="tok-fn">query</span>(query, values);
+  <span class="tok-kw">return</span> rows[<span class="tok-num">0</span>];
+};</code></pre>
                 </div>
               </div>
 
               <div class="code-flow-bar">
-                <span class="code-flow-node">Rota / Tela</span>
+                <span class="code-flow-node">POST /medicoes</span>
                 <span class="code-flow-sep" aria-hidden="true">→</span>
-                <span class="code-flow-node">Controller <small>(HTTP)</small></span>
+                <span class="code-flow-node"><code>registrar</code> <small>(Controller)</small></span>
                 <span class="code-flow-sep" aria-hidden="true">→</span>
-                <span class="code-flow-node">Service <small>(regras &amp; cálculos)</small></span>
+                <span class="code-flow-node"><code>registrarOuAtualizarMedicao</code> <small>(Service)</small></span>
                 <span class="code-flow-sep" aria-hidden="true">→</span>
-                <span class="code-flow-node is-accent">Repository <small>(SQLite / PostgreSQL)</small></span>
+                <span class="code-flow-node is-accent"><code>salvarMedicao</code> <small>(Repository)</small></span>
               </div>
             </div>
             <div class="slide-footer-note">
-              <span>Mesmo padrão em camadas aplicado no backend (Node/Express) e no mobile (React Native)</span>
+              <span>Fluxo real de ponta a ponta em <code>backend/src/</code> — padrão replicado nas demais entidades</span>
               <span>08 / 10</span>
             </div>
           </article>

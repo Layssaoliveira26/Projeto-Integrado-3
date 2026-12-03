@@ -949,8 +949,16 @@ body {
 
 .code-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  grid-template-columns: 1fr 24px 1fr 24px 1fr;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.code-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--teal);
 }
 
 .code-card {
@@ -1014,6 +1022,13 @@ body {
 .tok-str { color: #81EF99; }
 .tok-num { color: #FBBF24; }
 .tok-cm { color: #7C99AE; font-style: italic; }
+.tok-call {
+  background: rgba(9, 209, 199, 0.16);
+  color: #81EF99;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 600;
+}
 
 .code-flow-bar {
   background: var(--white);
@@ -2082,8 +2097,12 @@ body {
 
   /* Slide 08 · Construção em camadas (Código) */
   .slide.is-active .code-card:nth-child(1) { animation-delay: 100ms; }
-  .slide.is-active .code-card:nth-child(2) { animation-delay: 220ms; }
-  .slide.is-active .code-card:nth-child(3) { animation-delay: 340ms; }
+  .slide.is-active .code-card:nth-child(3) { animation-delay: 240ms; }
+  .slide.is-active .code-card:nth-child(5) { animation-delay: 380ms; }
+  .slide.is-active .code-arrow {
+    animation: connect-layers 280ms ease-out 180ms backwards;
+  }
+  .slide.is-active .code-arrow:nth-child(4) { animation-delay: 320ms; }
   .slide.is-active .code-flow-bar { animation-delay: 440ms; }
 
   /* Slide 09 · Qualidade & Git */
