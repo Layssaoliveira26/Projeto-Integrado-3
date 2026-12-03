@@ -889,120 +889,147 @@ body {
   white-space: nowrap;
 }
 
-/* Slide 4 — Arquitetura */
+/* Slide 4 — Arquitetura (Visão interna e externa) */
 .arch-stage {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 22px;
-  margin: 16px 0;
+  margin: 14px 0;
 }
 
-.arch-flow {
+.arch-diagram {
   display: grid;
-  grid-template-columns: 1fr 116px 1fr 116px 1fr;
+  grid-template-columns: 270px 68px 1fr 88px 1fr 68px 270px;
   align-items: stretch;
   gap: 0;
 }
 
-.arch-node {
+.arch-zone {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 22px;
-  padding: 28px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
   gap: 14px;
 }
 
-.arch-node-top {
+.arch-zone.is-external {
+  background: var(--paper-surface);
+  border-style: dashed;
+  border-color: rgba(13, 101, 121, 0.28);
+}
+
+.arch-zone.is-external.is-cloud {
+  background: #EDF5F4;
+}
+
+.arch-zone-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.arch-zone-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.arch-zone-badge.is-ext {
+  color: var(--muted-teal);
+}
+
+.arch-ext-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
   gap: 12px;
 }
 
-.arch-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  background: var(--paper-banner);
-  color: var(--primary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.arch-layer-tag {
-  padding: 4px 11px;
-  border-radius: 9999px;
-  background: var(--paper-surface);
+.arch-ext-item {
+  background: var(--white);
   border: 1px solid var(--border);
-  color: var(--muted-teal);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.arch-node-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--primary-deep);
-  margin-bottom: 4px;
-}
-
-.arch-node-sub {
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--muted-teal);
-}
-
-.arch-list {
-  list-style: none;
+  border-radius: 15px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: var(--paper-surface);
-  border: 1px solid var(--border);
-  font-size: 13.5px;
-  font-weight: 500;
+  gap: 4px;
+}
+
+.arch-ext-item strong {
+  font-size: 16px;
+  font-weight: 700;
   color: var(--primary-deep);
 }
 
-.arch-list li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.arch-ext-item span {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted-teal);
 }
 
-.arch-list li::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--teal);
-  flex-shrink: 0;
+.arch-layers {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.arch-layer {
+  background: var(--paper-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.arch-layer.is-db {
+  background: var(--paper-banner);
+  border-color: rgba(13, 101, 121, 0.22);
+}
+
+.arch-layer strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary-deep);
+}
+
+.arch-layer span {
+  font-size: 13px;
+  color: var(--muted-teal);
+}
+
+.arch-layer-arrow {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--teal);
 }
 
 .chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: auto;
-  justify-content: flex-start;
+  gap: 6px;
+  justify-content: flex-end;
 }
 
 .chip {
-  padding: 5px 11px;
+  padding: 4px 10px;
   border-radius: 9999px;
   background: var(--paper-metric);
   color: var(--primary-deep);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1012,52 +1039,138 @@ body {
   color: var(--primary);
 }
 
-.arch-h-connector {
+.arch-link {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 0 6px;
+  padding: 0 4px;
   text-align: center;
 }
 
-.arch-h-connector span {
+.arch-link span {
   font-size: 11px;
-  font-weight: 600;
-  color: var(--muted-teal);
-  white-space: nowrap;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.25;
 }
 
-.arch-summary-bar {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+/* Slide 8 — Construção em camadas (Código real) */
+.code-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   gap: 18px;
+  margin: 14px 0;
 }
 
-.arch-summary-card {
+.code-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.code-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.code-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.code-file {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.code-card p {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted-teal);
+  text-wrap: pretty;
+}
+
+.code-block {
+  flex: 1;
+  margin-top: 4px;
+  background: #0D1F33;
+  color: #E2EEF2;
+  border-radius: 15px;
+  padding: 16px 18px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow: hidden;
+  border: 1px solid rgba(9, 209, 199, 0.16);
+}
+
+.code-block code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.tok-kw { color: #09D1C7; font-weight: 600; }
+.tok-fn { color: #7EE8FA; }
+.tok-str { color: #81EF99; }
+.tok-num { color: #FBBF24; }
+.tok-cm { color: #7C99AE; font-style: italic; }
+
+.code-flow-bar {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 18px;
-  padding: 16px 22px;
+  padding: 14px 24px;
   display: flex;
-  flex-direction: column;
-  gap: 3px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.code-flow-node {
+  flex: 1;
+  text-align: center;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: var(--paper-surface);
   font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-deep);
+}
+
+.code-flow-node small {
+  font-weight: 500;
   color: var(--muted-teal);
 }
 
-.arch-summary-card.is-accent {
+.code-flow-node.is-accent {
   background: var(--paper-banner);
-  border-color: rgba(13, 101, 121, 0.2);
+  color: var(--primary);
 }
 
-.arch-summary-kicker {
-  font-size: 12px;
+.code-flow-sep {
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--primary);
+  color: var(--teal);
+  flex-shrink: 0;
 }
 
 /* Slide 5 — API REST & CRUD */
@@ -2033,14 +2146,13 @@ body {
     .team-card,
     .problem-grid > .clean-card,
     .problem-contrast-bar,
-    .usecase-banner,
-    .step-card,
-    .arch-node,
-    .arch-summary-card,
+    .arch-zone,
     .sync-cards > .sync-card,
     .sync-pipeline > .pipe-step,
     .sync-card.is-wide,
     .ux-card,
+    .code-card,
+    .code-flow-bar,
     .stat-card,
     .closing-qrs > .qr-card
   ) {
@@ -2063,37 +2175,24 @@ body {
   .slide.is-active .problem-grid > .clean-card:nth-child(3) { animation-delay: 340ms; }
   .slide.is-active .problem-contrast-bar { animation-delay: 440ms; }
 
-  /* Slide 04 · Caso de uso concreto */
-  .slide.is-active .usecase-banner { animation-delay: 60ms; }
-  .slide.is-active .step-card:nth-child(1) { animation-delay: 120ms; }
-  .slide.is-active .step-card:nth-child(3) { animation-delay: 260ms; }
-  .slide.is-active .step-card:nth-child(5) { animation-delay: 400ms; }
-  .slide.is-active .step-arrow {
-    animation: connect-layers 320ms ease-out 210ms backwards;
+  /* Slide 04 · Arquitetura (Diagrama Interno & Externo) */
+  .slide.is-active .arch-zone:nth-child(1) { animation-delay: 80ms; }
+  .slide.is-active .arch-zone:nth-child(3) { animation-delay: 200ms; }
+  .slide.is-active .arch-zone:nth-child(5) { animation-delay: 320ms; }
+  .slide.is-active .arch-zone:nth-child(7) { animation-delay: 440ms; }
+  .slide.is-active .arch-link {
+    animation: connect-layers 280ms ease-out 150ms backwards;
   }
-  .slide.is-active .step-arrow:nth-child(4) { animation-delay: 350ms; }
-  .slide.is-active .step-meter-fill {
-    transform-origin: left;
-    animation: grow-meter 500ms ease-out 420ms backwards;
-  }
+  .slide.is-active .arch-link:nth-child(4) { animation-delay: 270ms; }
+  .slide.is-active .arch-link:nth-child(6) { animation-delay: 390ms; }
 
-  /* Slide 05 · Arquitetura */
-  .slide.is-active .arch-node:nth-child(3) { animation-delay: 240ms; }
-  .slide.is-active .arch-node:nth-child(5) { animation-delay: 380ms; }
-  .slide.is-active .arch-h-connector {
-    animation: connect-layers 320ms ease-out 190ms backwards;
-  }
-  .slide.is-active .arch-h-connector:nth-child(4) { animation-delay: 330ms; }
-  .slide.is-active .arch-summary-card:nth-child(1) { animation-delay: 480ms; }
-  .slide.is-active .arch-summary-card:nth-child(2) { animation-delay: 560ms; }
-
-  /* Slide 06 · Roteiro da demo */
+  /* Slide 05 · Roteiro da demo */
   .slide.is-active .demo-item.is-done .demo-check polyline {
     stroke-dasharray: 24;
     animation: confirm-step 200ms ease-out;
   }
 
-  /* Slide 07 · Offline-first & Sync */
+  /* Slide 06 · Offline-first & Sync */
   .slide.is-active .sync-cards > .sync-card:nth-child(2) { animation-delay: 200ms; }
   .slide.is-active .sync-pipeline > .pipe-step:nth-child(1) { animation-delay: 280ms; }
   .slide.is-active .sync-pipeline > .pipe-arrow {
@@ -2106,10 +2205,16 @@ body {
   .slide.is-active .sync-pipeline > .pipe-step:nth-child(7) { animation-delay: 520ms; }
   .slide.is-active .sync-card.is-wide { animation-delay: 580ms; }
 
-  /* Slide 08 · Validação & UX */
+  /* Slide 07 · Validação & UX */
   .slide.is-active .ux-card:nth-child(2) { animation-delay: 180ms; }
   .slide.is-active .ux-card:nth-child(3) { animation-delay: 260ms; }
   .slide.is-active .ux-card:nth-child(4) { animation-delay: 340ms; }
+
+  /* Slide 08 · Construção em camadas (Código) */
+  .slide.is-active .code-card:nth-child(1) { animation-delay: 100ms; }
+  .slide.is-active .code-card:nth-child(2) { animation-delay: 220ms; }
+  .slide.is-active .code-card:nth-child(3) { animation-delay: 340ms; }
+  .slide.is-active .code-flow-bar { animation-delay: 440ms; }
 
   /* Slide 09 · Qualidade & Git */
   .slide.is-active .stat-card:nth-child(2) { animation-delay: 190ms; }

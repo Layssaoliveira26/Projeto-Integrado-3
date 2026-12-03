@@ -20,8 +20,8 @@
           <div class="mode-pills" role="group" aria-label="Etapas da apresentação">
             <button type="button" class="mode-pill" data-start="0">1 · Abertura</button>
             <button type="button" class="mode-pill" data-start="3">2 · Solução</button>
-            <button type="button" class="mode-pill" data-start="5">3 · Demo</button>
-            <button type="button" class="mode-pill" data-start="6">4 · Detalhes técnicos</button>
+            <button type="button" class="mode-pill" data-start="4">3 · Demo</button>
+            <button type="button" class="mode-pill" data-start="5">4 · Detalhes técnicos</button>
             <button type="button" class="mode-pill" data-start="9">5 · Encerramento</button>
           </div>
         </div>
@@ -283,224 +283,168 @@
             </div>
           </article>
 
-          <!-- SLIDE 04 · CASO DE USO CONCRETO -->
+          <!-- SLIDE 04 · ARQUITETURA -->
           <article class="slide" data-mode="focus" data-index="3">
             <div>
-              <div class="slide-eyebrow">Caso de uso concreto</div>
-              <h2 class="slide-title">Da vistoria em campo ao <span class="brand-accent">boletim final.</span></h2>
-              <p class="slide-lead">Do cadastro da obra ao fechamento do ciclo sem redigitação entre canteiro e escritório.</p>
+              <div class="slide-eyebrow">Arquitetura da solução</div>
+              <h2 class="slide-title">Visão <span class="brand-accent">interna e externa.</span></h2>
+              <p class="slide-lead">Separação em camadas no mobile e na API REST, integrados ao hardware do dispositivo e à infraestrutura em nuvem.</p>
             </div>
-            <div class="usecase-body">
-              <div class="usecase-banner">
-                <div>
-                  <span class="usecase-kicker">Cenário exemplo</span>
-                  <strong>Reforma da Escola Municipal São José</strong>
-                </div>
-                <div class="usecase-meta">
-                  <span class="usecase-pill">Ator: Engenheira fiscal em vistoria semanal</span>
-                  <span class="usecase-pill">Serviço: <code>ALV-01 (Alvenaria · 200 m²)</code></span>
-                </div>
-              </div>
-
-              <div class="steps-grid">
-                <div class="step-card">
-                  <div class="step-card-top">
-                    <div class="step-num tnum">01</div>
-                    <span class="metric-pill">SINAPI / .xlsx</span>
+            <div class="arch-stage">
+              <div class="arch-diagram">
+                <div class="arch-zone is-external">
+                  <div class="arch-zone-head">
+                    <span class="arch-zone-badge is-ext">Externo · Dispositivo</span>
                   </div>
-                  <h3>Importa o orçamento e abre o Ciclo 1</h3>
-                  <p>A engenheira cadastra a obra e importa a planilha .xlsx com Fundação, Alvenaria e Cobertura.</p>
-                  <div class="step-preview">
-                    <span class="step-preview-label">Estrutura importada</span>
-                    <div class="step-preview-tags">
-                      <span>Fundação</span>
-                      <span class="is-highlight">Alvenaria · 200 m²</span>
-                      <span>Cobertura</span>
+                  <div class="arch-ext-list">
+                    <div class="arch-ext-item">
+                      <strong>Câmera &amp; Galeria</strong>
+                      <span>Evidências fotográficas</span>
+                    </div>
+                    <div class="arch-ext-item">
+                      <strong>GPS nativo</strong>
+                      <span>Coordenadas da vistoria</span>
+                    </div>
+                    <div class="arch-ext-item">
+                      <strong>Sistema de arquivos</strong>
+                      <span>Importação .xlsx e exportação .pdf</span>
                     </div>
                   </div>
                 </div>
 
-                <div class="step-arrow" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                <div class="arch-link" aria-hidden="true">
+                  <svg width="64" height="22" viewBox="0 0 64 22" fill="none">
+                    <line x1="2" y1="11" x2="62" y2="11" stroke="url(#archExt1)" stroke-width="2" stroke-dasharray="4 4" opacity="0.75"/>
+                    <path d="M10 6L4 11L10 16" stroke="#0D6579" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M54 6L60 11L54 16" stroke="#09D1C7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                      <linearGradient id="archExt1" x1="2" y1="11" x2="62" y2="11" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#0D6579"/><stop offset="1" stop-color="#09D1C7"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <span>Expo APIs</span>
                 </div>
 
-                <div class="step-card">
-                  <div class="step-card-top">
-                    <div class="step-num tnum">02</div>
-                    <span class="metric-pill tnum">40% · saldo 120 m²</span>
+                <div class="arch-zone is-internal">
+                  <div class="arch-zone-head">
+                    <span class="arch-zone-badge">Interno · App Mobile</span>
+                    <div class="chip-row">
+                      <span class="chip is-accent">React Native 0.88</span>
+                      <span class="chip">Expo SDK 58</span>
+                    </div>
                   </div>
-                  <h3>Mede ALV-01 e fotografa sem sinal</h3>
-                  <p>No canteiro, lança <span class="tnum">80,00 m²</span> executados e registra foto com GPS; o app calcula avanço e saldo na hora.</p>
-                  <div class="step-preview">
-                    <div class="step-meter-head">
-                      <span class="tnum">80,00 / 200,00 m²</span>
-                      <strong class="tnum">40%</strong>
+                  <div class="arch-layers">
+                    <div class="arch-layer">
+                      <strong>UI / Screens</strong>
+                      <span>Telas, modais e <code>theme.js</code></span>
                     </div>
-                    <div class="step-meter-track">
-                      <div class="step-meter-fill" style="width: 40%;"></div>
+                    <div class="arch-layer-arrow" aria-hidden="true">↓</div>
+                    <div class="arch-layer">
+                      <strong>Context &amp; Services</strong>
+                      <span>Estado global, <code>api.js</code> e validações</span>
                     </div>
-                    <span class="step-preview-note">GPS + registro offline no SQLite</span>
+                    <div class="arch-layer-arrow" aria-hidden="true">↓</div>
+                    <div class="arch-layer">
+                      <strong>Repositories</strong>
+                      <span>Isolamento das queries locais</span>
+                    </div>
+                    <div class="arch-layer-arrow" aria-hidden="true">↓</div>
+                    <div class="arch-layer is-db">
+                      <strong>SQLite Local</strong>
+                      <span>Banco embarcado (<code>expo-sqlite</code>)</span>
+                    </div>
                   </div>
                 </div>
 
-                <div class="step-arrow" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                <div class="arch-link" aria-hidden="true">
+                  <svg width="84" height="22" viewBox="0 0 84 22" fill="none">
+                    <line x1="2" y1="11" x2="82" y2="11" stroke="url(#archHttp)" stroke-width="2" stroke-dasharray="4 4" opacity="0.8"/>
+                    <path d="M10 6L4 11L10 16" stroke="#0D6579" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M74 6L80 11L74 16" stroke="#09D1C7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                      <linearGradient id="archHttp" x1="2" y1="11" x2="82" y2="11" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#0D6579"/><stop offset="1" stop-color="#09D1C7"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <span>HTTPS / JSON · JWT</span>
                 </div>
 
-                <div class="step-card">
-                  <div class="step-card-top">
-                    <div class="step-num tnum">03</div>
-                    <span class="metric-pill">.xlsx + .pdf</span>
-                  </div>
-                  <h3>Fecha o Ciclo 1 e exporta as contas</h3>
-                  <p>Ao fim do mês, torna o Ciclo 1 imutável para auditoria, abre o Ciclo 2 e exporta Boletim e PDF.</p>
-                  <div class="step-preview">
-                    <div class="step-cycle-flow">
-                      <span class="is-locked">Ciclo 1 · Fechado</span>
-                      <span class="cycle-arrow" aria-hidden="true">→</span>
-                      <span class="is-open">Ciclo 2 · Aberto</span>
+                <div class="arch-zone is-internal">
+                  <div class="arch-zone-head">
+                    <span class="arch-zone-badge">Interno · Backend API</span>
+                    <div class="chip-row">
+                      <span class="chip is-accent">Express 5</span>
+                      <span class="chip">Node 24</span>
                     </div>
-                    <div class="step-preview-tags">
-                      <span>Boletim .xlsx</span>
-                      <span>Relatório .pdf</span>
+                  </div>
+                  <div class="arch-layers">
+                    <div class="arch-layer">
+                      <strong>Routes &amp; JWT</strong>
+                      <span>29 endpoints protegidos</span>
+                    </div>
+                    <div class="arch-layer-arrow" aria-hidden="true">↓</div>
+                    <div class="arch-layer">
+                      <strong>Controllers</strong>
+                      <span>Entrada/saída HTTP e status</span>
+                    </div>
+                    <div class="arch-layer-arrow" aria-hidden="true">↓</div>
+                    <div class="arch-layer">
+                      <strong>Services</strong>
+                      <span>Regras, <code>decimal.js</code>, SheetJS e PDF</span>
+                    </div>
+                    <div class="arch-layer-arrow" aria-hidden="true">↓</div>
+                    <div class="arch-layer is-db">
+                      <strong>Repositories / pg</strong>
+                      <span>SQL parametrizado e migrações</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-link" aria-hidden="true">
+                  <svg width="64" height="22" viewBox="0 0 64 22" fill="none">
+                    <line x1="2" y1="11" x2="62" y2="11" stroke="url(#archSql)" stroke-width="2" stroke-dasharray="4 4" opacity="0.75"/>
+                    <path d="M10 6L4 11L10 16" stroke="#0D6579" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M54 6L60 11L54 16" stroke="#09D1C7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                      <linearGradient id="archSql" x1="2" y1="11" x2="62" y2="11" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#0D6579"/><stop offset="1" stop-color="#09D1C7"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <span>SQL / TLS</span>
+                </div>
+
+                <div class="arch-zone is-external is-cloud">
+                  <div class="arch-zone-head">
+                    <span class="arch-zone-badge is-ext">Externo · Infraestrutura</span>
+                  </div>
+                  <div class="arch-ext-list">
+                    <div class="arch-ext-item">
+                      <strong>Render</strong>
+                      <span>Hospedagem da API REST</span>
+                    </div>
+                    <div class="arch-ext-item">
+                      <strong>Neon · PostgreSQL 16</strong>
+                      <span>Banco relacional gerenciado</span>
+                    </div>
+                    <div class="arch-ext-item">
+                      <strong>Docker Compose</strong>
+                      <span>Ambiente local reproduzível</span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="slide-footer-note">
-              <span>Fluxo ponta a ponta sem redigitação entre obra e escritório</span>
+              <span>Arquitetura desacoplada por responsabilidade · mobile, API e nuvem independentes</span>
               <span>04 / 10</span>
             </div>
           </article>
 
-          <!-- SLIDE 05 · ARQUITETURA -->
-          <article class="slide" data-mode="focus" data-index="4">
-            <div>
-              <div class="slide-eyebrow">Arquitetura da solução</div>
-              <h2 class="slide-title">Persistência dupla e <span class="brand-accent">sync incremental.</span></h2>
-              <p class="slide-lead">Cliente mobile com SQLite local conectado à API REST em Express e ao banco PostgreSQL em nuvem.</p>
-            </div>
-            <div class="arch-stage">
-              <div class="arch-flow">
-                <div class="arch-node">
-                  <div class="arch-node-top">
-                    <div class="arch-icon" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-                    </div>
-                    <span class="arch-layer-tag">Camada 01 · Cliente</span>
-                  </div>
-                  <div>
-                    <div class="arch-node-title">App Mobile</div>
-                    <div class="arch-node-sub">Persistência local e experiência offline-first</div>
-                  </div>
-                  <ul class="arch-list">
-                    <li><code>screens</code> &amp; <code>components</code></li>
-                    <li><code>repositories</code> &amp; <code>expo-sqlite</code></li>
-                    <li><code>sync_queue</code> idempotente</li>
-                  </ul>
-                  <div class="chip-row">
-                    <span class="chip is-accent">React Native 0.88</span>
-                    <span class="chip">Expo SDK 58</span>
-                    <span class="chip">SQLite</span>
-                  </div>
-                </div>
-
-                <div class="arch-h-connector" aria-hidden="true">
-                  <svg width="92" height="24" viewBox="0 0 92 24" fill="none">
-                    <line x1="2" y1="12" x2="90" y2="12" stroke="url(#archHGrad1)" stroke-width="2" stroke-dasharray="4 4" opacity="0.72"/>
-                    <path d="M10 7L4 12L10 17" stroke="#0D6579" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M82 7L88 12L82 17" stroke="#09D1C7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                    <defs>
-                      <linearGradient id="archHGrad1" x1="2" y1="12" x2="90" y2="12" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#0D6579"/>
-                        <stop offset="1" stop-color="#09D1C7"/>
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                  <span>HTTP JSON · /sync</span>
-                </div>
-
-                <div class="arch-node">
-                  <div class="arch-node-top">
-                    <div class="arch-icon" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
-                    </div>
-                    <span class="arch-layer-tag">Camada 02 · Backend</span>
-                  </div>
-                  <div>
-                    <div class="arch-node-title">API REST</div>
-                    <div class="arch-node-sub">Regras de negócio, precisão e exportação</div>
-                  </div>
-                  <ul class="arch-list">
-                    <li>rotas &amp; middlewares JWT</li>
-                    <li>services &amp; <code>decimal.js</code></li>
-                    <li>planilhas SheetJS &amp; PDF</li>
-                  </ul>
-                  <div class="chip-row">
-                    <span class="chip is-accent">Express 5</span>
-                    <span class="chip">Node 24</span>
-                    <span class="chip">Render</span>
-                  </div>
-                </div>
-
-                <div class="arch-h-connector" aria-hidden="true">
-                  <svg width="92" height="24" viewBox="0 0 92 24" fill="none">
-                    <line x1="2" y1="12" x2="90" y2="12" stroke="url(#archHGrad2)" stroke-width="2" stroke-dasharray="4 4" opacity="0.72"/>
-                    <path d="M10 7L4 12L10 17" stroke="#0D6579" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M82 7L88 12L82 17" stroke="#09D1C7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                    <defs>
-                      <linearGradient id="archHGrad2" x1="2" y1="12" x2="90" y2="12" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#0D6579"/>
-                        <stop offset="1" stop-color="#09D1C7"/>
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                  <span>pg · SQL</span>
-                </div>
-
-                <div class="arch-node">
-                  <div class="arch-node-top">
-                    <div class="arch-icon" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-                    </div>
-                    <span class="arch-layer-tag">Camada 03 · Dados</span>
-                  </div>
-                  <div>
-                    <div class="arch-node-title">Banco Relacional</div>
-                    <div class="arch-node-sub">Integridade referencial e histórico imutável</div>
-                  </div>
-                  <ul class="arch-list">
-                    <li>obras, etapas &amp; serviços</li>
-                    <li>ciclos &amp; medições</li>
-                    <li>fotos &amp; auditoria</li>
-                  </ul>
-                  <div class="chip-row">
-                    <span class="chip is-accent">PostgreSQL 16</span>
-                    <span class="chip">Neon</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="arch-summary-bar">
-                <div class="arch-summary-card">
-                  <span class="arch-summary-kicker">Offline-first em campo</span>
-                  <span>SQLite local grava sem internet e reconcilia com a API por cursor temporal.</span>
-                </div>
-                <div class="arch-summary-card is-accent">
-                  <span class="arch-summary-kicker">Infraestrutura pronta</span>
-                  <span>Deploy contínuo em Render + Neon com fallback local completo em Docker.</span>
-                </div>
-              </div>
-            </div>
-            <div class="slide-footer-note">
-              <span>Nuvem pronta em Render + Neon · fallback local via Docker</span>
-              <span>05 / 10</span>
-            </div>
-          </article>
-
-          <!-- SLIDE 06 · ROTEIRO DA DEMO (CHECKLIST INTERATIVO) -->
-          <article class="slide" data-mode="demo" data-index="5">
+          <!-- SLIDE 05 · ROTEIRO DA DEMO (CHECKLIST INTERATIVO) -->
+          <article class="slide" data-mode="demo" data-index="4">
             <div>
               <div class="demo-header-row">
                 <div class="slide-eyebrow">Demonstração ao vivo</div>
@@ -595,12 +539,12 @@
 
             <div class="demo-shortcut-hint">
               <span>Tecla D avança · Shift+D volta</span>
-              <span class="tnum">06 / 10</span>
+              <span class="tnum">05 / 10</span>
             </div>
           </article>
 
-          <!-- SLIDE 07 · OFFLINE-FIRST & SYNC -->
-          <article class="slide" data-mode="split" data-index="6">
+          <!-- SLIDE 06 · OFFLINE-FIRST & SYNC -->
+          <article class="slide" data-mode="split" data-index="5">
             <div>
               <div class="slide-eyebrow">Resiliência em canteiro</div>
               <h2 class="slide-title">Offline-first e <span class="brand-accent">sync incremental.</span></h2>
@@ -698,12 +642,12 @@
             </div>
             <div class="slide-footer-note">
               <span>Persistência preservada mesmo após fechar e reabrir o aplicativo</span>
-              <span>07 / 10</span>
+              <span>06 / 10</span>
             </div>
           </article>
 
-          <!-- SLIDE 08 · VALIDAÇÃO & EXPERIÊNCIA -->
-          <article class="slide" data-mode="split" data-index="7">
+          <!-- SLIDE 07 · VALIDAÇÃO & EXPERIÊNCIA -->
+          <article class="slide" data-mode="split" data-index="6">
             <div>
               <div class="slide-eyebrow">Validação &amp; experiência</div>
               <h2 class="slide-title">Feedback claro em <span class="brand-accent">cada estado.</span></h2>
@@ -753,6 +697,101 @@
             </div>
             <div class="slide-footer-note">
               <span>Design system responsivo em <code>theme.js</code></span>
+              <span>07 / 10</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 08 · CONSTRUÇÃO EM CAMADAS (CÓDIGO REAL) -->
+          <article class="slide" data-mode="focus" data-index="7">
+            <div>
+              <div class="slide-eyebrow">Construção em camadas</div>
+              <h2 class="slide-title">Código organizado por <span class="brand-accent">responsabilidade.</span></h2>
+              <p class="slide-lead">Exemplo real do fluxo de registro de medição separando entrada HTTP, regra de negócio e persistência.</p>
+            </div>
+            <div class="code-stage">
+              <div class="code-grid">
+                <div class="code-card">
+                  <div class="code-card-head">
+                    <span class="chip is-accent">Controller</span>
+                    <span class="ux-tag">HTTP &amp; JWT</span>
+                  </div>
+                  <div class="code-file">backend/src/controllers/medicaoController.js</div>
+                  <p>Recebe a requisição autenticada, extrai os parâmetros e delega ao Service.</p>
+                  <pre class="code-block"><code><span class="tok-kw">const</span> <span class="tok-fn">registrar</span> = <span class="tok-kw">async</span> (req, res) =&gt; {
+  <span class="tok-kw">try</span> {
+    <span class="tok-kw">const</span> usuario_id = req.user?.id || <span class="tok-kw">null</span>;
+    <span class="tok-kw">const</span> { ciclo_id, servico_id } = req.body;
+
+    <span class="tok-kw">const</span> resultado = <span class="tok-kw">await</span> medicaoService
+      .<span class="tok-fn">registrarOuAtualizarMedicao</span>({
+        id, ciclo_id, servico_id,
+        usuario_id, quantidade_medida_periodo
+      });
+    <span class="tok-kw">return</span> res.<span class="tok-fn">status</span>(<span class="tok-num">201</span>).<span class="tok-fn">json</span>(resultado);
+  } <span class="tok-kw">catch</span> (error) {
+    <span class="tok-kw">return</span> <span class="tok-fn">tratarErro</span>(res, error);
+  }
+};</code></pre>
+                </div>
+
+                <div class="code-card">
+                  <div class="code-card-head">
+                    <span class="chip is-accent">Service</span>
+                    <span class="ux-tag">Regras &amp; decimal.js</span>
+                  </div>
+                  <div class="code-file">backend/src/services/medicaoService.js</div>
+                  <p>Valida ciclo aberto e unidade inteira, calcula com precisão exata e chama o Repository.</p>
+                  <pre class="code-block"><code><span class="tok-cm">// Regras de domínio isoladas do HTTP</span>
+<span class="tok-kw">if</span> (ciclo.status !== <span class="tok-str">"aberto"</span>) {
+  <span class="tok-kw">throw</span> <span class="tok-fn">criarErro</span>(<span class="tok-str">"Ciclo encerrado."</span>, <span class="tok-num">400</span>);
+}
+<span class="tok-kw">if</span> (<span class="tok-fn">ehUnidadeInteira</span>(servico.unidade_medida)
+    &amp;&amp; decQtd.<span class="tok-fn">decimalPlaces</span>() &gt; <span class="tok-num">0</span>) {
+  <span class="tok-kw">throw</span> <span class="tok-fn">criarErro</span>(<span class="tok-str">"Unidade inteira."</span>, <span class="tok-num">400</span>);
+}
+
+<span class="tok-kw">const</span> calculos = <span class="tok-fn">calcularMedicaoServico</span>({
+  quantidadePeriodo, quantidadeAnterior,
+  quantidadeOrcada, precoUnitario
+});
+<span class="tok-kw">return</span> medicaoRepository.<span class="tok-fn">salvarMedicao</span>(calculos);</code></pre>
+                </div>
+
+                <div class="code-card">
+                  <div class="code-card-head">
+                    <span class="chip is-accent">Repository</span>
+                    <span class="ux-tag">SQLite / SQL</span>
+                  </div>
+                  <div class="code-file">mobile/src/repositories/medicaoLocalRepository.js</div>
+                  <p>Isola todo acesso SQL/SQLite para que telas e services não conheçam a estrutura do banco.</p>
+                  <pre class="code-block"><code><span class="tok-cm">// Persistência local encapsulada</span>
+<span class="tok-kw">await</span> db.<span class="tok-fn">runAsync</span>(
+  <span class="tok-str">`INSERT INTO medicoes (
+    id, ciclo_id, servico_id,
+    quantidade_medida_periodo, sync_status
+  ) VALUES (?, ?, ?, ?, 'pending')
+  ON CONFLICT(ciclo_id, servico_id)
+  DO UPDATE SET
+    quantidade_medida_periodo =
+      excluded.quantidade_medida_periodo,
+    sync_status = 'pending';`</span>,
+  [medicaoId, cicloId, servicoId, qtd]
+);</code></pre>
+                </div>
+              </div>
+
+              <div class="code-flow-bar">
+                <span class="code-flow-node">Rota / Tela</span>
+                <span class="code-flow-sep" aria-hidden="true">→</span>
+                <span class="code-flow-node">Controller <small>(HTTP)</small></span>
+                <span class="code-flow-sep" aria-hidden="true">→</span>
+                <span class="code-flow-node">Service <small>(regras &amp; cálculos)</small></span>
+                <span class="code-flow-sep" aria-hidden="true">→</span>
+                <span class="code-flow-node is-accent">Repository <small>(SQLite / PostgreSQL)</small></span>
+              </div>
+            </div>
+            <div class="slide-footer-note">
+              <span>Mesmo padrão em camadas aplicado no backend (Node/Express) e no mobile (React Native)</span>
               <span>08 / 10</span>
             </div>
           </article>
